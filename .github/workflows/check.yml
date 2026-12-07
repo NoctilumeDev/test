@@ -22,6 +22,8 @@ jobs:
         run: python -I -m testlab check --candidate experiments/ledger/candidate_fixed.py --contract contracts/ledger-v1.json --output runs/installed
       - name: Installed product repair and actual export
         run: python -I -m yanji demo --output runs/product-demo
+      - name: Controlled experiments and authorized revision from installed product
+        run: python -I scripts/run_method_controls.py --output runs/method-controls
       - name: Three domain experiments (actual Linux kernel and GCC)
         if: runner.os == 'Linux'
         run: python -I scripts/run_domains.py --output runs/cross-domain

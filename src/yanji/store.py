@@ -190,7 +190,7 @@ class TaskStore:
         write_json(self.task_dir(task_id) / "state.json", state, replace=True)
         return copy.deepcopy(state)
 
-    def create(self, task_id: str, contract: dict, workspace: Path) -> dict:
+    def create(self, task_id: str, contract: dict, workspace: Path, *, revision_authority=None) -> dict:
         task_id = _task_id(task_id)
         workspace = checked_path(workspace)
         if paths_overlap(workspace, self.root):
@@ -207,7 +207,10 @@ class TaskStore:
         state = {"schema_version": 1, "id": task_id, "revision": 1,
                  "contract_sha256": sha256_json(contract), "workspace": str(workspace),
                  "attempts": [], "latest_attempt": None, "status": "NEEDS_INPUT" if questions else "READY",
-                 "questions": copy.deepcopy(questions), "answers": []}
+                 "questions": copy.deepcopy(questions), "answers": [],
+                 "revision_authority": copy.deepcopy(revision_authority),
+                 "original_contract_sha256": sha256_json(contract), "original_goal": contract.get("goal"),
+                 "revision_history": [], "applied_revision_proposals": []}
         return self._commit(task_id, state)
 
     def load(self, task_id: str) -> dict:
@@ -227,8 +230,9 @@ class TaskStore:
 
     def save(self, task_id: str, state: dict) -> dict:
         previous = self.load(task_id)
-        for field in ("id", "revision", "contract_sha256", "workspace"):
-            if state.get(field) != previous[field]:
+        for field in ("id", "revision", "contract_sha256", "workspace", "revision_authority",
+                      "original_contract_sha256", "original_goal", "revision_history", "applied_revision_proposals"):
+            if state.get(field) != previous.get(field):
                 raise StoreError(f"Use the dedicated operation to change {field}")
         for field in ("attempts", "answers"):
             if state.get(field, [])[:len(previous[field])] != previous[field]:
@@ -239,7 +243,17 @@ class TaskStore:
         state = self.load(task_id)
         return read_json(self.task_dir(task_id) / "contracts" / f"{state['revision']:04d}.json")
 
-    def revise(self, task_id: str, contract: dict) -> dict:
+    def revise(self, task_id: str, contract=None, *, proposal_id=None, authorization=None, key_path=None) -> dict:
+        with self.locked(task_id):
+            return self._revise_locked(task_id, contract, proposal_id=proposal_id,
+                                       authorization=authorization, key_path=key_path)
+
+    def _revise_locked(self, task_id: str, contract=None, *, proposal_id=None, authorization=None, key_path=None) -> dict:
+        from .revision import RevisionError, validate_application
+        if contract is not None or proposal_id is None or authorization is None or key_path is None:
+            raise RevisionError("Direct revision is forbidden; propose exact changes and supply signed operator authorization")
+        proposal, record = validate_application(self, task_id, proposal_id, authorization, key_path)
+        contract = proposal["contract"]
         state = self.load(task_id)
         questions = contract.get("open_questions", [])
         if not isinstance(questions, list):
@@ -247,8 +261,14 @@ class TaskStore:
         revisions = [int(path.stem) for path in (self.task_dir(task_id) / "contracts").glob("*.json") if path.stem.isdigit()]
         revision = max(revisions, default=0) + 1
         write_json(self.task_dir(task_id) / "contracts" / f"{revision:04d}.json", contract)
+        selection = self.task_dir(task_id) / "authorities" / f"{revision:04d}" / "selection.json"
+        write_json(selection, proposal["selection"])
+        record["revision"] = revision
+        write_json(self.task_dir(task_id) / "revision-records" / f"{revision:04d}.json", record)
         state.update(revision=revision, contract_sha256=sha256_json(contract),
                      status="NEEDS_INPUT" if questions else "READY", questions=copy.deepcopy(questions))
+        state.setdefault("revision_history", []).append(record)
+        state.setdefault("applied_revision_proposals", []).append(proposal_id)
         state.pop("delivery", None)
         return self._commit(task_id, state)
 

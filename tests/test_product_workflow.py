@@ -8,6 +8,7 @@ from pathlib import Path
 
 from veritrail.canonical import sha256_json
 from yanji.artifacts import tree_identity
+from yanji import revision
 from yanji.store import read_json, write_json
 from yanji.workflow import Product
 
@@ -43,12 +44,21 @@ class WorkflowTests(unittest.TestCase):
                 {"id": "runs", "kind": "closure", "statement": "Program runs successfully", "left": {"check": "native", "path": "/facts/executed"}, "operator": "eq", "right": True},
                 {"id": "sum", "kind": "invariant", "statement": "Independent expected sum is 42", "left": {"check": "native", "path": "/facts/value"}, "operator": "eq", "right": 42}]}
         self.product = Product(self.root / "host")
+        self.revision_key = self.root / "revision-operator.key"
+        revision.create_operator_key(self.revision_key)
 
     def repair(self, broken=False):
         (self.workspace / "arithmetic.py").write_text("def add(a,b): return a " + ("-" if broken else "+") + " b\n", encoding="utf-8")
 
     def create(self):
-        return self.product.create("task", self.contract, self.workspace)
+        return self.product.create("task", self.contract, self.workspace, revision_key=self.revision_key)
+
+    def authorized_revision(self, contract):
+        proposal = self.product.propose_revision("task", contract)
+        decisions = [{"change_id": c["change_id"], "action": c["required_action"],
+                      "reason": "Operator explicitly approves this fixture revision"} for c in proposal["changes"]]
+        authorization = revision.authorize(proposal, self.revision_key, decisions)
+        return self.product.revise("task", proposal["proposal_id"], authorization, self.revision_key)
 
     def attempt(self):
         state = self.product.store.load("task")
@@ -110,7 +120,7 @@ class WorkflowTests(unittest.TestCase):
         revised = json.loads(json.dumps(self.contract))
         revised["version"] = 2
         revised["open_questions"] = ["Should negative integers be included?"]
-        self.product.revise("task", revised)
+        self.authorized_revision(revised)
         self.assertFalse(self.product.status("task")["delivery_eligible"])
         self.product.answer("task", "Keep this finite input only")
         self.assertEqual(self.product.status("task")["status"], "NEEDS_INPUT")
@@ -118,7 +128,7 @@ class WorkflowTests(unittest.TestCase):
             self.product.verify("task")
         revised["version"] = 3
         revised["open_questions"] = []
-        self.product.revise("task", revised)
+        self.authorized_revision(revised)
         self.assertTrue(self.product.verify("task")["delivery_eligible"])
 
     def test_agent_questions_fake_done_and_budget_are_not_success(self):

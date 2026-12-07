@@ -1,6 +1,8 @@
-# 验迹命令行产品 0.3
+# 验迹命令行产品 0.4
 
 `yanji` 把合同、候选、取证、M 裁决、修复复验和实际交付接成一个任务。`testlab` 保留原有单次实验接口。没有前端、模型账号依赖或必选 Agent 厂商。
+
+0.4 产品版增加可执行实验比较、有界诊断主张以及外部操作者授权的合同修订。版本号不表示方法论 v0.4 已全部实现：需求充分性与外部发布权限接管仍未实现。
 
 ## 从安装包运行
 
@@ -53,9 +55,69 @@ yanji --store host deliver --task payment --output release
 
 `precondition` 是充分性要求。适配器仍必须对每个事实标记是否具备观察资格：例如编译器基线与独立 Oracle 不符时，相关语义结果无资格。不是因为某个全局前提缺失，就抹去另一个已合格的反例。控制变量的说明本身不构成证明，应当有对应的前提或关系判据和原始观察。
 
-修订用 `revise --contract new.json`：保持合同 id、增加 version；旧尝试保留，原交付资格失效。不允许执行 Agent 为了通过自动删条目。`answer --text ...` 保存回答；冻结合同中的问题必须通过显式修订解决。普通 Agent 提问的回答会进入下一份 work-order。
+修订采用下文的“提案—逐项授权—生效”流程。旧 `revise --contract new.json` 入口关闭；不能仅提高版本号就替换义务。`answer --text ...` 保存回答；冻结合同中的问题必须通过授权修订解决。普通 Agent 提问的回答会进入下一份 work-order。
 
-如果初始化/修订时冻结检查包失败，该次修订保留为 BLOCKED。修复环境后提交更高 version 的修订恢复；本版本不覆写失败的工具冻结目录，也没有单独的工具冻结重试命令。
+初始化时冻结检查包失败，任务保留为 BLOCKED。已登记修订授权者的任务可在环境修复后提出修订；冻结提案失败不会切换当前合同。没有登记授权者的任务不能通过修订绕过这项限制。
+
+## 可执行控制变量与有界诊断
+
+v1 合同仍可验收，报告会明确标为 `metadata-only/1`，不授予受控实验或原因诊断资格。v2 在原字段上增加 `experiments`、`diagnoses`、`claims`；可生成完整实例：
+
+```console
+yanji method-sample --output controlled-example
+yanji method-demo --output controlled-run
+```
+
+实例真实启动独立 Python 进程并读取 SQLite。两个重复轮次分别比较单次收款和重复通知；金额、币种、初始余额、候选身份和环境固定。余额从 7 变 14，同时查到同一 request 的两条真实入账记录，才支持实例中限定的解释。这个 PASS 验收的是“完成有界诊断”，被诊断的程序刻意保留缺陷，不能称为修复成功。
+
+`method-demo` 另外运行五种攻击：同时改变币种、没有实际增加通知次数、漏报第二轮、机制证据缺失、混入旧 attempt。它们都不能获得该诊断任务的交付资格。观察事实有相应原始进程记录和数据库；坏实验不会被普通业务断言通过掩盖。
+
+每个 experiment 声明：
+
+| 字段 | 执行含义 |
+|---|---|
+| `binding` | 每个实验臂对应本次 candidate 和 attempt |
+| `fixed`, `environment`, `preconditions` | 逐项比较实际事实与预注册值；期望值也可绑定本轮 request |
+| `intervention` | 唯一预注册处理变量实际观察到的 before / after 值 |
+| `repetitions`, `trials` | 从合同生成必要轮次和基线/干预两臂分母；不能复用同一事实路径冒充不同轮次 |
+| `order` | 非空时检查声明的执行次序；空值明确不授予次序资格 |
+
+每个 diagnosis 列出候选解释、各轮两臂的预测和额外正面证据。一个必须验收的 claim 还要指定反驳每个登记竞争解释的预测。全部规则直接编入原 M 计划；`method` 报告从 M 的结果投影 `SUPPORTED / REFUTED / UNKNOWN / AMBIGUOUS`，没有另建一套裁决主干。
+
+仅修后通过、仅排除其他候选、仅在不同字段重述同一预测，不能代替正面证据。实验条件不合格时原因结论保持 UNKNOWN。M 的整体 FAIL 可以表示当前交付要求不满足；须结合逐项原因与 method 结论，不把坏实验中的数值差异误读成原因已被反驳。已具备资格的业务反例仍保留。
+
+这只约束登记过的变量、轮次、预测和正证据。实际观察及专业含义仍由指定的可信工具承担；不声称自动发现所有隐藏变量、穷尽所有并发时序或证明世界上不存在其他原因。自然语言 `controls` 本身仍不是可执行证据。
+
+## 合同修订授权与旧承诺
+
+创建任务时可登记一个外部操作者密钥的指纹。密钥不得放在候选、检查包、任务存储或 Git 仓库中，也不写入 Agent 工单；不带 `--revision-key` 创建的任务禁止修订。升级不会自动给历史任务补一个授权者。
+
+```console
+yanji operator-keygen --output /operator-private/revision.key
+yanji --store host init --task payment --contract example/contract.json --workspace example/workspace --revision-key /operator-private/revision.key
+yanji --store host propose-revision --task payment --contract revised.json --output proposal.json
+```
+
+提案包含原合同、新合同、逐项变化、实际新工具的冻结副本与身份、当前任务实例和有效期。同一路径的检查器内容变化也会列为 `change_authority`。提案生成后修改原工具目录不会改变待批准的冻结副本。
+
+操作者审阅 `proposal.json` 后，单独提供 `decisions.json` 数组；每个变化都有确切的 `change_id`、对应 `required_action` 和非空理由，例如：
+
+```json
+[{"change_id":"从提案复制的确切标识","action":"retire","reason":"该判据与已确认用途冲突；本次明确撤销，并保留原失败记录"}]
+```
+
+数组必须覆盖全部实际变化，不能用一句“全批准”替代。实际 ID 和动作以提案为准。由指定操作者签发后，宿主验证并生效：
+
+```console
+yanji authorize-revision --proposal proposal.json --decisions decisions.json --key /operator-private/revision.key --output authorization.json
+yanji --store host revise --task payment --proposal-id proposal-实际标识 --authorization authorization.json --key /operator-private/revision.key
+```
+
+签名绑定确切提案、任务实例、原版本、冻结检查工具和逐项决定。错误密钥、自报批准、删减决定、过期、跨任务、旧基线、修改提案或重复应用均拒绝。保留义务 ID 却降低阈值、换事实源、改变类型或收窄 scope，都属于需要授权的变化。未改的义务继续继承；被替换/撤销的义务、理由、旧合同和失败留在历史里。
+
+每次修订都重新验收，旧 PASS 不继承。状态与工单显示 `completion_scope=current_frozen_contract_only`、原目标和 `authorized_changes`，不会把新版通过说成原版要求也通过。
+
+这里的 HMAC 证明持有登记密钥的一方批准了这些字节，不证明自然人确实读懂，也不能阻止有同一系统账户任意读写权的进程窃取密钥或改写宿主。操作者与可信宿主共同持有密钥；隔离密钥与发布权限的部署机制属于后续范围，本轮没有实现。
 
 ## 外部专业工具与多文件项目
 
@@ -125,4 +187,4 @@ M 四态与任务状态分开。合格且有效的反例是 FAIL；缺少必需�
 
 该 gate 能控制自己的导出动作。宿主、任务存储、指定工具和已确定的合同语义是信任前提；同一账户的恶意进程若拥有改写全部宿主的权限，仍可绕过它。进程组/Job Object 管理超时和子进程生命周期，不等于恶意代码隔离。实际生产发布需要把部署凭据与交付入口放在受保护的执行环境。
 
-哈希不证明判据正确，不证明覆盖所有未来行为，也不证明合同充分。已有 Linux 实验不等于实现或验收完整 OS；固定 IR 实验不等于通用编译器证明。`controls` 的自然语言不由核心自动解释，观察器必须把相关条件落实为事实和规则。减少人工审查的净收益尚未通过用户对照实验证明。
+哈希不证明判据正确，不证明覆盖所有未来行为，也不证明合同充分。已有 Linux 实验不等于实现或验收完整 OS；固定 IR 实验不等于通用编译器证明。v2 只检查已登记的实验与有界解释，不自动补齐领域语义。减少人工审查的净收益尚未通过用户对照实验证明。

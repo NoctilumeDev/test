@@ -18,7 +18,7 @@ import veritrail
 from testlab.harness import observer_for, projected_facts
 from veritrail.canonical import sha256_json
 
-from . import agents, command_adapter, delivery
+from . import agents, command_adapter, delivery, revision
 from .artifacts import checked_path, snapshot_tree, tree_identity, verify_snapshot
 from .contract import validate_contract
 from .proof import evaluate
@@ -66,6 +66,9 @@ class Product:
 
     def _freeze_authorities(self, task_id: str, contract: dict, revision: int) -> None:
         selection = self._authority_file(task_id, revision)
+        self._freeze_authorities_at(task_id, contract, selection)
+
+    def _freeze_authorities_at(self, task_id: str, contract: dict, selection: Path) -> None:
         selection.parent.mkdir(parents=True, exist_ok=False)
         authorities = {}
         workspace = Path(self.store.load(task_id)["workspace"])
@@ -82,14 +85,17 @@ class Product:
         write_json(selection, {"authorities": authorities, "identity": current,
                                "sha256": sha256_json(current)})
 
-    def create(self, task_id: str, contract: dict, workspace: Path) -> dict:
+    def create(self, task_id: str, contract: dict, workspace: Path, *, revision_key: Path | None = None) -> dict:
         contract = validate_contract(contract)
         workspace = checked_path(Path(workspace))
         if _overlap(workspace, self.root):
             raise ValueError("Candidate workspace and host task store must be separate trees")
         tree_identity(workspace)
+        forbidden = [workspace, self.root] + [Path(c["adapter"]["pack"]) for c in contract["checks"]
+                                              if c["adapter"]["kind"] == "command"]
+        authority = revision.bind_authority(revision_key, forbidden) if revision_key is not None else None
         with self.store.locked(task_id):
-            state = self.store.create(task_id, contract, workspace)
+            state = self.store.create(task_id, contract, workspace, revision_authority=authority)
             try:
                 self._freeze_authorities(task_id, contract, state["revision"])
             except Exception:
@@ -99,20 +105,45 @@ class Product:
             self.store.append_event(task_id, "CONTRACT_SELECTED", {"revision": state["revision"]})
         return self.status(task_id)
 
-    def revise(self, task_id: str, contract: dict) -> dict:
+    def propose_revision(self, task_id: str, contract: dict, ttl_seconds=3600) -> dict:
         contract = validate_contract(contract)
         with self.store.locked(task_id):
+            state = self.store.load(task_id)
+            if not state.get("revision_authority"):
+                raise revision.RevisionError("Legacy task has no frozen operator authority; direct revision is forbidden")
             previous = self.store.current_contract(task_id)
             if contract["id"] != previous["id"] or contract["version"] <= previous["version"]:
                 raise ValueError("Revision must keep contract id and increase version")
-            state = self.store.revise(task_id, contract)
-            try:
-                self._freeze_authorities(task_id, contract, state["revision"])
-            except Exception:
-                state["status"] = "BLOCKED"
-                self.store.save(task_id, state)
-                raise
+            proposal_id = "proposal-" + uuid.uuid4().hex
+            directory = revision.proposal_directory(self.store, task_id, proposal_id)
+            self._freeze_authorities_at(task_id, contract, directory / "selection.json")
+            previous_file = self._authority_file(task_id, state["revision"])
+            old_selection = read_json(previous_file) if previous_file.exists() else None
+            proposal = revision.make_proposal(task_id, state, previous, contract, old_selection,
+                                             read_json(directory / "selection.json"), proposal_id, ttl_seconds)
+            write_json(directory / "proposal.json", proposal)
+            self.store.append_event(task_id, "REVISION_PROPOSED", {"proposal_id": proposal_id,
+                                                                   "proposal_sha256": proposal["proposal_sha256"]})
+            return proposal
+
+    def revise(self, task_id: str, proposal_id, authorization=None, key_path=None) -> dict:
+        if not isinstance(proposal_id, str) or authorization is None or key_path is None:
+            raise revision.RevisionError("Direct revision is forbidden; propose exact changes and supply signed operator authorization")
+        with self.store.locked(task_id):
+            state = self.store.revise(task_id, proposal_id=proposal_id, authorization=authorization, key_path=key_path)
+            self.store.append_event(task_id, "REVISION_AUTHORIZED", {
+                "proposal_id": proposal_id, "revision": state["revision"], "contract_sha256": state["contract_sha256"]})
         return self.status(task_id)
+
+    @staticmethod
+    def _commitment_status(state: dict) -> dict:
+        changes = [{k: v for k, v in item.items() if k != "authorization"}
+                   for item in state.get("revision_history", [])]
+        return {"completion_scope": "current_frozen_contract_only",
+                "original_contract_sha256": state.get("original_contract_sha256"),
+                "original_goal": state.get("original_goal"), "authorized_changes": changes,
+                "original_commitments_changed": any(
+                    c["path"] != "/version" for item in changes for c in item["changes"])}
 
     def _selected(self, task_id: str) -> tuple[dict, dict, dict]:
         state = self.store.load(task_id)
@@ -247,13 +278,14 @@ class Product:
                                      for item in observations.values())
             result = evaluate(contract, request, observations, None)
             recorded = read_json(attempt / "result.json")
-            for key in ("m_verdict", "execution_status", "ledger", "feedback"):
-                if result[key] != recorded[key]:
+            for key in ("m_verdict", "execution_status", "ledger", "feedback", "method"):
+                if result.get(key) != recorded.get(key):
                     checked["reasons"].append("PROOF_RECORD_CHANGED:" + key)
             if result["m_verdict"] != receipt["m_verdict"] or result["execution_status"] != receipt["execution_status"]:
                 checked["reasons"].append("RECEIPT_RESULT_CHANGED")
             checked.update(m_verdict=result["m_verdict"], execution_status=result["execution_status"],
-                           feedback=result["feedback"], ledger=result["ledger"], candidate=snapshot, request=request)
+                           feedback=result["feedback"], ledger=result["ledger"], candidate=snapshot, request=request,
+                           method=result.get("method"))
             if result["m_verdict"] != "PASS":
                 checked["reasons"].append("M_" + result["m_verdict"])
             if result["execution_status"] != "COMPLETED":
@@ -272,7 +304,7 @@ class Product:
                 effective = "STALE"
             return {"task_id": task_id, "status": effective, "recorded_status": state["status"],
                     "revision": state["revision"], "attempts": state["attempts"],
-                    "questions": state.get("questions", []), **checked}
+                    "questions": state.get("questions", []), **self._commitment_status(state), **checked}
 
     def work_order(self, task_id: str) -> dict:
         with self.store.locked(task_id):
@@ -280,6 +312,7 @@ class Product:
             return {"schema_version": 1, "task_id": task_id, "revision": state["revision"],
                     "contract": self.store.current_contract(task_id), "workspace": state["workspace"],
                     "answers": state.get("answers", []), "questions": state.get("questions", []),
+                    **self._commitment_status(state),
                     "feedback": self._recheck(task_id),
                     "protocol": {"actions": ["candidate", "ask", "blocked"],
                                  "completion": "Only host verification and delivery may establish completion; candidate action requests verification."}}

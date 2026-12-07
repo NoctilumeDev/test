@@ -154,7 +154,7 @@ class ProductStoreTests(unittest.TestCase):
         with self.assertRaises(ArtifactError):
             tree_identity(self.workspace)
 
-    def test_contract_revisions_and_failed_attempts_are_not_replaced(self):
+    def test_unauthorized_revision_cannot_replace_contract_or_failed_attempt(self):
         self.create()
         with self.store.locked("task"):
             attempt, directory = self.store.new_attempt("task")
@@ -162,8 +162,10 @@ class ProductStoreTests(unittest.TestCase):
             state = self.store.load("task")
             state["status"] = "REJECTED"
             self.store.save("task", state)
-            revised = self.store.revise("task", {**self.contract, "version": 2})
-        self.assertEqual(revised["revision"], 2)
+            with self.assertRaisesRegex(ValueError, "Direct revision is forbidden"):
+                self.store.revise("task", {**self.contract, "version": 2})
+            revised = self.store.load("task")
+        self.assertEqual(revised["revision"], 1)
         self.assertEqual(revised["attempts"], [attempt])
         self.assertEqual(read_json(directory / "result.json")["m_verdict"], "FAIL")
         self.assertEqual(read_json(self.store.task_dir("task") / "contracts/0001.json"), self.contract)
@@ -323,9 +325,9 @@ class ProductStoreTests(unittest.TestCase):
         with self.assertRaises(DeliveryError):
             export(self.store, "task", self.root / "changed", lambda _: verified)
         (self.workspace / "main.py").write_bytes(b"print('candidate')\n")
-        with self.store.locked("task"):
-            self.store.revise("task", {**self.contract, "version": 2})
-        with self.assertRaises(DeliveryError):
+        write_json(self.store.task_dir("task") / "contracts/0001.json",
+                   {**self.contract, "version": 2}, replace=True)
+        with self.assertRaises((DeliveryError, StoreError)):
             export(self.store, "task", self.root / "stale-contract", lambda _: verified)
 
     def test_delivery_rejects_old_attempt_and_overlapping_destinations(self):

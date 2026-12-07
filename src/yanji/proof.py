@@ -18,6 +18,7 @@ from veritrail.canonical import canonical_json_bytes, sha256_json
 from veritrail.evidence import import_evidence_document
 
 from .contract import ContractError, contract_digest, is_operand, validate_contract
+from .method import compiled_obligations, report as method_report
 
 
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -61,13 +62,14 @@ def make_plan(contract: dict, request: dict) -> dict:
     _request(contract, request)
     if contract["open_questions"]:
         raise ContractError("unresolved open_questions block acceptance and delivery")
+    obligations = contract["obligations"] + compiled_obligations(contract, request)
     specs, requirements, sufficient, integrity, assertions = [], [], [], [], []
     for check in contract["checks"]:
         check_id = check["id"]
         requirement = _id("check-", check_id)
         spec_id = _id("spec-", check_id)
         paths = set()
-        for obligation in contract["obligations"]:
+        for obligation in obligations:
             for value in (obligation["left"], obligation["right"]):
                 if is_operand(value) and value["check"] == check_id:
                     paths.add(value["path"])
@@ -88,14 +90,14 @@ def make_plan(contract: dict, request: dict) -> dict:
             integrity.append({"id": _id(name, check_id),
                 "left": {"requirement_id": requirement, "path": "/metadata/veritrail_observation/" + path},
                 "operator": "eq", "right": expected})
-    for obligation in contract["obligations"]:
+    for obligation in obligations:
         right = obligation["right"]
         rule = {"id": _id("obligation-", obligation["id"]), "left": _operand(obligation["left"]),
                 "operator": obligation["operator"], "right": _operand(right) if is_operand(right) else copy.deepcopy(right)}
         if obligation["kind"] == "precondition":
             sufficient.append(rule)
         else:
-            rule["severity"] = "HARD"
+            rule["severity"] = obligation.get("severity", "HARD")
             assertions.append(rule)
     return seal_acceptance_plan({"plan_kind": "ACCEPTANCE", "schema_version": "0.1",
         "plan_id": _id("contract-", contract["id"]), "version": contract["version"],
@@ -161,18 +163,25 @@ def evaluate(contract: dict, request: dict, observations: dict, output: Path | N
             output=Path(output), acceptance_id=_id("attempt-", request["attempt_id"]), execution_status=execution_status)
     rule_results = {row["id"]: row for row in decision["rule_results"]}
     ledger = []
-    for obligation in contract["obligations"]:
+    obligations = contract["obligations"] + compiled_obligations(contract, request)
+    for obligation in obligations:
         rule_id = _id("obligation-", obligation["id"])
         if rule_id not in rule_results:
             raise RuntimeError("M decision omitted a frozen obligation")
         result = copy.deepcopy(rule_results[rule_id])
-        ledger.append({"id": obligation["id"], "kind": obligation["kind"], "statement": obligation["statement"],
-                       "status": result["status"], "rule_result": result})
+        row = {"id": obligation["id"], "kind": obligation["kind"], "statement": obligation["statement"],
+               "status": result["status"], "rule_result": result}
+        if "method" in obligation:
+            row["method"] = copy.deepcopy(obligation["method"])
+        ledger.append(row)
     unresolved = [row["id"] for row in ledger if row["status"] not in ("PASS", "FAIL")]
     feedback = [{"obligation_id": row["id"], "status": row["status"],
                  "message": row["rule_result"]["explanation"]} for row in ledger if row["status"] != "PASS"]
     return {"m_verdict": decision["verdict"], "execution_status": execution_status, "plan": plan,
             "ledger": ledger, "feedback": feedback, "reasons": copy.deepcopy(decision["reasons"]),
-            "coverage": {"denominator": [row["id"] for row in contract["obligations"]],
-                         "expected": len(contract["obligations"]), "evaluated": len(ledger) - len(unresolved),
-                         "unresolved": unresolved, "complete": not unresolved}}
+            "coverage": {"denominator": [row["id"] for row in obligations],
+                         "expected": len(obligations), "evaluated": len(ledger) - len(unresolved),
+                         "unresolved": unresolved, "complete": not unresolved},
+            "method": method_report(contract, ledger, decision,
+                                    {check["id"]: rule_results[_id("complete-", check["id"])]["status"] == "PASS"
+                                     for check in contract["checks"]})}
