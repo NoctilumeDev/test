@@ -19,9 +19,14 @@ jobs:
         run: python -I -m testlab run --candidate experiments/ledger/candidate_fixed.py --contract contracts/ledger-v1.json --output runs/installed
       - name: Delivery readback
         run: python -I -m testlab check --candidate experiments/ledger/candidate_fixed.py --contract contracts/ledger-v1.json --output runs/installed
+      - name: Installed product repair and actual export
+        run: python -I -m yanji demo --output runs/product-demo
       - name: Three domain experiments (actual Linux kernel and GCC)
         if: runner.os == 'Linux'
         run: python -I scripts/run_domains.py --output runs/cross-domain
+      - name: Complete product across three real domains
+        if: runner.os == 'Linux'
+        run: python -I scripts/run_product_domains.py --output runs/product-domains
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

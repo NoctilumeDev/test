@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "distributed-local-transfer",
+  "version": 1,
+  "goal": "A bounded multi-process HTTP transfer experiment with independent durable service state",
+  "scope": "One host; two Python HTTP services bound only to 127.0.0.1; one SQLite database per service; a separately owned HTTP fault proxy; integer transfer of 125",
+  "assumptions": [
+    "The host and selected observer are trusted; fact validity is qualified by that observer."
+  ],
+  "exclusions": [
+    "production payment",
+    "multi-host network",
+    "network partition tolerance",
+    "all interleavings",
+    "automatic recovery without a caller retry",
+    "disk loss or physical crash durability",
+    "hostile candidate sandbox",
+    "general distributed-system correctness"
+  ],
+  "controls": [
+    "Fresh pair of databases per scenario; independent before-state readback must show sender balance 1000, receiver balance 0, and empty transfer ledgers on both sides. Fixed transfer amount 125. Proxy drops the first response only after the receiver has returned and the observer independently reads committed receiver state. Crash case kills the sender process, restarts the same database, then explicitly retries the same business ID."
+  ],
+  "open_questions": [],
+  "artifact": {
+    "entrypoint": "candidate.py"
+  },
+  "checks": [
+    {
+      "id": "domain",
+      "adapter": {
+        "kind": "builtin",
+        "domain": "distributed"
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "normal-closed-loop",
+      "kind": "closure",
+      "statement": "Sender debit, receiver credit and sender settlement must agree on one business ID and amount; retries and sender process restart must not duplicate either durable effect. The caller must receive HTTP 200 on the normal first request or the final retry; a final business error is a failed property, not missing evidence.",
+      "left": {
+        "check": "domain",
+        "path": "/facts/normal_closed_loop"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "lost-response-idempotent",
+      "kind": "invariant",
+      "statement": "Require lost_response_idempotent",
+      "left": {
+        "check": "domain",
+        "path": "/facts/lost_response_idempotent"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "crash-restart-closed-loop",
+      "kind": "invariant",
+      "statement": "Require crash_restart_closed_loop",
+      "left": {
+        "check": "domain",
+        "path": "/facts/crash_restart_closed_loop"
+      },
+      "operator": "eq",
+      "right": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "stage": "parallel implementation, before source freeze",
+  "windows": {"upstream_tests": 37, "local_tests": 100, "skipped": 5, "result": "PASS"},
+  "linux": {
+    "upstream_tests": 37,
+    "local_tests": 101,
+    "skipped": 1,
+    "result": "ERROR",
+    "test": "test_tampered_report_cannot_deliver",
+    "error": "ValueError: Host or selected verification tools changed; revise and reverify",
+    "classification": "The source tree was edited by concurrent implementation while the test's selected tool identity was frozen. The host rejected changed tools before reusing acceptance. This run does not qualify the final source."
+  },
+  "retained_policy": "Do not discard the first failure or count a mixed-source run as final validation. Rerun after code is stable."
+}

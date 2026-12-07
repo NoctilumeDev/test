@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "linux-memory-api",
+  "version": 1,
+  "goal": "Check a candidate C memory wrapper against actual Linux mmap, fork and mprotect behavior",
+  "scope": "One recorded Linux kernel and GCC toolchain; one page; one forked writer; private mapping and read-only protection",
+  "assumptions": [
+    "The host and selected observer are trusted; fact validity is qualified by that observer."
+  ],
+  "exclusions": [
+    "whole operating-system verification",
+    "MiniLinux kernel verification",
+    "kernel implementation correctness",
+    "all architectures or schedules",
+    "malicious native candidate containment",
+    "measured reduction of human work"
+  ],
+  "controls": [
+    "Fixed trusted probe, initial byte 17, child byte 99, page size from sysconf, finite process deadlines, no core dump; candidate alone changes"
+  ],
+  "open_questions": [],
+  "artifact": {
+    "entrypoint": "candidate.c"
+  },
+  "checks": [
+    {
+      "id": "domain",
+      "adapter": {
+        "kind": "builtin",
+        "domain": "operating_system"
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "writable-page-operates",
+      "kind": "closure",
+      "statement": "Compile the exact candidate with a separate observer, perform real page accesses and fork, read parent memory and kernel wait status, pass evidence to M, repair and rerun",
+      "left": {
+        "check": "domain",
+        "path": "/facts/writable_page_operates"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "fork-preserves-parent-page",
+      "kind": "invariant",
+      "statement": "Require fork_preserves_parent_page",
+      "left": {
+        "check": "domain",
+        "path": "/facts/fork_preserves_parent_page"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "readonly-write-traps",
+      "kind": "invariant",
+      "statement": "Require readonly_write_traps",
+      "left": {
+        "check": "domain",
+        "path": "/facts/readonly_write_traps"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "pre-linux-environment-available",
+      "kind": "precondition",
+      "statement": "Observe linux_environment_available",
+      "left": {
+        "check": "domain",
+        "path": "/facts/linux_environment_available"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "pre-probe-binary-built",
+      "kind": "precondition",
+      "statement": "Observe probe_binary_built",
+      "left": {
+        "check": "domain",
+        "path": "/facts/probe_binary_built"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "pre-target-writes-reached",
+      "kind": "precondition",
+      "statement": "Observe target_writes_reached",
+      "left": {
+        "check": "domain",
+        "path": "/facts/target_writes_reached"
+      },
+      "operator": "eq",
+      "right": true
+    }
+  ]
+}

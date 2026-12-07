@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "u8-optimizer",
+  "version": 1,
+  "goal": "Check one bounded optimizer through original and optimized native GCC executables and an independent integer oracle",
+  "scope": "The five testlab-u8-ir/v1 expressions add8(x,k)>x; x exhaustively 0..255, k in [1,2,127,128,255]; add8 is addition modulo 256; observable output is Boolean",
+  "assumptions": [
+    "The host and selected observer are trusted; fact validity is qualified by that observer."
+  ],
+  "exclusions": [
+    "all compiler transformations",
+    "all IR programs",
+    "signed overflow semantics",
+    "LLVM poison or undef",
+    "proof of GCC",
+    "all architectures",
+    "hostile-code sandbox",
+    "measured reduction of human work"
+  ],
+  "controls": [
+    "Identical emitter, GCC identity and flags, input domain and native driver for source and candidate; only candidate IR transformation changes"
+  ],
+  "open_questions": [],
+  "artifact": {
+    "entrypoint": "candidate.py"
+  },
+  "checks": [
+    {
+      "id": "domain",
+      "adapter": {
+        "kind": "builtin",
+        "domain": "compiler"
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "candidate-compiles",
+      "kind": "closure",
+      "statement": "Freeze IR and optimizer; interpret original IR independently; lower original and optimized IR through a trusted emitter; compile and execute both with real GCC; compare all 1280 outputs; retain failures before repair and rerun",
+      "left": {
+        "check": "domain",
+        "path": "/facts/candidate_compiles"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "semantics-preserved",
+      "kind": "invariant",
+      "statement": "Require semantics_preserved",
+      "left": {
+        "check": "domain",
+        "path": "/facts/semantics_preserved"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "boundary-cases-preserved",
+      "kind": "invariant",
+      "statement": "Require boundary_cases_preserved",
+      "left": {
+        "check": "domain",
+        "path": "/facts/boundary_cases_preserved"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "pre-baseline-matches-oracle",
+      "kind": "precondition",
+      "statement": "Observe baseline_matches_oracle",
+      "left": {
+        "check": "domain",
+        "path": "/facts/baseline_matches_oracle"
+      },
+      "operator": "eq",
+      "right": true
+    }
+  ]
+}

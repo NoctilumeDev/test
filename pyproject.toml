@@ -4,18 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "veritrail-testlab"
-version = "0.2.0"
-description = "Bounded, headless experiments with the extracted VeriTrail M acceptance core"
+version = "0.3.0"
+description = "Headless contract, evidence, repair and exact-artifact delivery with VeriTrail M"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}
 dependencies = []
 
 [project.scripts]
 testlab = "testlab.__main__:main"
+yanji = "yanji.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 testlab = ["*.c"]
+yanji = ["data/*/*.json", "data/*/broken/*", "data/*/fixed/*", "data/*/attacks/*"]
 

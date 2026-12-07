@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "id": "sqlite-transfer",
+  "version": 1,
+  "goal": "A bounded local transfer experiment; not a production payment system",
+  "scope": "One host, SQLite, two Python processes, integer balances, a fixed transfer of 125",
+  "assumptions": [
+    "The host and selected observer are trusted; fact validity is qualified by that observer."
+  ],
+  "exclusions": [
+    "real payment provider",
+    "production distribution",
+    "all schedules",
+    "arbitrary hostile candidate",
+    "measured reduction of human work"
+  ],
+  "controls": [
+    "Fresh database per scenario; same initial balances, transfer amount, schema and observer. Change only duplicate scheduling, retry or injected database failure."
+  ],
+  "open_questions": [],
+  "artifact": {
+    "entrypoint": "candidate.py"
+  },
+  "checks": [
+    {
+      "id": "domain",
+      "adapter": {
+        "kind": "builtin",
+        "domain": "ledger"
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "normal-payment-consistent",
+      "kind": "closure",
+      "statement": "Run real candidate, read actual databases, evaluate frozen requirements, retain failure, repair candidate, rerun, recheck exact delivery artifact",
+      "left": {
+        "check": "domain",
+        "path": "/facts/normal_payment_consistent"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "concurrent-idempotent",
+      "kind": "invariant",
+      "statement": "Require concurrent_idempotent",
+      "left": {
+        "check": "domain",
+        "path": "/facts/concurrent_idempotent"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "lost-ack-retry-idempotent",
+      "kind": "invariant",
+      "statement": "Require lost_ack_retry_idempotent",
+      "left": {
+        "check": "domain",
+        "path": "/facts/lost_ack_retry_idempotent"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "rollback-atomic",
+      "kind": "invariant",
+      "statement": "Require rollback_atomic",
+      "left": {
+        "check": "domain",
+        "path": "/facts/rollback_atomic"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "pre-concurrency-overlapped",
+      "kind": "precondition",
+      "statement": "Observe concurrency_overlapped",
+      "left": {
+        "check": "domain",
+        "path": "/facts/concurrency_overlapped"
+      },
+      "operator": "eq",
+      "right": true
+    },
+    {
+      "id": "pre-rollback-fault-observed",
+      "kind": "precondition",
+      "statement": "Observe rollback_fault_observed",
+      "left": {
+        "check": "domain",
+        "path": "/facts/rollback_fault_observed"
+      },
+      "operator": "eq",
+      "right": true
+    }
+  ]
+}
