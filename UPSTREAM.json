@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/NoctilumeDev/VeriTrail",
+  "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+  "upstream_version": "0.13.0",
+  "roots": [
+    "veritrail.acceptance_plan",
+    "veritrail.acceptance_evaluation",
+    "veritrail.acceptance_reporting"
+  ],
+  "dependency_policy": "Complete recursive static in-package import closure, including imports inside functions; original module bytes are unchanged.",
+  "dependencies": {
+    "veritrail.__init__": [],
+    "veritrail.acceptance_evaluation": [
+      "veritrail.acceptance_plan",
+      "veritrail.canonical",
+      "veritrail.errors",
+      "veritrail.evidence"
+    ],
+    "veritrail.acceptance_plan": [
+      "veritrail.canonical",
+      "veritrail.errors",
+      "veritrail.jsonio",
+      "veritrail.privacy"
+    ],
+    "veritrail.acceptance_reporting": [
+      "veritrail.acceptance_evaluation",
+      "veritrail.acceptance_plan",
+      "veritrail.atomic_publish",
+      "veritrail.canonical",
+      "veritrail.errors",
+      "veritrail.evidence",
+      "veritrail.markdown",
+      "veritrail.resource_limits"
+    ],
+    "veritrail.argument_policy": [],
+    "veritrail.atomic_publish": [
+      "veritrail.errors"
+    ],
+    "veritrail.bootstrap_evidence": [
+      "veritrail.bootstrap_lifecycle",
+      "veritrail.canonical",
+      "veritrail.command_execution",
+      "veritrail.errors",
+      "veritrail.evidence",
+      "veritrail.plan",
+      "veritrail.project_profile",
+      "veritrail.windows_job"
+    ],
+    "veritrail.bootstrap_lifecycle": [
+      "veritrail.bootstrap_preview",
+      "veritrail.errors",
+      "veritrail.project_profile",
+      "veritrail.stop_control",
+      "veritrail.windows_job",
+      "veritrail.windows_readiness",
+      "veritrail.windows_service"
+    ],
+    "veritrail.bootstrap_preview": [
+      "veritrail.canonical",
+      "veritrail.command_preview",
+      "veritrail.errors",
+      "veritrail.plan",
+      "veritrail.project_profile",
+      "veritrail.subject_snapshot",
+      "veritrail.windows_job",
+      "veritrail.windows_tcp"
+    ],
+    "veritrail.canonical": [],
+    "veritrail.command_execution": [
+      "veritrail.canonical",
+      "veritrail.command_preview",
+      "veritrail.errors",
+      "veritrail.evidence",
+      "veritrail.privacy",
+      "veritrail.resources",
+      "veritrail.subject_snapshot",
+      "veritrail.windows_job"
+    ],
+    "veritrail.command_preview": [
+      "veritrail.canonical",
+      "veritrail.errors",
+      "veritrail.jsonio",
+      "veritrail.plan",
+      "veritrail.privacy",
+      "veritrail.subject_snapshot",
+      "veritrail.windows_job"
+    ],
+    "veritrail.errors": [],
+    "veritrail.evidence": [
+      "veritrail.bootstrap_evidence",
+      "veritrail.canonical",
+      "veritrail.errors",
+      "veritrail.image_geometry",
+      "veritrail.jsonio",
+      "veritrail.privacy",
+      "veritrail.resource_limits"
+    ],
+    "veritrail.image_geometry": [],
+    "veritrail.jsonio": [
+      "veritrail.errors"
+    ],
+    "veritrail.markdown": [],
+    "veritrail.plan": [
+      "veritrail.argument_policy",
+      "veritrail.canonical",
+      "veritrail.errors",
+      "veritrail.jsonio",
+      "veritrail.privacy",
+      "veritrail.project_profile",
+      "veritrail.resource_limits"
+    ],
+    "veritrail.privacy": [],
+    "veritrail.project_profile": [
+      "veritrail.argument_policy",
+      "veritrail.canonical",
+      "veritrail.errors",
+      "veritrail.jsonio",
+      "veritrail.privacy"
+    ],
+    "veritrail.resource_limits": [],
+    "veritrail.resources": [
+      "veritrail.canonical"
+    ],
+    "veritrail.stop_control": [],
+    "veritrail.subject_snapshot": [
+      "veritrail.canonical",
+      "veritrail.errors"
+    ],
+    "veritrail.windows_job": [
+      "veritrail.argument_policy",
+      "veritrail.errors"
+    ],
+    "veritrail.windows_readiness": [
+      "veritrail.errors",
+      "veritrail.stop_control",
+      "veritrail.windows_service",
+      "veritrail.windows_tcp"
+    ],
+    "veritrail.windows_service": [
+      "veritrail.errors",
+      "veritrail.windows_job",
+      "veritrail.windows_tcp"
+    ],
+    "veritrail.windows_tcp": [
+      "veritrail.errors"
+    ]
+  },
+  "files": [
+    {
+      "source_path": "src/veritrail/__init__.py",
+      "destination": "src/veritrail/__init__.py",
+      "sha256": "a37bca230c0a6264436fa665e7787d722bd56404ecbbd3e01542f352350ce657",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/acceptance_evaluation.py",
+      "destination": "src/veritrail/acceptance_evaluation.py",
+      "sha256": "b976bdb97717dafeb5107559d93302d9b82ad5dd61aeba46bb9cbc8743f3dd25",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/acceptance_plan.py",
+      "destination": "src/veritrail/acceptance_plan.py",
+      "sha256": "d7f913d705fa0b4c78fb3815c6cde6f3e8fb75404051fa47d63986911234d154",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/acceptance_reporting.py",
+      "destination": "src/veritrail/acceptance_reporting.py",
+      "sha256": "9ef6bee381ee4724ac1a08848d544fe7c253ea5239b1702896824fb3f4e83eda",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/argument_policy.py",
+      "destination": "src/veritrail/argument_policy.py",
+      "sha256": "968330cf5ef10010d94a0b87973d8954303a0e530abdf49781d98f19f88d636f",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/atomic_publish.py",
+      "destination": "src/veritrail/atomic_publish.py",
+      "sha256": "69cd9d0a1696126a6b9635040b8bf02541641b169e037e113230915dc82ee31a",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/bootstrap_evidence.py",
+      "destination": "src/veritrail/bootstrap_evidence.py",
+      "sha256": "724d7dab37dad2d5b07b24fe60f58d05d6d04a30518c589a573ac8498d76c9c9",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/bootstrap_lifecycle.py",
+      "destination": "src/veritrail/bootstrap_lifecycle.py",
+      "sha256": "5d291d02cb7a27434f8b5ec37fffbac57dc14781076ca151cd12e8e5c2da6850",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/bootstrap_preview.py",
+      "destination": "src/veritrail/bootstrap_preview.py",
+      "sha256": "abf13913757a9327649c5d2497ae5cbfbc3fdbd20949ee14dfcdc969793bbdb2",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/canonical.py",
+      "destination": "src/veritrail/canonical.py",
+      "sha256": "729f6e012d61415dc200e941513c5447f01c41f2030224f68ca94249d482054b",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/command_execution.py",
+      "destination": "src/veritrail/command_execution.py",
+      "sha256": "106e4966a668387632ab284e9c337045f070313dc417b17e5b84dfbeab28fa02",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/command_preview.py",
+      "destination": "src/veritrail/command_preview.py",
+      "sha256": "a2a0bc2ea258cd6c49e79dcf44bbf7321e841b844448a380e21dd6920131153d",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/errors.py",
+      "destination": "src/veritrail/errors.py",
+      "sha256": "cac6e1090cf3ab1a432d6fda3979c93f9bd4f7e24d9622fb28f54306a3fe50a3",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/evidence.py",
+      "destination": "src/veritrail/evidence.py",
+      "sha256": "44279c2281013d1286cbd16e4635db2deb7b404d27affd5434f7ab7eb0726957",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/image_geometry.py",
+      "destination": "src/veritrail/image_geometry.py",
+      "sha256": "97343bbb7df95dbb24384c1bd94d8bf85a4c94f2080474e8454825ec1c8f0fa6",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/jsonio.py",
+      "destination": "src/veritrail/jsonio.py",
+      "sha256": "c92c2c5567100db6f0b34a71f5c6a3e206c04ce9c3743272eae3dad05a52e5b5",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/markdown.py",
+      "destination": "src/veritrail/markdown.py",
+      "sha256": "836907dd36600dd77fc474ec416370d2f3aba7f2040e8c4fdba99aa8ffe6963c",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/plan.py",
+      "destination": "src/veritrail/plan.py",
+      "sha256": "f4f2a5cd0f0fd35de72bb15cc7e7eeced97bc5a740f2429084a5bdc294297263",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/privacy.py",
+      "destination": "src/veritrail/privacy.py",
+      "sha256": "662c0d70086643ddc2fad6cc63dc219b83bc6374467d47d169d03c231a445c5f",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/project_profile.py",
+      "destination": "src/veritrail/project_profile.py",
+      "sha256": "b0d32607ec3b1db0d34551a74947158dc341eafd54ccf8b02160d8d143e1881b",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/resource_limits.py",
+      "destination": "src/veritrail/resource_limits.py",
+      "sha256": "4f3905c55ee596bfab81c49d006390b560d2cf9da71264a7c6f363b38cc667f0",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/resources.py",
+      "destination": "src/veritrail/resources.py",
+      "sha256": "0e5f576e6e4b094fe9cd8d3d128a2c3214918cb4e4a43ea472daced0280bd774",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/stop_control.py",
+      "destination": "src/veritrail/stop_control.py",
+      "sha256": "97420ba570c2ac2e818eed8fcfb118131643e92f9e7e5151a56d1d5ebcf3609d",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/subject_snapshot.py",
+      "destination": "src/veritrail/subject_snapshot.py",
+      "sha256": "a4229d2fcfe83f23fc894c4d5ca0a4997ff197dd26627444cd17bafa15e2996a",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/windows_job.py",
+      "destination": "src/veritrail/windows_job.py",
+      "sha256": "eb93794ec642912a0104326fb204710a4b52b372d51a2300c75a05f26764ecdd",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/windows_readiness.py",
+      "destination": "src/veritrail/windows_readiness.py",
+      "sha256": "2db4eb4fe903d20f29329c5ae588981cb8cbd1b24d51b4333f55b58cdfd8f3fb",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/windows_service.py",
+      "destination": "src/veritrail/windows_service.py",
+      "sha256": "b96fb182ffa747f8dd8679919cb28f9aa4342ea9f6d9524e49ca4b68ef8d29e7",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "src/veritrail/windows_tcp.py",
+      "destination": "src/veritrail/windows_tcp.py",
+      "sha256": "c3fa30c85cd395e71463eac3e8c3ae417f47080e7555a8f418f11eabd640abda",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "tests/__init__.py",
+      "destination": "tests/upstream/tests/__init__.py",
+      "sha256": "bfc62c36b33b426dbd7bd73e26f0c1e23068f0a53ea0f810774e2c8484aacb1d",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "tests/support.py",
+      "destination": "tests/upstream/tests/support.py",
+      "sha256": "3bfa01d5b05a2e592aebb6f8aafe137aba12034658b5436a01907c69c14f32df",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "tests/test_acceptance_plan.py",
+      "destination": "tests/upstream/tests/test_acceptance_plan.py",
+      "sha256": "38cb3992c66fdaf20edc3dda2903960755b01fc163d8823a0848ee7ce7214c36",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "tests/test_acceptance_evaluation.py",
+      "destination": "tests/upstream/tests/test_acceptance_evaluation.py",
+      "sha256": "259df66c1bff3fcb309e2aa1f0e57056063b77e6381a2021c861b1ddb079b3bc",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "tests/test_markdown.py",
+      "destination": "tests/upstream/tests/test_markdown.py",
+      "sha256": "afa24981aad4576c6038b4778e4731d7ef5a24978bac2af01d44753be187667f",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "tests/test_atomic_publish.py",
+      "destination": "tests/upstream/tests/test_atomic_publish.py",
+      "sha256": "c4f7ad937afdf0223ed61f0947b05bc0bccdab302ebe80b17469a368a4cd0780",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "examples/minimal/plan.json",
+      "destination": "tests/upstream/examples/minimal/plan.json",
+      "sha256": "8df398e08a014aa1434c431446bb93218140cbc59dbaab686ca6298aaf9bad8f",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "examples/preflight/plan-proceed.json",
+      "destination": "tests/upstream/examples/preflight/plan-proceed.json",
+      "sha256": "8ba7b1546eaf9cd9b14a52e6f6fd1c1f41bbd468e8b573c4fb6255a3b7e127d6",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "examples/browser/plan.json",
+      "destination": "tests/upstream/examples/browser/plan.json",
+      "sha256": "7e58cbe9a406fae7d9eb1bbeaf66032cce941cfba279a73284512706b00ecdc9",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "examples/orchestration/plan.json",
+      "destination": "tests/upstream/examples/orchestration/plan.json",
+      "sha256": "a0208cebb2bdd7626eb4ab0dfba28990aae48c712569630c8683dd918586a01f",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    },
+    {
+      "source_path": "LICENSE",
+      "destination": "LICENSE",
+      "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+      "commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+      "modified": false
+    }
+  ],
+  "selected_upstream_tests": [
+    "tests/test_acceptance_plan.py",
+    "tests/test_acceptance_evaluation.py",
+    "tests/test_markdown.py",
+    "tests/test_atomic_publish.py"
+  ],
+  "test_fixture_layout": "Original tests/ and examples/ layouts are nested under tests/upstream/ so unmodified tests.support ROOT resolves correctly.",
+  "excluded_tests": [
+    {
+      "source_path": "tests/test_acceptance_reporting.py",
+      "reason": "Top-level imports require legacy CLI, catalog, comparison, pairing and batching outside this acceptance-root closure. The original test file is not copied or selectively rewritten; acceptance_reporting needs separate experiment tests."
+    }
+  ],
+  "boundaries": [
+    "This is an extraction of acceptance plan/evaluation/reporting, not all M-series capabilities.",
+    "bootstrap/command/Windows modules are retained only because upstream evidence imports them; their runtime operations are not invoked by the selected test suite.",
+    "No frontend, CLI entry point, R1 schema fixtures or repository documentation is extracted.",
+    "Local digest verification checks consistency with this manifest; it is not an independent upstream signature or semantic-correctness proof."
+  ],
+  "generated_files": [
+    "UPSTREAM.json",
+    "scripts/verify_upstream.py",
+    "NOTICE"
+  ]
+}

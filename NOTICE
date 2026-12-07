@@ -1,0 +1,8 @@
+This experiment contains unmodified files extracted from VeriTrail.
+Upstream: https://github.com/NoctilumeDev/VeriTrail
+Commit: 227cc93f06d0f02eb00f4651c9168592a1141ff6
+Upstream package version: 0.13.0
+License: Apache License, Version 2.0; see LICENSE.
+No upstream NOTICE file was present at this commit.
+UPSTREAM.json records the source path and SHA-256 of every copied file.
+Experiment packaging, harness and verification utility are separate additions.

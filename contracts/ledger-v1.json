@@ -1,0 +1,17 @@
+{
+  "id": "sqlite-transfer",
+  "version": 1,
+  "purpose": "A bounded local transfer experiment; not a production payment system",
+  "scope": "One host, SQLite, two Python processes, integer balances, a fixed transfer of 125",
+  "required_facts": [
+    "normal_payment_consistent",
+    "concurrent_idempotent",
+    "lost_ack_retry_idempotent",
+    "rollback_atomic"
+  ],
+  "experiment_preconditions": ["concurrency_overlapped", "rollback_fault_observed"],
+  "minimum_closure": "Run real candidate, read actual databases, evaluate frozen requirements, retain failure, repair candidate, rerun, recheck exact delivery artifact",
+  "controls": "Fresh database per scenario; same initial balances, transfer amount, schema and observer. Change only duplicate scheduling, retry or injected database failure.",
+  "non_claims": ["real payment provider", "production distribution", "all schedules", "arbitrary hostile candidate", "measured reduction of human work"]
+}
+

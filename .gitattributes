@@ -1,0 +1,7 @@
+* text=auto eol=lf
+src/veritrail/** -text
+tests/upstream/** -text
+LICENSE -text
+*.sqlite -text
+*.db -text
+

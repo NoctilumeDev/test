@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veritrail-testlab"
+version = "0.1.0"
+description = "Bounded, headless experiments with the extracted VeriTrail M acceptance core"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = []
+
+[project.scripts]
+testlab = "testlab.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

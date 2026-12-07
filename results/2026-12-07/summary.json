@@ -1,0 +1,410 @@
+{
+  "date": "2026-12-07",
+  "upstream_commit": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+  "local_tests": {
+    "upstream": 37,
+    "host_and_observer": 22
+  },
+  "attempts": [
+    {
+      "name": "01-initial-failure",
+      "archive": "01-initial-failure.zip",
+      "archive_sha256": "a114d818878d92b4d63b048a7cfca90236a458464f1ec6371b18f0d638dc886c",
+      "archive_bytes": 32054,
+      "request": {
+        "candidate_sha256": "0ca79e2db1622401f17c07af59523dc17a33285cfade9b7b28dac1b83c631a24",
+        "contract_sha256": "ace304a94c12acf79ca67fca617c29327e0c1a3ed827b0276aa0511b0aeaf17f",
+        "run_id": "run-e895cd4f3371408ab438f76c674dd2b0",
+        "tools_sha256": "858630cad47723409ce21788f1e32b27f69320ee088de50496b9bd186ab274d2"
+      },
+      "execution_status": "COMPLETED",
+      "m_verdict": "FAIL",
+      "facts": {
+        "concurrency_overlapped": true,
+        "concurrent_idempotent": false,
+        "lost_ack_retry_idempotent": true,
+        "measurements": {
+          "concurrent": {
+            "accounts": {
+              "merchant": 250,
+              "payer": 750
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-concurrent",
+                "id": 1
+              },
+              {
+                "amount": 125,
+                "business_id": "payment-concurrent",
+                "id": 2
+              }
+            ],
+            "ledger_count": 2
+          },
+          "lost_ack": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-lost_ack",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "normal": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-normal",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "rollback": {
+            "accounts": {
+              "merchant": 0,
+              "payer": 875
+            },
+            "ledger": [],
+            "ledger_count": 0
+          }
+        },
+        "normal_payment_consistent": true,
+        "rollback_atomic": false,
+        "rollback_fault_observed": true
+      },
+      "scenario_validity": null
+    },
+    {
+      "name": "02-repaired",
+      "archive": "02-repaired.zip",
+      "archive_sha256": "b41b1edc50a00383648c525a725c07824a24b4b12c11397eefd1c6bc70a106fc",
+      "archive_bytes": 32534,
+      "request": {
+        "candidate_sha256": "ede20893c2e25604b8278fdeeef81b23b14c92d65adc08b6803d73fa30fe8bde",
+        "contract_sha256": "ace304a94c12acf79ca67fca617c29327e0c1a3ed827b0276aa0511b0aeaf17f",
+        "run_id": "run-52f4917c79c4443d8634fe8f46db0717",
+        "tools_sha256": "858630cad47723409ce21788f1e32b27f69320ee088de50496b9bd186ab274d2"
+      },
+      "execution_status": "COMPLETED",
+      "m_verdict": "PASS",
+      "facts": {
+        "concurrency_overlapped": true,
+        "concurrent_idempotent": true,
+        "lost_ack_retry_idempotent": true,
+        "measurements": {
+          "concurrent": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-concurrent",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "lost_ack": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-lost_ack",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "normal": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-normal",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "rollback": {
+            "accounts": {
+              "merchant": 0,
+              "payer": 1000
+            },
+            "ledger": [],
+            "ledger_count": 0
+          }
+        },
+        "normal_payment_consistent": true,
+        "rollback_atomic": true,
+        "rollback_fault_observed": true
+      },
+      "scenario_validity": null
+    },
+    {
+      "name": "03-reviewed-failure",
+      "archive": "03-reviewed-failure.zip",
+      "archive_sha256": "504c215ddfaa502168eab333dca29a12f0c5d97aa6dc74173a99fc7bb3136315",
+      "archive_bytes": 32249,
+      "request": {
+        "candidate_sha256": "0ca79e2db1622401f17c07af59523dc17a33285cfade9b7b28dac1b83c631a24",
+        "contract_sha256": "ace304a94c12acf79ca67fca617c29327e0c1a3ed827b0276aa0511b0aeaf17f",
+        "run_id": "run-fd9be418ccff48ef97d35970fd9d865a",
+        "tools_sha256": "dfbddbb20e85a8c16bdb5421aa23bcf0a28c270f6ddcd3b13e7a41ad09f26dc2"
+      },
+      "execution_status": "COMPLETED",
+      "m_verdict": "FAIL",
+      "facts": {
+        "concurrency_overlapped": true,
+        "concurrent_idempotent": false,
+        "lost_ack_retry_idempotent": true,
+        "measurements": {
+          "concurrent": {
+            "accounts": {
+              "merchant": 250,
+              "payer": 750
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-concurrent",
+                "id": 1
+              },
+              {
+                "amount": 125,
+                "business_id": "payment-concurrent",
+                "id": 2
+              }
+            ],
+            "ledger_count": 2
+          },
+          "lost_ack": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-lost_ack",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "normal": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-normal",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "rollback": {
+            "accounts": {
+              "merchant": 0,
+              "payer": 875
+            },
+            "ledger": [],
+            "ledger_count": 0
+          }
+        },
+        "normal_payment_consistent": true,
+        "rollback_atomic": false,
+        "rollback_fault_observed": true
+      },
+      "scenario_validity": {
+        "concurrent": true,
+        "lost_ack": true,
+        "normal": true,
+        "rollback": true
+      }
+    },
+    {
+      "name": "04-reviewed-pass",
+      "archive": "04-reviewed-pass.zip",
+      "archive_sha256": "8f3c864f1fbdf0061f80a8f4c20115997650a5a9301ec0446c731a4122fdd057",
+      "archive_bytes": 32725,
+      "request": {
+        "candidate_sha256": "ede20893c2e25604b8278fdeeef81b23b14c92d65adc08b6803d73fa30fe8bde",
+        "contract_sha256": "ace304a94c12acf79ca67fca617c29327e0c1a3ed827b0276aa0511b0aeaf17f",
+        "run_id": "run-66794e93213c470b87919d27b374a8bf",
+        "tools_sha256": "dfbddbb20e85a8c16bdb5421aa23bcf0a28c270f6ddcd3b13e7a41ad09f26dc2"
+      },
+      "execution_status": "COMPLETED",
+      "m_verdict": "PASS",
+      "facts": {
+        "concurrency_overlapped": true,
+        "concurrent_idempotent": true,
+        "lost_ack_retry_idempotent": true,
+        "measurements": {
+          "concurrent": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-concurrent",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "lost_ack": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-lost_ack",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "normal": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-normal",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "rollback": {
+            "accounts": {
+              "merchant": 0,
+              "payer": 1000
+            },
+            "ledger": [],
+            "ledger_count": 0
+          }
+        },
+        "normal_payment_consistent": true,
+        "rollback_atomic": true,
+        "rollback_fault_observed": true
+      },
+      "scenario_validity": {
+        "concurrent": true,
+        "lost_ack": true,
+        "normal": true,
+        "rollback": true
+      }
+    },
+    {
+      "name": "05-installed-pass",
+      "archive": "05-installed-pass.zip",
+      "archive_sha256": "a45d588fb479c1f8108eb754d8da1079825b11d240f49bffe37d7bea24e94c49",
+      "archive_bytes": 32767,
+      "request": {
+        "candidate_sha256": "ede20893c2e25604b8278fdeeef81b23b14c92d65adc08b6803d73fa30fe8bde",
+        "contract_sha256": "ace304a94c12acf79ca67fca617c29327e0c1a3ed827b0276aa0511b0aeaf17f",
+        "run_id": "run-f6bbfbd06b4d43b5a9543a4df90658b5",
+        "tools_sha256": "a675254932578ec9dc573ca3d4bd75d9288cecc0e558d078871c8c030b7ea476"
+      },
+      "execution_status": "COMPLETED",
+      "m_verdict": "PASS",
+      "facts": {
+        "concurrency_overlapped": true,
+        "concurrent_idempotent": true,
+        "lost_ack_retry_idempotent": true,
+        "measurements": {
+          "concurrent": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-concurrent",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "lost_ack": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-lost_ack",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "normal": {
+            "accounts": {
+              "merchant": 125,
+              "payer": 875
+            },
+            "ledger": [
+              {
+                "amount": 125,
+                "business_id": "payment-normal",
+                "id": 1
+              }
+            ],
+            "ledger_count": 1
+          },
+          "rollback": {
+            "accounts": {
+              "merchant": 0,
+              "payer": 1000
+            },
+            "ledger": [],
+            "ledger_count": 0
+          }
+        },
+        "normal_payment_consistent": true,
+        "rollback_atomic": true,
+        "rollback_fault_observed": true
+      },
+      "scenario_validity": {
+        "concurrent": true,
+        "lost_ack": true,
+        "normal": true,
+        "rollback": true
+      }
+    }
+  ]
+}
