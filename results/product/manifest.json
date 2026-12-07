@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "product_version": "0.3.0",
+  "code_commit": "c82bc80d8bd72737e569250fe92434b395bb439c",
+  "source_upstream": "227cc93f06d0f02eb00f4651c9168592a1141ff6",
+  "results": {
+    "ledger": {
+      "broken": "FAIL",
+      "fixed": "PASS",
+      "readback": "DELIVERED",
+      "eligible": true
+    },
+    "compiler": {
+      "broken": "FAIL",
+      "fixed": "PASS",
+      "readback": "DELIVERED",
+      "eligible": true,
+      "compensating_attack": null
+    },
+    "distributed": {
+      "broken": "FAIL",
+      "fixed": "PASS",
+      "readback": "DELIVERED",
+      "eligible": true,
+      "compensating_attack": "FAIL"
+    },
+    "operating_system": {
+      "broken": "FAIL",
+      "fixed": "PASS",
+      "readback": "DELIVERED",
+      "eligible": true,
+      "compensating_attack": null
+    }
+  },
+  "packaging_note": "All 61 packaged source/sample files match the working tree. Four sample contract JSON files use CRLF in this wheel vs Git LF; their parsed canonical contracts are identical.",
+  "artifact_scope": "Exact recorded finite cases and trusted-host export only; not entire-domain correctness or measured cognitive savings.",
+  "files": {
+    "installed-linux-domains.zip": {
+      "sha256": "94157ce8fb10e0eb3b00c2ce4767be726be635d10756e8a7957281612fcfff03",
+      "bytes": 1662565
+    },
+    "installed-windows-demo.zip": {
+      "sha256": "beae377e50b5ebe0f80ca46c8556d316f2c1cb859767b68c62eda2b2eff6c5e8",
+      "bytes": 442047
+    },
+    "post-readiness-before-alias-fix/ci-linux-product-domains.zip": {
+      "sha256": "a3707f9fdab604fd5842ef69e20f6036350c70ed0db607f4a82fbc81e8901475",
+      "bytes": 1648647
+    },
+    "post-readiness-before-alias-fix/ci-windows-failure.log.zip": {
+      "sha256": "4f10dda244ff16ad5eaeeaaca3eff3b2fda7f35c19afb75c5e13a48131489803",
+      "bytes": 6531
+    },
+    "post-readiness-before-alias-fix/installed-windows-demo.zip": {
+      "sha256": "b9a8488af0af2ca086fc4d90f2ee72bbaa663c84732aa1598dadc8781775e0ab",
+      "bytes": 442188
+    },
+    "post-readiness-before-alias-fix/veritrail_testlab-0.3.0-py3-none-any.whl": {
+      "sha256": "a3616a4dbf0e9237e015a3ed2f71d0e82c109f4802da3d06be9d9cd16b6518e6",
+      "bytes": 184453
+    },
+    "pre-readiness-fix/installed-linux-domains.zip": {
+      "sha256": "40aec62b30bcca1a0ca185eb15aa4d8646bddbcc037e5dad5f368bc6eece78f3",
+      "bytes": 1661482
+    },
+    "pre-readiness-fix/installed-windows-demo.zip": {
+      "sha256": "6eacfb8cd0bf2856464c52a3a025fc393bc3e977c83ae4091641fddc215a329b",
+      "bytes": 440389
+    },
+    "pre-readiness-fix/veritrail_testlab-0.3.0-py3-none-any.whl": {
+      "sha256": "dd1e469247b20a79af1b647d6cdf6d5ff8a1de89238d754334badd2f3d45af76",
+      "bytes": 184298
+    },
+    "readiness-counterexample.zip": {
+      "sha256": "69a18187f6b8a9954e03689c81bfc49b97b02c86e9d1db7c545691b32d3026a2",
+      "bytes": 461240
+    },
+    "test-injection-path-failure.zip": {
+      "sha256": "30dc9a53ecedf590ae2f8379e1382ed0bfd3aabb7255b984e6ed37a911ea9c87",
+      "bytes": 5972
+    },
+    "validation-logs.zip": {
+      "sha256": "58b7f967e9f78aa24a3010dcaed62aaa101f903794d44766c6793f479ed1d853",
+      "bytes": 54661
+    },
+    "veritrail_testlab-0.3.0-py3-none-any.whl": {
+      "sha256": "d68b9f408b22d50aa9a0d756c457b7608a0562a35b8e173ec813166af0d96a51",
+      "bytes": 184560
+    },
+    "windows-path-alias-counterexample.zip": {
+      "sha256": "7d6c84949ad7898d32be83690e609ed78cb413094aefa4ca59d3736bb53fbf85",
+      "bytes": 7001
+    }
+  },
+  "manifest_scope": "Binary evidence archives and wheels; explanatory text and metadata remain versioned by Git.",
+  "ci": {
+    "source_test_commit": "32dde2bff806645edd57fdb87023ab4ac1ffaf5c",
+    "run": "https://github.com/NoctilumeDev/test/actions/runs/47856681627",
+    "conclusion": "success",
+    "windows": {
+      "discovered": 150,
+      "skipped": 5,
+      "conclusion": "success"
+    },
+    "linux": {
+      "discovered": 150,
+      "skipped": 7,
+      "conclusion": "success"
+    }
+  }
+}

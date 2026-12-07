@@ -11,7 +11,7 @@ yanji demo --output demo-run
 
 演示保存错误候选的 FAIL，经过脚本模拟 Agent 修复及真实 SQLite 实验复验，再通过强制导出入口生成 `demo-run/delivery/artifact`。这不冒充 AI 模型评测。
 
-完整使用方式、合同、外部检查包与 Agent 命令协议见 [产品说明](docs/PRODUCT.md)；实现完成标准见 [PRODUCT_PLAN.md](PRODUCT_PLAN.md)，R1 的复用边界见 [R1_REUSE.md](R1_REUSE.md)。下文保留原始实验说明；`testlab` 仍可独立使用。
+完整使用方式、合同、外部检查包与 Agent 命令协议见 [产品说明](docs/PRODUCT.md)；成品运行结果、安装包和保留反例见 [产品验证记录](results/product/README.md)。实现完成标准见 [PRODUCT_PLAN.md](PRODUCT_PLAN.md)，R1 的复用边界见 [R1_REUSE.md](R1_REUSE.md)。下文保留原始实验说明；`testlab` 仍可独立使用。
 
 ## 当前有哪些东西
 
