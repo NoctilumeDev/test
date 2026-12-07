@@ -53,6 +53,8 @@ python scripts/test_all.py
 
 本地 WSL 缺少 pip/ensurepip，隔离 venv 安装尝试被环境阻断，未安装系统软件绕过，也没有把此尝试称为安装包验证通过。Linux 安装包流程由 CI 的真实 Ubuntu runner 执行并保留 artifacts。
 
+主分支 `fef9482fdbc74fb4553d9d8f1b8cec975d08d5c0` 的首次 [复核](https://github.com/NoctilumeDev/test/actions/runs/47862736663) 保留了一次失败，见 `main-first-failure.log`。Linux 子进程测试辅助函数在 `/proc` 检查存在后、读取中遇到进程被回收，抛出 `ProcessLookupError`。确定性反例同时复现 ESRCH 与 ENOENT；修补只让这两种“进程已消失”返回 false，权限错误仍抛出，生产源码和 wheel 均未修改。相关 Linux 进程测试全通过，修前/修后记录为 `procfs-race-before.log`、`procfs-race-after.log`。新增这一条回归后，本地测试分母为 149（加上原 37 项上游共 186），Windows 多一项 Linux 专属跳过。
+
 ## 剩余边界
 
 只检查预注册的控制量、轮次、候选解释及机制判据。不同字段不是语义正确性的证明；可信领域工具仍须提供有效观察。授权证明持有既定密钥的一方批准确切变化，不证明自然人读懂合同，也不防同系统账户任意读写宿主或密钥。历史证据保留其原坐标，不能因为移到档案目录就当作当前工作区的有效 PASS。没有测量总认知成本收益。

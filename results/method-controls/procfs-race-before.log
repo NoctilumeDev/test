@@ -1,0 +1,48 @@
+test_process_disappearing_during_procfs_read_is_dead (test_product_processes.ProductProcessesTest.test_process_disappearing_during_procfs_read_is_dead) ... 
+  test_process_disappearing_during_procfs_read_is_dead (test_product_processes.ProductProcessesTest.test_process_disappearing_during_procfs_read_is_dead) (error='ProcessLookupError') ... ERROR
+  test_process_disappearing_during_procfs_read_is_dead (test_product_processes.ProductProcessesTest.test_process_disappearing_during_procfs_read_is_dead) (error='FileNotFoundError') ... ERROR
+
+======================================================================
+ERROR: test_process_disappearing_during_procfs_read_is_dead (test_product_processes.ProductProcessesTest.test_process_disappearing_during_procfs_read_is_dead) (error='ProcessLookupError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/lenovo/.codex/worktrees/method-controls/test/tests/test_product_processes.py", line 89, in test_process_disappearing_during_procfs_read_is_dead
+    self.assertFalse(alive(12345))
+                     ^^^^^^^^^^^^
+  File "/mnt/c/Users/lenovo/.codex/worktrees/method-controls/test/tests/test_product_processes.py", line 36, in alive
+    return status.read_text().split(")", 1)[1].split()[0] != "Z"
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+ProcessLookupError: [Errno 3] No such process
+
+======================================================================
+ERROR: test_process_disappearing_during_procfs_read_is_dead (test_product_processes.ProductProcessesTest.test_process_disappearing_during_procfs_read_is_dead) (error='FileNotFoundError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/c/Users/lenovo/.codex/worktrees/method-controls/test/tests/test_product_processes.py", line 89, in test_process_disappearing_during_procfs_read_is_dead
+    self.assertFalse(alive(12345))
+                     ^^^^^^^^^^^^
+  File "/mnt/c/Users/lenovo/.codex/worktrees/method-controls/test/tests/test_product_processes.py", line 36, in alive
+    return status.read_text().split(")", 1)[1].split()[0] != "Z"
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+FileNotFoundError: [Errno 2] No such file
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (errors=2)

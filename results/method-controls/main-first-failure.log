@@ -1,0 +1,428 @@
+﻿2026-12-07T16:08:46.1433030Z Current runner version: '2.338.2'
+2026-12-07T16:08:46.1483169Z ##[group]Runner Image Provisioner
+2026-12-07T16:08:46.1484844Z Hosted Compute Agent
+2026-12-07T16:08:46.1485566Z Version: 20261111.635
+2026-12-07T16:08:46.1486385Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T16:08:46.1487291Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T16:08:46.1488100Z Worker ID: {64b47366-698f-41b5-8f4f-0f24b14f6993}
+2026-12-07T16:08:46.1489114Z Region: eastus2
+2026-12-07T16:08:46.1489871Z Cloud: Azure
+2026-12-07T16:08:46.1490584Z ##[endgroup]
+2026-12-07T16:08:46.1492320Z ##[group]Operating System
+2026-12-07T16:08:46.1513433Z Ubuntu
+2026-12-07T16:08:46.1514157Z 26.04.1
+2026-12-07T16:08:46.1514815Z LTS
+2026-12-07T16:08:46.1515424Z ##[endgroup]
+2026-12-07T16:08:46.1516212Z ##[group]Runner Image
+2026-12-07T16:08:46.1517097Z Image: ubuntu-26.04
+2026-12-07T16:08:46.1517762Z Version: 20261129.15.1
+2026-12-07T16:08:46.1519471Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T16:08:46.1521573Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T16:08:46.1522974Z ##[endgroup]
+2026-12-07T16:08:46.1524432Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T16:08:46.1545228Z Contents: read
+2026-12-07T16:08:46.1545934Z Metadata: read
+2026-12-07T16:08:46.1546720Z ##[endgroup]
+2026-12-07T16:08:46.1549359Z Secret source: Actions
+2026-12-07T16:08:46.1550412Z Cache mode: write
+2026-12-07T16:08:46.1551617Z Prepare workflow directory
+2026-12-07T16:08:46.2296070Z Prepare all required actions
+2026-12-07T16:08:46.2466496Z Getting action download info
+2026-12-07T16:08:46.4681721Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-07T16:08:46.5505623Z Download action repository 'actions/setup-python@v7.1.0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-07T16:08:46.6901072Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-07T16:08:46.8780874Z Complete job name: acceptance (ubuntu-latest)
+2026-12-07T16:08:46.9506210Z ##[group]Run actions/checkout@v7.0.1
+2026-12-07T16:08:46.9506892Z with:
+2026-12-07T16:08:46.9507248Z   repository: NoctilumeDev/test
+2026-12-07T16:08:46.9510525Z   token: ***
+2026-12-07T16:08:46.9510879Z   ssh-strict: true
+2026-12-07T16:08:46.9511230Z   ssh-user: git
+2026-12-07T16:08:46.9511591Z   persist-credentials: true
+2026-12-07T16:08:46.9511981Z   clean: true
+2026-12-07T16:08:46.9512337Z   sparse-checkout-cone-mode: true
+2026-12-07T16:08:46.9512894Z   fetch-depth: 1
+2026-12-07T16:08:46.9513243Z   fetch-tags: false
+2026-12-07T16:08:46.9513600Z   show-progress: true
+2026-12-07T16:08:46.9513957Z   lfs: false
+2026-12-07T16:08:46.9514285Z   submodules: false
+2026-12-07T16:08:46.9514638Z   set-safe-directory: true
+2026-12-07T16:08:46.9515036Z   allow-unsafe-pr-checkout: false
+2026-12-07T16:08:46.9515599Z ##[endgroup]
+2026-12-07T16:08:47.2487405Z Syncing repository: NoctilumeDev/test
+2026-12-07T16:08:47.2489961Z ##[group]Getting Git version info
+2026-12-07T16:08:47.2490884Z Working directory is '/home/runner/work/test/test'
+2026-12-07T16:08:47.2719052Z [command]/usr/bin/git version
+2026-12-07T16:08:47.2725359Z git version 2.56.1
+2026-12-07T16:08:47.2760228Z ##[endgroup]
+2026-12-07T16:08:47.2766497Z Temporarily overriding HOME='/home/runner/work/_temp/dd64eec3-c73b-4929-8f38-9f3c72cff582' before making global git config changes
+2026-12-07T16:08:47.2768663Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T16:08:47.2770168Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/test/test
+2026-12-07T16:08:47.2835706Z Deleting the contents of '/home/runner/work/test/test'
+2026-12-07T16:08:47.2837615Z ##[group]Determining repository object format
+2026-12-07T16:08:47.2839310Z ##[endgroup]
+2026-12-07T16:08:47.2840807Z ##[group]Initializing the repository
+2026-12-07T16:08:47.2844872Z [command]/usr/bin/git init /home/runner/work/test/test
+2026-12-07T16:08:47.3005648Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T16:08:47.3024632Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T16:08:47.3048900Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T16:08:47.3050141Z hint: call:
+2026-12-07T16:08:47.3051153Z hint:
+2026-12-07T16:08:47.3053699Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T16:08:47.3054448Z hint:
+2026-12-07T16:08:47.3055229Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T16:08:47.3056380Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T16:08:47.3057307Z hint:
+2026-12-07T16:08:47.3057810Z hint: 	git branch -m <name>
+2026-12-07T16:08:47.3058381Z hint:
+2026-12-07T16:08:47.3059119Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T16:08:47.3060320Z Initialized empty Git repository in /home/runner/work/test/test/.git/
+2026-12-07T16:08:47.3062312Z [command]/usr/bin/git remote add origin https://github.com/NoctilumeDev/test
+2026-12-07T16:08:47.3093577Z ##[endgroup]
+2026-12-07T16:08:47.3095131Z ##[group]Disabling automatic garbage collection
+2026-12-07T16:08:47.3105396Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T16:08:47.3180229Z ##[endgroup]
+2026-12-07T16:08:47.3181810Z ##[group]Setting up auth
+2026-12-07T16:08:47.3256377Z Removing SSH command configuration
+2026-12-07T16:08:47.3293574Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:08:47.3322842Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T16:08:47.3757448Z Removing HTTP extra header
+2026-12-07T16:08:47.3758543Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:08:47.3784698Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T16:08:47.4028971Z Removing includeIf entries pointing to credentials config files
+2026-12-07T16:08:47.4031820Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:08:47.4061405Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T16:08:47.4313749Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f38fdb0f-653c-4690-9011-65fb82753b70.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T16:08:47.4341513Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/test/test/.git.path /home/runner/work/_temp/git-credentials-f38fdb0f-653c-4690-9011-65fb82753b70.config
+2026-12-07T16:08:47.4371034Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/test/test/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f38fdb0f-653c-4690-9011-65fb82753b70.config
+2026-12-07T16:08:47.4404194Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f38fdb0f-653c-4690-9011-65fb82753b70.config
+2026-12-07T16:08:47.4433975Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f38fdb0f-653c-4690-9011-65fb82753b70.config
+2026-12-07T16:08:47.4462999Z ##[endgroup]
+2026-12-07T16:08:47.4464465Z ##[group]Fetching the repository
+2026-12-07T16:08:47.4468489Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fef9482fdbc74fb4553d9d8f1b8cec975d08d5c0:refs/remotes/origin/main
+2026-12-07T16:08:48.3049747Z From https://github.com/NoctilumeDev/test
+2026-12-07T16:08:48.3057264Z  * [new ref]         fef9482fdbc74fb4553d9d8f1b8cec975d08d5c0 -> origin/main
+2026-12-07T16:08:48.3060971Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-07T16:08:48.3083148Z   origin/main
+2026-12-07T16:08:48.3097851Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-07T16:08:48.3113017Z fef9482fdbc74fb4553d9d8f1b8cec975d08d5c0
+2026-12-07T16:08:48.3125102Z ##[endgroup]
+2026-12-07T16:08:48.3126594Z ##[group]Determining the checkout info
+2026-12-07T16:08:48.3128418Z ##[endgroup]
+2026-12-07T16:08:48.3129662Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T16:08:48.3169432Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T16:08:48.3254204Z ##[group]Checking out the ref
+2026-12-07T16:08:48.3256989Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-07T16:08:48.3789308Z Switched to a new branch 'main'
+2026-12-07T16:08:48.3793734Z branch 'main' set up to track 'origin/main'.
+2026-12-07T16:08:48.3808312Z ##[endgroup]
+2026-12-07T16:08:48.3854215Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T16:08:48.3880957Z fef9482fdbc74fb4553d9d8f1b8cec975d08d5c0
+2026-12-07T16:08:48.4284166Z ##[group]Run actions/setup-python@v7.1.0
+2026-12-07T16:08:48.4285119Z with:
+2026-12-07T16:08:48.4285773Z   python-version: 3.10
+2026-12-07T16:08:48.4286526Z   check-latest: false
+2026-12-07T16:08:48.4294929Z   token: ***
+2026-12-07T16:08:48.4295972Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-07T16:08:48.4297293Z   update-environment: true
+2026-12-07T16:08:48.4298117Z   allow-prereleases: false
+2026-12-07T16:08:48.4298919Z   freethreaded: false
+2026-12-07T16:08:48.4299646Z ##[endgroup]
+2026-12-07T16:08:48.5290354Z ##[group]Installed versions
+2026-12-07T16:08:48.5383930Z Version 3.10 was not found in the local cache
+2026-12-07T16:08:49.3543841Z Version 3.10 is available for downloading
+2026-12-07T16:08:49.3544929Z Download from "https://github.com/actions/python-versions/releases/download/3.10.22-36876129702/python-3.10.22-linux-26.04-x64.tar.gz"
+2026-12-07T16:08:49.9201867Z Extract downloaded archive
+2026-12-07T16:08:49.9388358Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/1a09b525-a84b-4906-8277-8157e7781964 -f /home/runner/work/_temp/ec45bbbe-2f21-4db3-8b13-ff49f0003274
+2026-12-07T16:08:50.8751191Z Execute installation script
+2026-12-07T16:08:50.8886214Z Check if Python hostedtoolcache folder exist...
+2026-12-07T16:08:50.8888244Z Create Python 3.10.22 folder
+2026-12-07T16:08:50.8920502Z Copy Python binaries to hostedtoolcache folder
+2026-12-07T16:08:51.5886991Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-07T16:08:51.5992128Z Upgrading pip...
+2026-12-07T16:08:53.7050046Z Collecting pip
+2026-12-07T16:08:53.7374766Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-07T16:08:53.9474297Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 9.5 MB/s eta 0:00:00
+2026-12-07T16:08:53.9492998Z 
+2026-12-07T16:08:54.0131424Z Installing collected packages: pip
+2026-12-07T16:08:54.0143472Z Attempting uninstall: pip
+2026-12-07T16:08:54.0152792Z Found existing installation: pip 23.0.1
+2026-12-07T16:08:54.1544415Z Uninstalling pip-23.0.1:
+2026-12-07T16:08:54.1603731Z Successfully uninstalled pip-23.0.1
+2026-12-07T16:08:55.0237716Z Successfully installed pip-26.3
+2026-12-07T16:08:55.0762224Z Create complete file
+2026-12-07T16:08:55.0830067Z Successfully set up CPython (3.10.22)
+2026-12-07T16:08:55.0831153Z ##[endgroup]
+2026-12-07T16:08:55.0987643Z ##[group]Run python scripts/test_all.py
+2026-12-07T16:08:55.0987989Z [36;1mpython scripts/test_all.py[0m
+2026-12-07T16:08:55.1023192Z shell: /usr/bin/bash -e {0}
+2026-12-07T16:08:55.1023418Z env:
+2026-12-07T16:08:55.1023656Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:08:55.1024014Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-07T16:08:55.1024372Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:08:55.1024928Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:08:55.1025254Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:08:55.1025563Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-07T16:08:55.1025822Z ##[endgroup]
+2026-12-07T16:08:55.1537604Z Verified 39 unchanged upstream files from 227cc93f06d0f02eb00f4651c9168592a1141ff6 (local manifest).
+2026-12-07T16:08:55.3338562Z test_bounded_operator_set_has_deterministic_positive_cases (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3374155Z test_cross_evidence_pass_retains_operands_and_artifact_hashes (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3405355Z test_decisive_false_beats_unrelated_missing_evidence (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3443694Z test_error_coverage_without_target_fact_is_pending (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3489013Z test_exists_treats_a_present_null_as_present (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3524388Z test_integrity_false_blocks_decisive_false (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3563821Z test_malformed_same_type_evidence_blocks_an_otherwise_valid_binding (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3638709Z test_missing_paths_and_exists_have_distinct_semantics (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3666103Z test_missing_requirement_is_pending (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3701499Z test_non_completed_execution_remains_pending_after_rules_pass (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3751034Z test_objective_false_does_not_override_decisive_pass (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3798868Z test_observation_metadata_is_strict (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3840258Z test_one_artifact_cannot_satisfy_two_requirements (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3916174Z test_operator_type_error_and_duplicate_set_are_inconclusive (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3951714Z test_partial_coverage_with_valid_target_fact_remains_pending (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.3990895Z test_plugin_verdict_like_fields_are_not_implicitly_trusted (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.4029296Z test_same_type_with_wrong_binding_is_inconclusive (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.4067799Z test_same_type_with_wrong_spec_digest_is_inconclusive (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.4107347Z test_two_exact_artifacts_conflict (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.4142270Z test_wrong_cross_evidence_target_is_fail (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+2026-12-07T16:08:55.4190301Z test_acceptance_and_experiment_plans_do_not_cross_validators (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+2026-12-07T16:08:55.4269403Z test_causal_fields_float_and_sensitive_paths_are_rejected (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+2026-12-07T16:08:55.4329526Z test_file_round_trip_is_strict_and_refuses_overwrite (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+2026-12-07T16:08:55.4517483Z test_legacy_plan_digests_remain_on_the_core_0122_baseline (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+2026-12-07T16:08:55.4556586Z test_malformed_contract_pointer_and_null_seal_are_rejected (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+2026-12-07T16:08:55.4609143Z test_seal_is_stable_and_detects_mutation (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+2026-12-07T16:08:55.4615949Z test_spec_identity_changes_with_semantic_observation (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+2026-12-07T16:08:55.4618646Z test_spec_identity_excludes_plan_prose_governance_and_local_id (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+2026-12-07T16:08:55.4646391Z test_unknown_but_well_formed_contract_can_be_sealed (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+2026-12-07T16:08:55.4650760Z test_non_windows_or_unrelated_error_is_not_retried (tests.test_atomic_publish.AtomicPublishTests) ... ok
+2026-12-07T16:08:55.4673565Z test_permanent_windows_lock_is_bounded_and_preserves_staging (tests.test_atomic_publish.AtomicPublishTests) ... ok
+2026-12-07T16:08:55.4683690Z test_retries_only_transient_windows_lock_then_publishes (tests.test_atomic_publish.AtomicPublishTests) ... ok
+2026-12-07T16:08:55.4684719Z test_target_appearing_during_retry_is_never_overwritten (tests.test_atomic_publish.AtomicPublishTests) ... ok
+2026-12-07T16:08:55.4685756Z test_inline_code_uses_a_delimiter_longer_than_imported_backticks (tests.test_markdown.MarkdownTests) ... ok
+2026-12-07T16:08:55.4686769Z test_text_and_json_cannot_create_links_images_or_raw_html (tests.test_markdown.MarkdownTests) ... ok
+2026-12-07T16:08:55.4687661Z test_text_neutralizes_gfm_bare_url_and_email_autolinks (tests.test_markdown.MarkdownTests) ... ok
+2026-12-07T16:08:55.4688570Z test_text_preserves_ordinary_non_link_content (tests.test_markdown.MarkdownTests) ... ok
+2026-12-07T16:08:55.4689164Z 
+2026-12-07T16:08:55.4689508Z ----------------------------------------------------------------------
+2026-12-07T16:08:55.4690086Z Ran 37 tests in 0.180s
+2026-12-07T16:08:55.4690403Z 
+2026-12-07T16:08:55.4690636Z OK
+2026-12-07T16:08:55.7218428Z test_missing_compiler_is_not_pass_or_candidate_failure (test_compiler.CompilerMissingToolTests) ... ok
+2026-12-07T16:08:55.7224271Z test_truncated_table_is_not_complete_domain (test_compiler.CompilerMissingToolTests) ... ok
+2026-12-07T16:08:56.1709609Z test_baseline_oracle_disagreement_cannot_judge_candidate (test_compiler.CompilerObserverTests) ... ok
+2026-12-07T16:08:56.2667242Z test_completed_candidate_syntax_error_is_a_valid_build_rejection (test_compiler.CompilerObserverTests) ... ok
+2026-12-07T16:08:56.4623589Z test_detects_real_modular_wraparound_and_retains_native_evidence (test_compiler.CompilerObserverTests) ... ok
+2026-12-07T16:08:56.6543041Z test_executable_change_after_run_return_is_caught_before_retention (test_compiler.CompilerObserverTests) ... ok
+2026-12-07T16:08:56.8377365Z test_executable_change_during_post_run_readback_invalidates_semantics (test_compiler.CompilerObserverTests) ... ok
+2026-12-07T16:08:57.0280770Z test_identity_transformation_is_a_positive_control_not_a_repair (test_compiler.CompilerObserverTests) ... ok
+2026-12-07T16:08:57.2103868Z test_missing_retained_execution_rows_cannot_establish_semantics (test_compiler.CompilerObserverTests) ... ok
+2026-12-07T16:08:57.4011953Z test_repair_preserves_all_native_results_and_still_transforms_ir (test_compiler.CompilerObserverTests) ... ok
+2026-12-07T16:08:58.4853624Z test_timeout_is_unknown_and_direct_process_is_reaped (test_compiler.CompilerObserverTests) ... ok
+2026-12-07T16:08:59.1076964Z test_compensating_final_state_cannot_erase_observed_duplicate_credit (test_distributed.DistributedObserverTests) ... ok
+2026-12-07T16:08:59.3041760Z test_complete_ready_with_wrong_pid_is_rejected_without_weakening_identity (test_distributed.DistributedObserverTests) ... ok
+2026-12-07T16:09:00.5794368Z test_fixed_candidate_closes_all_three_real_http_scenarios (test_distributed.DistributedObserverTests) ... ok
+2026-12-07T16:09:01.1866529Z test_never_completed_ready_json_times_out_and_owned_process_is_reaped (test_distributed.DistributedObserverTests) ... ok
+2026-12-07T16:09:01.4354657Z test_partial_ready_publication_waits_for_complete_identity (test_distributed.DistributedObserverTests) ... ok
+2026-12-07T16:09:03.5474839Z test_real_two_service_retry_and_restart_expose_the_broken_candidate (test_distributed.DistributedObserverTests) ... ok
+2026-12-07T16:09:03.8591161Z test_startup_timeout_is_unknown_not_a_fabricated_property_failure (test_distributed.DistributedObserverTests) ... ok
+2026-12-07T16:09:03.8593108Z test_windows_venv_observer_spawns_and_reaps_the_actual_service_pids (test_distributed.DistributedObserverTests) ... skipped 'Windows venv redirector regression'
+2026-12-07T16:09:04.4743501Z test_contract_change_does_not_inherit_old_qualification (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.4744633Z test_generic_domain_unknown_fact_cannot_become_true_or_false (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.4939469Z test_interruption_is_retained_and_never_delivery (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.4964731Z test_m_budget_stop_with_all_good_facts_is_not_pass (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.4982699Z test_m_missing_evidence_is_pending_not_success (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.5025845Z test_m_rejects_evidence_bound_to_another_sealed_plan (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.5141350Z test_missing_database_blocks_an_existing_pass (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.5293495Z test_modified_raw_database_blocks_an_existing_pass (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.5398236Z test_modified_sealed_plan_is_rejected (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.5440974Z test_new_candidate_cannot_reuse_old_pass (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.5443558Z test_new_domain_cannot_fall_back_to_ledger_when_validity_is_missing (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.5469362Z test_observed_counterexample_survives_other_incomplete_scenarios (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.5513019Z test_post_pass_candidate_edit_needs_fresh_run (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.5529791Z test_real_correct_candidate_is_eligible_with_retained_bundle (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:04.8169753Z test_real_domain_failure_blocks_delivery (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:05.9980546Z test_real_timeout_cannot_qualify (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:06.0033561Z test_run_directory_cannot_overwrite_preserved_attempt (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:06.0034385Z test_sources_of_the_selected_verifier_are_retained (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:06.0035121Z test_unknown_domain_is_rejected_before_execution (test_harness.HostGateTests) ... ok
+2026-12-07T16:09:06.1125353Z test_completed_business_error_remains_an_observed_counterexample (test_ledger.LedgerObserverTests) ... ok
+2026-12-07T16:09:06.1900440Z test_concurrent_wait_interruption_reaps_both_children (test_ledger.LedgerObserverTests) ... ok
+2026-12-07T16:09:06.3935155Z test_detects_real_duplicate_and_partial_commit_and_keeps_evidence (test_ledger.LedgerObserverTests) ... ok
+2026-12-07T16:09:06.9273586Z test_hanging_candidate_is_reaped_and_cannot_count_as_completed (test_ledger.LedgerObserverTests) ... ok
+2026-12-07T16:09:07.1382112Z test_repair_satisfies_the_same_observer_and_preserves_failure_controls (test_ledger.LedgerObserverTests) ... ok
+2026-12-07T16:09:07.2938783Z test_second_launch_failure_reaps_the_first_concurrent_child (test_ledger.LedgerObserverTests) ... ok
+2026-12-07T16:09:07.2994494Z test_wait_interruption_reaps_a_real_child_and_retains_abort (test_ledger.LedgerObserverTests) ... ok
+2026-12-07T16:09:07.3791685Z test_explicit_operator_flow_and_replay_rejection (test_method_cli.MethodCLITests) ... ok
+2026-12-07T16:09:07.3824737Z test_old_direct_revision_cli_is_not_a_fallback (test_method_cli.MethodCLITests) ... ok
+2026-12-07T16:09:07.5122715Z test_confounded_or_missing_facts_never_support_cause_even_with_real_business_failure (test_method_controls_attacks.MethodClaimBoundaryAttacks) ... ok
+2026-12-07T16:09:07.5383826Z test_evidence_integrity_failure_cannot_leave_method_claim_supported (test_method_controls_attacks.MethodClaimBoundaryAttacks) ... ok
+2026-12-07T16:09:07.5408875Z test_request_resolution_cannot_turn_a_declared_intervention_into_no_change (test_method_controls_attacks.MethodClaimBoundaryAttacks) ... ok
+2026-12-07T16:09:07.5666113Z test_valid_control_supports_only_its_registered_claim (test_method_controls_attacks.MethodClaimBoundaryAttacks) ... ok
+2026-12-07T16:09:07.5676211Z test_wrapping_predicted_outcome_in_parent_object_is_not_independent_mechanism (test_method_controls_attacks.MethodClaimBoundaryAttacks) ... ok
+2026-12-07T16:09:07.6316303Z test_concurrent_store_applications_cannot_both_consume_one_base (test_method_controls_attacks.RevisionBoundaryAttacks) ... ok
+2026-12-07T16:09:07.6662274Z test_same_id_json_boolean_to_integer_requires_explicit_obligation_approval (test_method_controls_attacks.RevisionBoundaryAttacks) ... ok
+2026-12-07T16:09:07.6995009Z test_same_pack_path_new_bytes_cannot_hide_in_version_only_approval (test_method_controls_attacks.RevisionBoundaryAttacks) ... ok
+2026-12-07T16:09:07.7021728Z test_interrupted_wait_reaps_the_real_owned_process (test_operating_system.OperatingSystemObserverTests) ... ok
+2026-12-07T16:09:07.9269901Z test_real_shared_mapping_and_missing_protection_are_detected (test_operating_system.OperatingSystemObserverTests) ... ok
+2026-12-07T16:09:08.3016737Z test_real_timeout_is_incomplete_and_not_a_domain_counterexample (test_operating_system.OperatingSystemObserverTests) ... ok
+2026-12-07T16:09:08.3182931Z test_reaped_leader_does_not_authorize_signalling_an_old_group (test_operating_system.OperatingSystemObserverTests) ... ok
+2026-12-07T16:09:08.4564151Z test_repair_preserves_parent_memory_and_kernel_traps_the_write (test_operating_system.OperatingSystemObserverTests) ... ok
+2026-12-07T16:09:08.4574333Z test_unsupported_environment_has_no_valid_domain_proposition (test_operating_system.OperatingSystemObserverTests) ... ok
+2026-12-07T16:09:08.4946675Z test_all_registered_hypotheses_refuted_does_not_invent_a_new_cause (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:08.5641582Z test_compatible_hypotheses_remain_ambiguous_and_cannot_satisfy_unique_claim (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:08.8569547Z test_confounding_unreached_treatment_stale_identity_and_invalid_baseline_block_causality (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:08.8599262Z test_frozen_request_rejects_posthoc_trial_or_claim_rewrite (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:08.8859620Z test_incomplete_observer_cannot_leave_method_qualified_despite_matching_values (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:08.8879213Z test_invalid_registration_is_rejected_before_any_observation (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:08.9133906Z test_last_remaining_hypothesis_without_positive_evidence_stays_unknown (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:08.9924261Z test_missing_trial_or_invalid_arm_retains_full_denominator (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:09.0177722Z test_registered_controls_predictions_mechanism_and_claim_share_one_M (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:09.1002058Z test_registered_order_is_checked_but_unregistered_order_is_not_claimed (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:09.1256593Z test_repair_success_does_not_confirm_original_root_cause (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:09.1656678Z test_retained_M_bundle_contains_the_same_method_denominator (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:09.1701818Z test_v1_text_controls_are_not_experimental_qualification (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:09.1954945Z test_valid_business_counterexample_is_not_erased_by_experimental_missingness (test_product_method.ProductMethodTests) ... ok
+2026-12-07T16:09:09.2012524Z test_candidate_may_not_also_be_authority_pack (test_product_processes.ProductCommandAdapterTest) ... ok
+2026-12-07T16:09:09.2041427Z test_frozen_pack_drift_before_run_blocks_execution (test_product_processes.ProductCommandAdapterTest) ... ok
+2026-12-07T16:09:09.2527919Z test_frozen_pack_observes_candidate_and_retains_negative_fact (test_product_processes.ProductCommandAdapterTest) ... ok
+2026-12-07T16:09:09.3024043Z test_numeric_fact_without_validity_is_incomplete (test_product_processes.ProductCommandAdapterTest) ... ok
+2026-12-07T16:09:09.3033737Z test_original_pack_script_path_is_not_silently_executed (test_product_processes.ProductCommandAdapterTest) ... ok
+2026-12-07T16:09:09.3518533Z test_pack_mutating_itself_after_response_invalidates_observation (test_product_processes.ProductCommandAdapterTest) ... ok
+2026-12-07T16:09:09.4006847Z test_pass_without_observation_is_incomplete (test_product_processes.ProductCommandAdapterTest) ... ok
+2026-12-07T16:09:09.4473218Z test_raw_evidence_cannot_escape_output (test_product_processes.ProductCommandAdapterTest) ... ok
+2026-12-07T16:09:09.4950503Z test_response_duplicate_fields_are_rejected (test_product_processes.ProductCommandAdapterTest) ... ok
+2026-12-07T16:09:09.5230181Z test_valid_response_with_nonzero_exit_is_not_accepted (test_product_processes.ProductCommandAdapterTest) ... ok
+2026-12-07T16:09:09.5231253Z test_windows_alias_cannot_hide_original_pack_argv (test_product_processes.ProductCommandAdapterTest) ... skipped 'Windows filesystem aliases'
+2026-12-07T16:09:09.5244066Z test_windows_alias_cannot_make_authority_pack_a_candidate (test_product_processes.ProductCommandAdapterTest) ... skipped 'Windows filesystem aliases'
+2026-12-07T16:09:09.6726440Z test_agent_actions_and_self_declared_done (test_product_processes.ProductProcessesTest) ... ok
+2026-12-07T16:09:10.6974158Z test_agent_stdout_is_not_a_response_and_timeout_beats_candidate (test_product_processes.ProductProcessesTest) ... ok
+2026-12-07T16:09:10.7424085Z test_interrupt_does_not_become_completion_and_reaps_child (test_product_processes.ProductProcessesTest) ... ok
+2026-12-07T16:09:10.7425310Z test_no_reuse_of_output_and_invalid_timeout (test_product_processes.ProductProcessesTest) ... ok
+2026-12-07T16:09:10.7849622Z test_normal_parent_exit_also_cleans_owned_straggler (test_product_processes.ProductProcessesTest) ... ERROR
+2026-12-07T16:09:10.8059891Z test_stdin_real_pid_argv_and_logs_are_retained (test_product_processes.ProductProcessesTest) ... ok
+2026-12-07T16:09:12.3089650Z test_timeout_cleans_real_descendant (test_product_processes.ProductProcessesTest) ... ok
+2026-12-07T16:09:12.3095856Z test_command_pack_requires_absolute_authority_and_bounded_integer_timeout (test_product_proof.ProductContractTests) ... ok
+2026-12-07T16:09:12.3100247Z test_contract_change_cannot_reuse_request_binding (test_product_proof.ProductContractTests) ... ok
+2026-12-07T16:09:12.3102854Z test_exists_and_floating_point_literals_have_explicit_errors (test_product_proof.ProductContractTests) ... ok
+2026-12-07T16:09:12.3109474Z test_missing_duplicate_unknown_and_empty_denominators_are_rejected (test_product_proof.ProductContractTests) ... ok
+2026-12-07T16:09:12.3118857Z test_open_questions_block_plan_and_evaluation (test_product_proof.ProductContractTests) ... ok
+2026-12-07T16:09:12.3145993Z test_short_and_max_length_ids_remain_M_compatible (test_product_proof.ProductContractTests) ... ok
+2026-12-07T16:09:12.3147832Z test_validated_contract_is_copy_owned_without_semantic_rewrite (test_product_proof.ProductContractTests) ... ok
+2026-12-07T16:09:12.3293152Z test_bundle_contains_both_evidence_documents_and_refuses_overwrite (test_product_proof.ProductProofTests) ... ok
+2026-12-07T16:09:12.3346898Z test_cross_check_relation_is_evaluated_from_actual_operands (test_product_proof.ProductProofTests) ... ok
+2026-12-07T16:09:12.3397560Z test_effective_counterexample_survives_invalid_sibling_missing_check_and_tool_error (test_product_proof.ProductProofTests) ... ok
+2026-12-07T16:09:12.3461814Z test_integrity_failure_takes_precedence_over_valid_counterexample (test_product_proof.ProductProofTests) ... ok
+2026-12-07T16:09:12.3518795Z test_invalid_boolean_is_missing_not_false (test_product_proof.ProductProofTests) ... ok
+2026-12-07T16:09:12.3618991Z test_missing_check_preserves_denominator_and_is_pending (test_product_proof.ProductProofTests) ... ok
+2026-12-07T16:09:12.3677475Z test_multiple_checks_and_relation_produce_one_M_decision (test_product_proof.ProductProofTests) ... ok
+2026-12-07T16:09:12.3885363Z test_numeric_facts_require_exact_true_validity_on_both_sides (test_product_proof.ProductProofTests) ... ok
+2026-12-07T16:09:12.3996075Z test_preconditions_are_global_sufficiency_not_blanket_fact_erasure (test_product_proof.ProductProofTests) ... ok
+2026-12-07T16:09:12.4101967Z test_recompute_ignores_mutated_ledger_and_reuses_frozen_evidence_time (test_product_proof.ProductProofTests) ... ok
+2026-12-07T16:09:12.4920335Z test_workflow_observer_cannot_upgrade_invalid_numeric_fact_to_pass (test_product_proof.ProductWorkflowBoundaryTests) ... ok
+2026-12-07T16:09:12.6743836Z test_actual_legacy_state_without_revision_metadata_can_verify_but_not_gain_authority (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:13.0453281Z test_authorized_retirement_preserves_failure_and_requires_new_acceptance (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:13.1343020Z test_changed_proposal_frozen_tool_wrong_key_expiry_and_cross_task_are_rejected (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:13.1774710Z test_delete_observer_scope_and_threshold_changes_require_each_explicit_action (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:13.2180609Z test_direct_revision_and_legacy_task_have_no_unauthenticated_fallback (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:13.3860605Z test_failed_proposal_freeze_does_not_activate_a_partial_revision (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:13.4117316Z test_json_bool_and_integer_changes_are_not_silently_equal (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:13.7498051Z test_old_pass_is_not_reused_for_an_authorized_scope_revision (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:13.7748875Z test_operator_key_cannot_be_pinned_inside_candidate_or_storage (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:13.9708991Z test_same_path_changed_observer_is_explicit_and_post_approval_source_edits_are_not_adopted (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:14.0417770Z test_storage_revision_locks_validation_and_commit_against_competing_base_approvals (test_product_revision.RevisionTests) ... ok
+2026-12-07T16:09:14.0433136Z test_candidate_rejects_git_overlap_and_hardlinks (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.0446134Z test_candidate_rejects_symlink_escape (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.0585142Z test_committed_history_survives_interrupted_state_projection (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.0930263Z test_delivery_exports_verified_bytes_and_reentrant_verifier (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.1117092Z test_delivery_rejects_current_tree_and_contract_drift (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.1373459Z test_delivery_rejects_old_attempt_and_overlapping_destinations (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.1551884Z test_delivery_rejects_report_pass_without_independent_permission (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.1615517Z test_multifile_snapshot_is_root_independent_and_preserves_empty_directories (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.1681529Z test_mutating_state_or_old_contract_is_detected (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.1747449Z test_open_questions_block_attempt_and_creation_is_exclusive (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.3842333Z test_process_lock_is_bounded_and_released_after_holder_crash (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.3843997Z test_publication_edit_is_injected_for_native_short_destination_alias (test_product_store.ProductStoreTests) ... skipped 'Windows native 8.3 aliases'
+2026-12-07T16:09:14.4194074Z test_publication_exports_verified_snapshot_despite_last_moment_workspace_edit (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.5354238Z test_two_process_updates_do_not_lose_history (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.5564068Z test_unauthorized_revision_cannot_replace_contract_or_failed_attempt (test_product_store.ProductStoreTests) ... ok
+2026-12-07T16:09:14.5565433Z test_windows_case_variants_return_one_canonical_coordinate (test_product_store.ProductStoreTests) ... skipped 'Windows native path aliases'
+2026-12-07T16:09:14.5566500Z test_windows_short_alias_cannot_bypass_snapshot_overlap (test_product_store.ProductStoreTests) ... skipped 'Windows native 8.3 aliases'
+2026-12-07T16:09:14.5567829Z test_windows_short_alias_cannot_bypass_task_store_workspace_isolation (test_product_store.ProductStoreTests) ... skipped 'Windows native 8.3 aliases'
+2026-12-07T16:09:14.9103266Z test_agent_questions_fake_done_and_budget_are_not_success (test_product_workflow.WorkflowTests) ... ok
+2026-12-07T16:09:15.0341687Z test_cancelled_verifier_stops_agent_loop_without_another_attempt (test_product_workflow.WorkflowTests) ... ok
+2026-12-07T16:09:15.4503746Z test_failure_repair_export_and_changed_helper_invalidates_pass (test_product_workflow.WorkflowTests) ... ok
+2026-12-07T16:09:15.6325166Z test_omitted_observation_with_rehashed_inventory_still_cannot_pass (test_product_workflow.WorkflowTests) ... ok
+2026-12-07T16:09:16.1375569Z test_revision_and_open_question_need_new_acceptance (test_product_workflow.WorkflowTests) ... ok
+2026-12-07T16:09:16.2784249Z test_selected_operator_is_frozen_and_candidate_cannot_choose_it (test_product_workflow.WorkflowTests) ... ok
+2026-12-07T16:09:16.4569325Z test_tampered_report_cannot_deliver (test_product_workflow.WorkflowTests) ... ok
+2026-12-07T16:09:16.4569749Z 
+2026-12-07T16:09:16.4570101Z ======================================================================
+2026-12-07T16:09:16.4593912Z ERROR: test_normal_parent_exit_also_cleans_owned_straggler (test_product_processes.ProductProcessesTest)
+2026-12-07T16:09:16.4594849Z ----------------------------------------------------------------------
+2026-12-07T16:09:16.4595474Z Traceback (most recent call last):
+2026-12-07T16:09:16.4603073Z   File "/home/runner/work/test/test/tests/test_product_processes.py", line 120, in test_normal_parent_exit_also_cleans_owned_straggler
+2026-12-07T16:09:16.4604263Z     self.assert_dead(int((self.root / "child.pid").read_text()))
+2026-12-07T16:09:16.4605073Z   File "/home/runner/work/test/test/tests/test_product_processes.py", line 80, in assert_dead
+2026-12-07T16:09:16.4605799Z     while alive(pid) and time.monotonic() < deadline:
+2026-12-07T16:09:16.4606505Z   File "/home/runner/work/test/test/tests/test_product_processes.py", line 36, in alive
+2026-12-07T16:09:16.4607232Z     return status.read_text().split(")", 1)[1].split()[0] != "Z"
+2026-12-07T16:09:16.4608066Z   File "/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/pathlib.py", line 1135, in read_text
+2026-12-07T16:09:16.4608763Z     return f.read()
+2026-12-07T16:09:16.4609188Z ProcessLookupError: [Errno 3] No such process
+2026-12-07T16:09:16.4609580Z 
+2026-12-07T16:09:16.4609895Z ----------------------------------------------------------------------
+2026-12-07T16:09:16.4610429Z Ran 148 tests in 20.744s
+2026-12-07T16:09:16.4610738Z 
+2026-12-07T16:09:16.4611003Z FAILED (errors=1, skipped=7)
+2026-12-07T16:09:16.4790620Z ##[error]Process completed with exit code 1.
+2026-12-07T16:09:16.4917040Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-07T16:09:16.4917278Z with:
+2026-12-07T16:09:16.4917458Z   name: installed-run-ubuntu-latest
+2026-12-07T16:09:16.4917674Z   path: runs/
+2026-12-07T16:09:16.4917844Z   if-no-files-found: warn
+2026-12-07T16:09:16.4918033Z   compression-level: 6
+2026-12-07T16:09:16.4918210Z   overwrite: false
+2026-12-07T16:09:16.4918386Z   include-hidden-files: false
+2026-12-07T16:09:16.4918727Z   archive: true
+2026-12-07T16:09:16.4918886Z env:
+2026-12-07T16:09:16.4919095Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:09:16.4919435Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-07T16:09:16.4919762Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:09:16.4920054Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:09:16.4920336Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-07T16:09:16.4920674Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-07T16:09:16.4920925Z ##[endgroup]
+2026-12-07T16:09:16.6206168Z ##[warning]No files were found with the provided path: runs/. No artifacts will be uploaded.
+2026-12-07T16:09:16.6496292Z Post job cleanup.
+2026-12-07T16:09:16.7428453Z [command]/usr/bin/git version
+2026-12-07T16:09:16.7505482Z git version 2.56.1
+2026-12-07T16:09:16.7683675Z Temporarily overriding HOME='/home/runner/work/_temp/1e0692e0-57c2-46e2-a0c8-2db5e3849e77' before making global git config changes
+2026-12-07T16:09:16.7688193Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T16:09:16.7733418Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/test/test
+2026-12-07T16:09:16.7787035Z Removing SSH command configuration
+2026-12-07T16:09:16.7796296Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:09:16.7829608Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T16:09:16.8377610Z Removing HTTP extra header
+2026-12-07T16:09:16.8420230Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:09:16.8503897Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T16:09:16.9113648Z Removing includeIf entries pointing to credentials config files
+2026-12-07T16:09:16.9114382Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:09:16.9143575Z includeif.gitdir:/home/runner/work/test/test/.git.path
+2026-12-07T16:09:16.9150174Z includeif.gitdir:/home/runner/work/test/test/.git/worktrees/*.path
+2026-12-07T16:09:16.9151647Z includeif.gitdir:/github/workspace/.git.path
+2026-12-07T16:09:16.9158815Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T16:09:16.9164174Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/test/test/.git.path
+2026-12-07T16:09:16.9177449Z /home/runner/work/_temp/git-credentials-f38fdb0f-653c-4690-9011-65fb82753b70.config
+2026-12-07T16:09:16.9187485Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/test/test/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-f38fdb0f\-653c\-4690\-9011\-65fb82753b70\.config
+2026-12-07T16:09:16.9226227Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/test/test/.git/worktrees/*.path
+2026-12-07T16:09:16.9257692Z /home/runner/work/_temp/git-credentials-f38fdb0f-653c-4690-9011-65fb82753b70.config
+2026-12-07T16:09:16.9272103Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/test/test/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-f38fdb0f\-653c\-4690\-9011\-65fb82753b70\.config
+2026-12-07T16:09:16.9297208Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-07T16:09:16.9319182Z /github/runner_temp/git-credentials-f38fdb0f-653c-4690-9011-65fb82753b70.config
+2026-12-07T16:09:16.9327292Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-f38fdb0f\-653c\-4690\-9011\-65fb82753b70\.config
+2026-12-07T16:09:16.9358079Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T16:09:16.9383816Z /github/runner_temp/git-credentials-f38fdb0f-653c-4690-9011-65fb82753b70.config
+2026-12-07T16:09:16.9394814Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f38fdb0f\-653c\-4690\-9011\-65fb82753b70\.config
+2026-12-07T16:09:16.9422042Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T16:09:16.9679774Z Removing credentials config '/home/runner/work/_temp/git-credentials-f38fdb0f-653c-4690-9011-65fb82753b70.config'
+2026-12-07T16:09:16.9817246Z Cleaning up orphan processes

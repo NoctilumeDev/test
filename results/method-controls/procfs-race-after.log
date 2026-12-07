@@ -1,0 +1,25 @@
+test_candidate_may_not_also_be_authority_pack (test_product_processes.ProductCommandAdapterTest.test_candidate_may_not_also_be_authority_pack) ... ok
+test_frozen_pack_drift_before_run_blocks_execution (test_product_processes.ProductCommandAdapterTest.test_frozen_pack_drift_before_run_blocks_execution) ... ok
+test_frozen_pack_observes_candidate_and_retains_negative_fact (test_product_processes.ProductCommandAdapterTest.test_frozen_pack_observes_candidate_and_retains_negative_fact) ... ok
+test_numeric_fact_without_validity_is_incomplete (test_product_processes.ProductCommandAdapterTest.test_numeric_fact_without_validity_is_incomplete) ... ok
+test_original_pack_script_path_is_not_silently_executed (test_product_processes.ProductCommandAdapterTest.test_original_pack_script_path_is_not_silently_executed) ... ok
+test_pack_mutating_itself_after_response_invalidates_observation (test_product_processes.ProductCommandAdapterTest.test_pack_mutating_itself_after_response_invalidates_observation) ... ok
+test_pass_without_observation_is_incomplete (test_product_processes.ProductCommandAdapterTest.test_pass_without_observation_is_incomplete) ... ok
+test_raw_evidence_cannot_escape_output (test_product_processes.ProductCommandAdapterTest.test_raw_evidence_cannot_escape_output) ... ok
+test_response_duplicate_fields_are_rejected (test_product_processes.ProductCommandAdapterTest.test_response_duplicate_fields_are_rejected) ... ok
+test_valid_response_with_nonzero_exit_is_not_accepted (test_product_processes.ProductCommandAdapterTest.test_valid_response_with_nonzero_exit_is_not_accepted) ... ok
+test_windows_alias_cannot_hide_original_pack_argv (test_product_processes.ProductCommandAdapterTest.test_windows_alias_cannot_hide_original_pack_argv) ... skipped 'Windows filesystem aliases'
+test_windows_alias_cannot_make_authority_pack_a_candidate (test_product_processes.ProductCommandAdapterTest.test_windows_alias_cannot_make_authority_pack_a_candidate) ... skipped 'Windows filesystem aliases'
+test_agent_actions_and_self_declared_done (test_product_processes.ProductProcessesTest.test_agent_actions_and_self_declared_done) ... ok
+test_agent_stdout_is_not_a_response_and_timeout_beats_candidate (test_product_processes.ProductProcessesTest.test_agent_stdout_is_not_a_response_and_timeout_beats_candidate) ... ok
+test_interrupt_does_not_become_completion_and_reaps_child (test_product_processes.ProductProcessesTest.test_interrupt_does_not_become_completion_and_reaps_child) ... ok
+test_no_reuse_of_output_and_invalid_timeout (test_product_processes.ProductProcessesTest.test_no_reuse_of_output_and_invalid_timeout) ... ok
+test_normal_parent_exit_also_cleans_owned_straggler (test_product_processes.ProductProcessesTest.test_normal_parent_exit_also_cleans_owned_straggler) ... ok
+test_process_disappearing_during_procfs_read_is_dead (test_product_processes.ProductProcessesTest.test_process_disappearing_during_procfs_read_is_dead) ... ok
+test_stdin_real_pid_argv_and_logs_are_retained (test_product_processes.ProductProcessesTest.test_stdin_real_pid_argv_and_logs_are_retained) ... ok
+test_timeout_cleans_real_descendant (test_product_processes.ProductProcessesTest.test_timeout_cleans_real_descendant) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 3.222s
+
+OK (skipped=2)

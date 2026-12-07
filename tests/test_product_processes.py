@@ -33,7 +33,11 @@ def alive(pid: int) -> bool:
     status = Path(f"/proc/{pid}/stat")
     if status.exists():
         # A terminated descendant can await its new parent's reap; no code runs.
-        return status.read_text().split(")", 1)[1].split()[0] != "Z"
+        try:
+            return status.read_text().split(")", 1)[1].split()[0] != "Z"
+        except (FileNotFoundError, ProcessLookupError):
+            # It can disappear between exists/open/read as the kernel reaps it.
+            return False
     try:
         os.kill(pid, 0)
         return True
@@ -80,6 +84,18 @@ class ProductProcessesTest(unittest.TestCase):
         while alive(pid) and time.monotonic() < deadline:
             time.sleep(0.02)
         self.assertFalse(alive(pid), f"owned child {pid} survived cleanup")
+
+    @unittest.skipIf(os.name == "nt", "Linux procfs disappearance race")
+    def test_process_disappearing_during_procfs_read_is_dead(self):
+        for error in (ProcessLookupError(3, "No such process"), FileNotFoundError(2, "No such file")):
+            with self.subTest(error=type(error).__name__), mock.patch.object(Path, "exists", return_value=True), \
+                    mock.patch.object(Path, "read_text", side_effect=error):
+                self.assertFalse(alive(12345))
+        # Other inability to inspect must not be silently accepted as death.
+        with mock.patch.object(Path, "exists", return_value=True), \
+                mock.patch.object(Path, "read_text", side_effect=PermissionError("not readable")), \
+                self.assertRaises(PermissionError):
+            alive(12345)
 
     def child_command(self, name="child-launch.py", parent_wait=True):
         path = self.script(name, """import json, os, pathlib, subprocess, sys, time
