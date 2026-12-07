@@ -282,13 +282,20 @@ class ProductStoreTests(unittest.TestCase):
         self.assertNotEqual(self.store.load("task")["status"], "DELIVERED")
 
     def test_publication_exports_verified_snapshot_despite_last_moment_workspace_edit(self):
+        self.assert_publication_keeps_snapshot(self.root / "published")
+
+    @unittest.skipUnless(os.name == "nt", "Windows native 8.3 aliases")
+    def test_publication_edit_is_injected_for_native_short_destination_alias(self):
+        self.assert_publication_keeps_snapshot(self.windows_short_path(self.root) / "published")
+
+    def assert_publication_keeps_snapshot(self, destination):
         _, _, candidate, verified = self.prepared()
-        destination = self.root / "published"
+        canonical_destination = checked_path(destination, exists=False)
         original_rename = os.rename
         edited = []
 
         def edit_before_real_publication(source, target):
-            if Path(target) == destination:
+            if checked_path(Path(target), exists=False) == canonical_destination:
                 self.assertTrue(Path(source).name.startswith(".yanji-export-incomplete-"))
                 (self.workspace / "main.py").write_bytes(b"print('new unverified edit')\n")
                 edited.append(True)
