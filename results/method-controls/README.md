@@ -47,7 +47,9 @@ python -I scripts/run_method_controls.py --output runs/my-method-controls
 python scripts/test_all.py
 ```
 
-源码校验仍要求抽取的 39 个上游文件字节不变。Windows 和真实 WSL Linux 完整回归各为 37 项上游 + 148 项本地测试，分别有 5 / 7 项平台跳过，其余通过，见 `windows-tests.log`、`linux-tests.log`。GitHub CI 结果在完成后另行记录。
+源码校验仍要求抽取的 39 个上游文件字节不变。Windows 和真实 WSL Linux 完整回归各为 37 项上游 + 148 项本地测试，分别有 5 / 7 项平台跳过，其余通过，见 `windows-tests.log`、`linux-tests.log`。
+
+提交 `fa2f47bc3da9337b864e91f0e7011fa19e886089` 的 [GitHub 双平台验收](https://github.com/NoctilumeDev/test/actions/runs/47862181332) 已全部成功。两个平台都完成安装后的受控实验和授权修订，Ubuntu 还完成原有分布式、编译器、真实 Linux 内存保护的单次实验和完整交付流程。保留 artifacts：Ubuntu `16079601312`（SHA-256 `bc9dca8a832a7ffabb5dbc6fed3a4295649f3e1e7d590c2894eca8508e61cb71`）、Windows `16079103163`（SHA-256 `412e02eafeab5e9f0fe7b8be56e736c36c24ada76e4d143f2fafcc83040fe7d8`）。这是这次确切提交的资格记录，不代表所有未来版本。
 
 本地 WSL 缺少 pip/ensurepip，隔离 venv 安装尝试被环境阻断，未安装系统软件绕过，也没有把此尝试称为安装包验证通过。Linux 安装包流程由 CI 的真实 Ubuntu runner 执行并保留 artifacts。
 
