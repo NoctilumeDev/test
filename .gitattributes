@@ -4,4 +4,5 @@ tests/upstream/** -text
 LICENSE -text
 *.sqlite -text
 *.db -text
+results/method-controls/*.log -text
 

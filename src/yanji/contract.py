@@ -1,4 +1,4 @@
-"""Closed v1 acceptance contracts; their frozen obligations own the denominator."""
+"""Closed v1/v2 contracts; frozen obligations and method rules own the denominator."""
 from __future__ import annotations
 
 import copy
@@ -75,10 +75,12 @@ def validate_contract(contract: dict) -> dict:
     until they are resolved. This validates declared obligations, not their
     sufficiency for every unstated intention or domain.
     """
-    _object(contract, FIELDS, "contract")
+    if not isinstance(contract, dict) or type(contract.get("schema_version")) is not int \
+            or contract["schema_version"] not in (1, 2):
+        raise ContractError("schema_version must be integer 1 or 2")
+    fields = FIELDS | {"experiments", "diagnoses", "claims"} if contract["schema_version"] == 2 else FIELDS
+    _object(contract, fields, "contract")
     _json(contract, "contract")
-    if type(contract["schema_version"]) is not int or contract["schema_version"] != 1:
-        raise ContractError("schema_version must be integer 1")
     _identifier(contract["id"], "contract.id")
     if type(contract["version"]) is not int or contract["version"] <= 0:
         raise ContractError("version must be a positive integer")
@@ -154,6 +156,9 @@ def validate_contract(contract: dict) -> dict:
                 raise ContractError("right literal uses M's reserved operand shape")
     if not {"invariant", "closure"}.issubset(kinds):
         raise ContractError("at least one invariant and one closure obligation are required")
+    if contract["schema_version"] == 2:
+        from .method import validate_method
+        referenced.update(validate_method(contract))
     if referenced != check_ids:
         raise ContractError("every declared check must be referenced by an obligation")
     return copy.deepcopy(contract)

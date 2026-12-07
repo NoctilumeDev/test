@@ -2,7 +2,7 @@
 
 这是验迹的无前端验收产品与实验仓库。主线是：**人和 Agent 明确要求，Agent 实现并组织实验，验收检查约定是否成立，失败后修复、复验，满足条件才交付验过的产物。**
 
-`yanji` 0.3 把这条主线接成可安装的任务产品，保留原始 M 代码，并复用 R1 的独立覆盖分母规则与反例。运行依赖仅 Python 标准库；领域实验另需其声明的工具。没有前端，不把大量 PASS 当作整个系统可靠的证明。
+`yanji` 0.4 把这条主线接成可安装的任务产品，保留原始 M 代码，并复用 R1 的独立覆盖分母规则与反例。新增可执行实验比较、有界诊断以及逐项授权的合同修订；不是说方法论 v0.4 已全部实现。运行依赖仅 Python 标准库；领域实验另需其声明的工具。没有前端，不把大量 PASS 当作整个系统可靠的证明。
 
 ```console
 python -m pip install .
@@ -10,6 +10,10 @@ yanji demo --output demo-run
 ```
 
 演示保存错误候选的 FAIL，经过脚本模拟 Agent 修复及真实 SQLite 实验复验，再通过强制导出入口生成 `demo-run/delivery/artifact`。这不冒充 AI 模型评测。
+
+`yanji method-demo --output controlled-run` 运行真实 SQLite 对照诊断及五种坏实验。合同修订改为提案、外部操作者逐项授权、重新验收；旧版直接 `revise --contract` 不再放行。需求充分性和外部发布权限接管仍在本轮范围之外。
+
+本轮安装包、实际反例与验证记录见 [0.4 验证记录](results/method-controls/README.md)。
 
 完整使用方式、合同、外部检查包与 Agent 命令协议见 [产品说明](docs/PRODUCT.md)；成品运行结果、安装包和保留反例见 [产品验证记录](results/product/README.md)。实现完成标准见 [PRODUCT_PLAN.md](PRODUCT_PLAN.md)，R1 的复用边界见 [R1_REUSE.md](R1_REUSE.md)。下文保留原始实验说明；`testlab` 仍可独立使用。
 
