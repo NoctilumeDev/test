@@ -16,7 +16,7 @@ class ArtifactError(ValueError):
 
 
 def checked_path(path: Path, *, exists: bool = True) -> Path:
-    """Resolve lexical coordinates without accepting symlink/reparse ancestors."""
+    """Reject linked ancestors, then canonicalize existing filesystem coordinates."""
     absolute = Path(os.path.abspath(os.fspath(path)))
     for part in reversed((absolute, *absolute.parents)):
         try:
@@ -27,7 +27,10 @@ def checked_path(path: Path, *, exists: bool = True) -> Path:
             raise ArtifactError(f"Symlink/reparse paths are not accepted: {part}")
     if exists and not absolute.exists():
         raise ArtifactError(f"Path does not exist: {absolute}")
-    return absolute
+    # Check the supplied spelling before resolve can hide a symlink or reparse
+    # point. Windows also gives a directory a short 8.3 alias; resolve then
+    # unifies aliases/case, including existing parents of a future destination.
+    return absolute.resolve(strict=exists)
 
 
 def paths_overlap(first: Path, second: Path) -> bool:

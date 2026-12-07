@@ -23,7 +23,7 @@ def _hash(path: Path) -> str:
 
 
 def _overlap(left: Path, right: Path) -> bool:
-    return left == right or left in right.parents or right in left.parents
+    return artifacts.paths_overlap(left, right)
 
 
 def freeze(spec: dict, destination: Path) -> dict:
@@ -43,7 +43,7 @@ def freeze(spec: dict, destination: Path) -> dict:
         raise ValueError("observer argv must reference the frozen pack with {pack}; original pack paths are not execution inputs")
     for argument in argv:
         if "{pack}" not in argument and Path(argument).is_absolute():
-            reference = Path(argument).resolve()
+            reference = artifacts.checked_path(Path(argument), exists=False)
             if reference == source or source in reference.parents:
                 raise ValueError("replace original pack paths in argv with {pack} so the frozen copy is executed")
     if any(token in argv[0] for token in ("{candidate}", "{output}", "{request}", "{response}")):
@@ -113,14 +113,14 @@ def observe(frozen: dict, candidate: Path, request: dict, output: Path) -> dict:
     if _overlap(candidate, output):
         raise ValueError("candidate and observation output must be separate trees")
     output.mkdir(parents=True, exist_ok=False)
-    output = output.resolve(strict=True)
+    output = artifacts.checked_path(output)
     result = {"facts": {}, "fact_validity": {}, "execution_complete": False,
               "process": None, "raw_evidence": []}
     try:
         if not verify(frozen):
             raise ValueError("frozen observer selection, pack or executable changed")
-        pack = Path(frozen["pack"]["root"]).resolve(strict=True)
-        source_pack = Path(frozen["spec"]["pack"]).resolve()
+        pack = artifacts.checked_path(Path(frozen["pack"]["root"]))
+        source_pack = artifacts.checked_path(Path(frozen["spec"]["pack"]), exists=False)
         if _overlap(candidate, pack) or _overlap(candidate, source_pack):
             raise ValueError("operator verifier pack and candidate must be separate trees")
         if _overlap(output, pack):

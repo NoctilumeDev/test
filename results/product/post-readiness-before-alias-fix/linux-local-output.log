@@ -1,0 +1,17 @@
+{
+  "distributed": {
+    "broken": "FAIL",
+    "fixed": "PASS",
+    "exported": true
+  },
+  "compiler": {
+    "broken": "FAIL",
+    "fixed": "PASS",
+    "exported": true
+  },
+  "operating_system": {
+    "broken": "FAIL",
+    "fixed": "PASS",
+    "exported": true
+  }
+}

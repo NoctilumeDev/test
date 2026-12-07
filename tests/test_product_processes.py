@@ -41,6 +41,27 @@ def alive(pid: int) -> bool:
         return False
 
 
+def windows_alias(path: Path) -> Path:
+    """Exercise a real 8.3 alias where enabled, otherwise a real case alias."""
+    import ctypes
+    from ctypes import wintypes
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.GetShortPathNameW.argtypes = [wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD]
+    kernel.GetShortPathNameW.restype = wintypes.DWORD
+    needed = kernel.GetShortPathNameW(str(path), None, 0)
+    if not needed:
+        raise ctypes.WinError(ctypes.get_last_error())
+    buffer = ctypes.create_unicode_buffer(needed)
+    if not kernel.GetShortPathNameW(str(path), buffer, needed):
+        raise ctypes.WinError(ctypes.get_last_error())
+    alias = Path(buffer.value)
+    if str(alias).casefold() == str(path).casefold():
+        alias = Path(str(path).swapcase())
+    if not alias.samefile(path):
+        raise AssertionError("Win32 alias must identify the same existing directory")
+    return alias
+
+
 class ProductProcessesTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -239,6 +260,33 @@ response.write_text(json.dumps(document))
         result = command_adapter.observe(frozen, self.pack, {}, self.root / "run")
         self.assertFalse(result["execution_complete"])
         self.assertIsNone(result["process"])
+
+    @unittest.skipUnless(os.name == "nt", "Windows filesystem aliases")
+    def test_windows_alias_cannot_make_authority_pack_a_candidate(self):
+        frozen = self.freeze()
+        # Supplying valid candidate bytes makes an accidentally launched command
+        # succeed, so rejection must occur before any process is created.
+        (self.pack / "value.txt").write_text("4")
+        alias = windows_alias(self.pack)
+        self.assertNotEqual(str(alias), str(self.pack))
+        result = command_adapter.observe(frozen, alias, {}, self.root / "alias-run")
+        self.assertFalse(result["execution_complete"])
+        self.assertIsNone(result["process"])
+        self.assertIn("separate trees", result["error"])
+
+    @unittest.skipUnless(os.name == "nt", "Windows filesystem aliases")
+    def test_windows_alias_cannot_hide_original_pack_argv(self):
+        script = self.pack / "verify.py"
+        script.write_text("print('original operator copy')")
+        alias = windows_alias(self.pack)
+        for index, (source, executable_script) in enumerate([
+            (alias, script.resolve()), (self.pack.resolve(), alias / script.name),
+        ]):
+            with self.subTest(pack=str(source), script=str(executable_script)):
+                spec = {"kind": "command", "pack": str(source),
+                        "argv": ["{python}", str(executable_script), "{pack}"], "timeout_seconds": 5}
+                with self.assertRaisesRegex(ValueError, "original pack paths"):
+                    command_adapter.freeze(spec, self.root / f"wrong-alias-{index}")
 
     def test_pass_without_observation_is_incomplete(self):
         frozen = self.freeze("response.write_text('{\"verdict\":\"PASS\"}')\n")

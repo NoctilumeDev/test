@@ -11,7 +11,7 @@ import time
 import unittest
 from unittest.mock import patch
 
-from yanji.artifacts import ArtifactError, snapshot_tree, tree_identity, verify_snapshot
+from yanji.artifacts import ArtifactError, checked_path, paths_overlap, snapshot_tree, tree_identity, verify_snapshot
 from yanji.delivery import DeliveryError, export
 from yanji.store import StoreError, TaskStore, json_sha256, read_json, write_json
 
@@ -61,6 +61,61 @@ class ProductStoreTests(unittest.TestCase):
         if process.poll() is None:
             process.kill()
         process.communicate(timeout=5)
+
+    def windows_short_path(self, path):
+        import ctypes
+        from ctypes import wintypes
+        short_path = ctypes.WinDLL("kernel32", use_last_error=True).GetShortPathNameW
+        short_path.argtypes = [wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD]
+        short_path.restype = wintypes.DWORD
+        buffer = ctypes.create_unicode_buffer(32768)
+        length = short_path(str(path), buffer, len(buffer))
+        if not length:
+            self.fail(f"GetShortPathNameW failed: {ctypes.get_last_error()}")
+        self.assertLess(length, len(buffer))
+        if os.path.normcase(buffer.value) == os.path.normcase(str(path)):
+            self.skipTest("Filesystem did not provide a distinct native 8.3 alias")
+        self.assertTrue(os.path.samefile(buffer.value, path))
+        return Path(buffer.value)
+
+    @unittest.skipUnless(os.name == "nt", "Windows native path aliases")
+    def test_windows_case_variants_return_one_canonical_coordinate(self):
+        variant = Path(str(self.workspace).swapcase())
+        canonical = self.workspace.resolve()
+        self.assertEqual(str(checked_path(variant)), str(canonical))
+        self.assertEqual(str(checked_path(variant / "future" / "output", exists=False)),
+                         str(canonical / "future" / "output"))
+        self.assertTrue(paths_overlap(variant / "future", canonical))
+
+    @unittest.skipUnless(os.name == "nt", "Windows native 8.3 aliases")
+    def test_windows_short_alias_cannot_bypass_snapshot_overlap(self):
+        source = self.root / "Long Candidate Directory"
+        source.mkdir()
+        (source / "payload.txt").write_text("candidate", encoding="utf-8")
+        alias = self.windows_short_path(source)
+        self.assertEqual(str(checked_path(alias)), str(source.resolve()))
+        self.assertEqual(str(checked_path(alias / "new" / "output", exists=False)),
+                         str(source.resolve() / "new" / "output"))
+        self.assertTrue(paths_overlap(alias / "nested", source))
+        self.assertTrue(paths_overlap(source, alias / "nested"))
+        with self.assertRaises(ArtifactError):
+            snapshot_tree(source, alias / "nested")
+        self.assertFalse((source / "nested").exists())
+
+    @unittest.skipUnless(os.name == "nt", "Windows native 8.3 aliases")
+    def test_windows_short_alias_cannot_bypass_task_store_workspace_isolation(self):
+        root = self.root / "Long Task Store Directory"
+        store = TaskStore(root)
+        alias = self.windows_short_path(root)
+        aliased_store = TaskStore(alias)
+        self.assertEqual(str(store.root), str(aliased_store.root))
+        (root / "Nested Candidate Directory").mkdir()
+        for workspace in (alias, alias / "Nested Candidate Directory", alias.parent):
+            with self.subTest(workspace=workspace):
+                with store.locked("blocked"):
+                    with self.assertRaises(StoreError):
+                        store.create("blocked", self.contract, workspace)
+                self.assertFalse(store.task_dir("blocked").exists())
 
     def test_multifile_snapshot_is_root_independent_and_preserves_empty_directories(self):
         original = tree_identity(self.workspace)

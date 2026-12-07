@@ -1,0 +1,9 @@
+{
+  "source_commit": "d5500e59254cc42a26a992645b03a07d24bd95bd",
+  "wheel_sha256": "a3616a4dbf0e9237e015a3ed2f71d0e82c109f4802da3d06be9d9cd16b6518e6",
+  "ci_run": "https://github.com/NoctilumeDev/test/actions/runs/47854795972",
+  "linux_ci": "PASS: source tests, installed demo, three domain experiments, whole-product export",
+  "windows_ci": "FAIL: two external authority isolation assertions; the same directory appeared as RUNNER~1 and runneradmin, defeating lexical path comparison",
+  "local_linux": "The wheel ran all three whole-product experiments successfully, but /tmp environment and evidence were absent at subsequent readback. The unretained local run is not used as final qualification; retained Linux CI artifacts are the stronger witness.",
+  "next_action": "Canonicalize filesystem coordinates after rejecting links; keep wrong authority boundaries rejected. Preserve Windows failures and add native alias regressions."
+}
