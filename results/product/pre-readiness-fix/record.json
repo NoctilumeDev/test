@@ -1,0 +1,7 @@
+{
+  "source_commit": "67f74544dcbf2ec100e5db82a5604c4ad00095a2",
+  "ci_run": "https://github.com/NoctilumeDev/test/actions/runs/47853559573",
+  "ci_outcome": "FAIL: fixed distributed fixture execution incomplete; raw temporary observation was not retained by the old unit test. Exact initial cause remains unknown. Windows was cancelled by fail-fast.",
+  "next_action": "Retain the failure, examine and reproduce readiness publication race before any code change.",
+  "wheel_sha256": "dd1e469247b20a79af1b647d6cdf6d5ff8a1de89238d754334badd2f3d45af76"
+}

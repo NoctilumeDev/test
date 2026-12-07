@@ -1,0 +1,172 @@
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	﻿2026-12-07T15:24:08.4143647Z ##[group]Run python scripts/test_all.py
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4144070Z ^[[36;1mpython scripts/test_all.py^[[0m
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4184024Z shell: /usr/bin/bash -e {0}
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4184302Z env:
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4184584Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4185329Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4186160Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4186569Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4186985Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4187385Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4187709Z ##[endgroup]
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.4813108Z Verified 39 unchanged upstream files from 227cc93f06d0f02eb00f4651c9168592a1141ff6 (local manifest).
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.6895960Z test_bounded_operator_set_has_deterministic_positive_cases (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.6944472Z test_cross_evidence_pass_retains_operands_and_artifact_hashes (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.6987930Z test_decisive_false_beats_unrelated_missing_evidence (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7040235Z test_error_coverage_without_target_fact_is_pending (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7101034Z test_exists_treats_a_present_null_as_present (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7149324Z test_integrity_false_blocks_decisive_false (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7203488Z test_malformed_same_type_evidence_blocks_an_otherwise_valid_binding (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7306032Z test_missing_paths_and_exists_have_distinct_semantics (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7342927Z test_missing_requirement_is_pending (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7390904Z test_non_completed_execution_remains_pending_after_rules_pass (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7458351Z test_objective_false_does_not_override_decisive_pass (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7520833Z test_observation_metadata_is_strict (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7576876Z test_one_artifact_cannot_satisfy_two_requirements (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7679672Z test_operator_type_error_and_duplicate_set_are_inconclusive (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7726834Z test_partial_coverage_with_valid_target_fact_remains_pending (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7779419Z test_plugin_verdict_like_fields_are_not_implicitly_trusted (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7830718Z test_same_type_with_wrong_binding_is_inconclusive (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7882709Z test_same_type_with_wrong_spec_digest_is_inconclusive (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7934919Z test_two_exact_artifacts_conflict (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.7982606Z test_wrong_cross_evidence_target_is_fail (tests.test_acceptance_evaluation.AcceptanceEvaluationTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8076670Z test_acceptance_and_experiment_plans_do_not_cross_validators (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8266599Z test_causal_fields_float_and_sensitive_paths_are_rejected (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8409216Z test_file_round_trip_is_strict_and_refuses_overwrite (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8672878Z test_legacy_plan_digests_remain_on_the_core_0122_baseline (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8727465Z test_malformed_contract_pointer_and_null_seal_are_rejected (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8796904Z test_seal_is_stable_and_detects_mutation (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8805007Z test_spec_identity_changes_with_semantic_observation (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8809160Z test_spec_identity_excludes_plan_prose_governance_and_local_id (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8843975Z test_unknown_but_well_formed_contract_can_be_sealed (tests.test_acceptance_plan.AcceptancePlanTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8849631Z test_non_windows_or_unrelated_error_is_not_retried (tests.test_atomic_publish.AtomicPublishTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8855008Z test_permanent_windows_lock_is_bounded_and_preserves_staging (tests.test_atomic_publish.AtomicPublishTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8861339Z test_retries_only_transient_windows_lock_then_publishes (tests.test_atomic_publish.AtomicPublishTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8867990Z test_target_appearing_during_retry_is_never_overwritten (tests.test_atomic_publish.AtomicPublishTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8869600Z test_inline_code_uses_a_delimiter_longer_than_imported_backticks (tests.test_markdown.MarkdownTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8871097Z test_text_and_json_cannot_create_links_images_or_raw_html (tests.test_markdown.MarkdownTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8872486Z test_text_neutralizes_gfm_bare_url_and_email_autolinks (tests.test_markdown.MarkdownTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8873748Z test_text_preserves_ordinary_non_link_content (tests.test_markdown.MarkdownTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8874473Z 
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8874826Z ----------------------------------------------------------------------
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8875458Z Ran 37 tests in 0.241s
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8876045Z 
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:08.8876273Z OK
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:09.1719778Z test_missing_compiler_is_not_pass_or_candidate_failure (test_compiler.CompilerMissingToolTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:09.1727507Z test_truncated_table_is_not_complete_domain (test_compiler.CompilerMissingToolTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:09.3777234Z test_baseline_oracle_disagreement_cannot_judge_candidate (test_compiler.CompilerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:09.5090421Z test_completed_candidate_syntax_error_is_a_valid_build_rejection (test_compiler.CompilerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:09.7145372Z test_detects_real_modular_wraparound_and_retains_native_evidence (test_compiler.CompilerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:09.9138233Z test_executable_change_after_run_return_is_caught_before_retention (test_compiler.CompilerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:10.1017271Z test_executable_change_during_post_run_readback_invalidates_semantics (test_compiler.CompilerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:10.3029635Z test_identity_transformation_is_a_positive_control_not_a_repair (test_compiler.CompilerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:10.4894987Z test_missing_retained_execution_rows_cannot_establish_semantics (test_compiler.CompilerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:10.6891034Z test_repair_preserves_all_native_results_and_still_transforms_ir (test_compiler.CompilerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:11.7757184Z test_timeout_is_unknown_and_direct_process_is_reaped (test_compiler.CompilerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:12.5297532Z test_compensating_final_state_cannot_erase_observed_duplicate_credit (test_distributed.DistributedObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:13.0537278Z test_fixed_candidate_closes_all_three_real_http_scenarios (test_distributed.DistributedObserverTests) ... FAIL
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:14.5402602Z test_real_two_service_retry_and_restart_expose_the_broken_candidate (test_distributed.DistributedObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:14.8539005Z test_startup_timeout_is_unknown_not_a_fabricated_property_failure (test_distributed.DistributedObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:14.8541674Z test_windows_venv_observer_spawns_and_reaps_the_actual_service_pids (test_distributed.DistributedObserverTests) ... skipped 'Windows venv redirector regression'
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.2462133Z test_contract_change_does_not_inherit_old_qualification (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.2463784Z test_generic_domain_unknown_fact_cannot_become_true_or_false (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.2737932Z test_interruption_is_retained_and_never_delivery (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.2773588Z test_m_budget_stop_with_all_good_facts_is_not_pass (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.2799151Z test_m_missing_evidence_is_pending_not_success (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.2854906Z test_m_rejects_evidence_bound_to_another_sealed_plan (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.3025960Z test_missing_database_blocks_an_existing_pass (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.3226954Z test_modified_raw_database_blocks_an_existing_pass (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.3392195Z test_modified_sealed_plan_is_rejected (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.3452661Z test_new_candidate_cannot_reuse_old_pass (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.3456809Z test_new_domain_cannot_fall_back_to_ledger_when_validity_is_missing (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.3494807Z test_observed_counterexample_survives_other_incomplete_scenarios (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.3554531Z test_post_pass_candidate_edit_needs_fresh_run (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.3558192Z test_real_correct_candidate_is_eligible_with_retained_bundle (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:15.7424735Z test_real_domain_failure_blocks_delivery (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:16.3137139Z test_real_timeout_cannot_qualify (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:16.3171852Z test_run_directory_cannot_overwrite_preserved_attempt (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:16.3187713Z test_sources_of_the_selected_verifier_are_retained (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:16.3202771Z test_unknown_domain_is_rejected_before_execution (test_harness.HostGateTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:16.4350929Z test_completed_business_error_remains_an_observed_counterexample (test_ledger.LedgerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:16.5237481Z test_concurrent_wait_interruption_reaps_both_children (test_ledger.LedgerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:16.8765172Z test_detects_real_duplicate_and_partial_commit_and_keeps_evidence (test_ledger.LedgerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:17.4162064Z test_hanging_candidate_is_reaped_and_cannot_count_as_completed (test_ledger.LedgerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:17.7727477Z test_repair_satisfies_the_same_observer_and_preserves_failure_controls (test_ledger.LedgerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.0562051Z test_second_launch_failure_reaps_the_first_concurrent_child (test_ledger.LedgerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.0618851Z test_wait_interruption_reaps_a_real_child_and_retains_abort (test_ledger.LedgerObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.0643370Z test_interrupted_wait_reaps_the_real_owned_process (test_operating_system.OperatingSystemObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.1909879Z test_real_shared_mapping_and_missing_protection_are_detected (test_operating_system.OperatingSystemObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.6182706Z test_real_timeout_is_incomplete_and_not_a_domain_counterexample (test_operating_system.OperatingSystemObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.6362930Z test_reaped_leader_does_not_authorize_signalling_an_old_group (test_operating_system.OperatingSystemObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.8754864Z test_repair_preserves_parent_memory_and_kernel_traps_the_write (test_operating_system.OperatingSystemObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.8796212Z test_unsupported_environment_has_no_valid_domain_proposition (test_operating_system.OperatingSystemObserverTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.8856706Z test_candidate_may_not_also_be_authority_pack (test_product_processes.ProductCommandAdapterTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.8916206Z test_frozen_pack_drift_before_run_blocks_execution (test_product_processes.ProductCommandAdapterTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.9452496Z test_frozen_pack_observes_candidate_and_retains_negative_fact (test_product_processes.ProductCommandAdapterTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:18.9997265Z test_numeric_fact_without_validity_is_incomplete (test_product_processes.ProductCommandAdapterTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:19.0016938Z test_original_pack_script_path_is_not_silently_executed (test_product_processes.ProductCommandAdapterTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:19.0517629Z test_pack_mutating_itself_after_response_invalidates_observation (test_product_processes.ProductCommandAdapterTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:19.1057333Z test_pass_without_observation_is_incomplete (test_product_processes.ProductCommandAdapterTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:19.1564055Z test_raw_evidence_cannot_escape_output (test_product_processes.ProductCommandAdapterTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:19.2057331Z test_response_duplicate_fields_are_rejected (test_product_processes.ProductCommandAdapterTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:19.2588991Z test_valid_response_with_nonzero_exit_is_not_accepted (test_product_processes.ProductCommandAdapterTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:19.5132574Z test_agent_actions_and_self_declared_done (test_product_processes.ProductProcessesTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:20.5386996Z test_agent_stdout_is_not_a_response_and_timeout_beats_candidate (test_product_processes.ProductProcessesTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:20.5827176Z test_interrupt_does_not_become_completion_and_reaps_child (test_product_processes.ProductProcessesTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:20.5828814Z test_no_reuse_of_output_and_invalid_timeout (test_product_processes.ProductProcessesTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:20.6269725Z test_normal_parent_exit_also_cleans_owned_straggler (test_product_processes.ProductProcessesTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:20.6707685Z test_stdin_real_pid_argv_and_logs_are_retained (test_product_processes.ProductProcessesTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.1767056Z test_timeout_cleans_real_descendant (test_product_processes.ProductProcessesTest) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.1769559Z test_command_pack_requires_absolute_authority_and_bounded_integer_timeout (test_product_proof.ProductContractTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.1778631Z test_contract_change_cannot_reuse_request_binding (test_product_proof.ProductContractTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.1782137Z test_exists_and_floating_point_literals_have_explicit_errors (test_product_proof.ProductContractTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.1793736Z test_missing_duplicate_unknown_and_empty_denominators_are_rejected (test_product_proof.ProductContractTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.1808475Z test_open_questions_block_plan_and_evaluation (test_product_proof.ProductContractTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.1844255Z test_short_and_max_length_ids_remain_M_compatible (test_product_proof.ProductContractTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.1847040Z test_validated_contract_is_copy_owned_without_semantic_rewrite (test_product_proof.ProductContractTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.2036708Z test_bundle_contains_both_evidence_documents_and_refuses_overwrite (test_product_proof.ProductProofTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.2108823Z test_cross_check_relation_is_evaluated_from_actual_operands (test_product_proof.ProductProofTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.2176452Z test_effective_counterexample_survives_invalid_sibling_missing_check_and_tool_error (test_product_proof.ProductProofTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.2250625Z test_integrity_failure_takes_precedence_over_valid_counterexample (test_product_proof.ProductProofTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.2322116Z test_invalid_boolean_is_missing_not_false (test_product_proof.ProductProofTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.2444824Z test_missing_check_preserves_denominator_and_is_pending (test_product_proof.ProductProofTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.2518673Z test_multiple_checks_and_relation_produce_one_M_decision (test_product_proof.ProductProofTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.2795028Z test_numeric_facts_require_exact_true_validity_on_both_sides (test_product_proof.ProductProofTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.2939764Z test_preconditions_are_global_sufficiency_not_blanket_fact_erasure (test_product_proof.ProductProofTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.3078367Z test_recompute_ignores_mutated_ledger_and_reuses_frozen_evidence_time (test_product_proof.ProductProofTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.4077243Z test_workflow_observer_cannot_upgrade_invalid_numeric_fact_to_pass (test_product_proof.ProductWorkflowBoundaryTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.4097242Z test_candidate_rejects_git_overlap_and_hardlinks (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.4098781Z test_candidate_rejects_symlink_escape (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.4260281Z test_committed_history_survives_interrupted_state_projection (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.4533846Z test_contract_revisions_and_failed_attempts_are_not_replaced (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.4907754Z test_delivery_exports_verified_bytes_and_reentrant_verifier (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.5187257Z test_delivery_rejects_current_tree_and_contract_drift (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.5459878Z test_delivery_rejects_old_attempt_and_overlapping_destinations (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.5667256Z test_delivery_rejects_report_pass_without_independent_permission (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.5746863Z test_multifile_snapshot_is_root_independent_and_preserves_empty_directories (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.5837223Z test_mutating_state_or_old_contract_is_detected (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.5917176Z test_open_questions_block_attempt_and_creation_is_exclusive (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.8123797Z test_process_lock_is_bounded_and_released_after_holder_crash (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.8476492Z test_publication_exports_verified_snapshot_despite_last_moment_workspace_edit (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:22.9787482Z test_two_process_updates_do_not_lose_history (test_product_store.ProductStoreTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:23.4087431Z test_agent_questions_fake_done_and_budget_are_not_success (test_product_workflow.WorkflowTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:23.5429525Z test_cancelled_verifier_stops_agent_loop_without_another_attempt (test_product_workflow.WorkflowTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:24.0247340Z test_failure_repair_export_and_changed_helper_invalidates_pass (test_product_workflow.WorkflowTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:24.2397402Z test_omitted_observation_with_rehashed_inventory_still_cannot_pass (test_product_workflow.WorkflowTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:24.7387112Z test_revision_and_open_question_need_new_acceptance (test_product_workflow.WorkflowTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:24.9144261Z test_selected_operator_is_frozen_and_candidate_cannot_choose_it (test_product_workflow.WorkflowTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1016953Z test_tampered_report_cannot_deliver (test_product_workflow.WorkflowTests) ... ok
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1017516Z 
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1026520Z ======================================================================
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1027879Z FAIL: test_fixed_candidate_closes_all_three_real_http_scenarios (test_distributed.DistributedObserverTests)
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1028898Z ----------------------------------------------------------------------
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1029635Z Traceback (most recent call last):
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1042846Z   File "/home/runner/work/test/test/tests/test_distributed.py", line 77, in test_fixed_candidate_closes_all_three_real_http_scenarios
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1043937Z     self.assertTrue(result["execution_complete"])
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1044819Z AssertionError: False is not true
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1045194Z 
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1045543Z ----------------------------------------------------------------------
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1046375Z Ran 104 tests in 15.942s
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1046724Z 
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1046961Z FAILED (failures=1, skipped=1)
+acceptance (ubuntu-latest)	Run python scripts/test_all.py	2026-12-07T15:24:25.1240830Z ##[error]Process completed with exit code 1.

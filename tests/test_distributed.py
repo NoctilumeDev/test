@@ -1,22 +1,50 @@
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import uuid
 import venv
 
-from testlab.distributed import identity, observe
+from testlab.distributed import _spawn_interpreter, _start, _stop, identity, observe
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class DistributedObserverTests(unittest.TestCase):
+    @contextmanager
+    def retained_directory(self):
+        """Keep failed observations before TemporaryDirectory removes them."""
+        with tempfile.TemporaryDirectory() as directory:
+            try:
+                yield directory
+            except BaseException:
+                output = Path(directory) / "observation"
+                if output.is_dir():
+                    target = ROOT / "runs/test-failures" / (self._testMethodName + "-" + uuid.uuid4().hex)
+                    try:
+                        shutil.copytree(output, target)
+                        print("Retained failed distributed observation: " + str(target), file=sys.stderr)
+                    except OSError as exc:
+                        print("Failed to retain distributed observation: " + repr(exc), file=sys.stderr)
+                raise
+
+    def completion_details(self, result, output):
+        errors = output / "errors.json"
+        return json.dumps({"execution_complete": result.get("execution_complete", result.get("complete")),
+                           "validity": result.get("fact_validity", result.get("validity")),
+                           "errors": json.loads(errors.read_text(encoding="utf-8")) if errors.is_file() else []},
+                          ensure_ascii=False)
+
     @unittest.skipUnless(os.name == "nt", "Windows venv redirector regression")
     def test_windows_venv_observer_spawns_and_reaps_the_actual_service_pids(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.retained_directory() as directory:
             root = Path(directory)
             environment = root / "venv"
             venv.EnvBuilder(with_pip=False).create(environment)
@@ -39,7 +67,7 @@ class DistributedObserverTests(unittest.TestCase):
                 capture_output=True, text=True, timeout=60, creationflags=subprocess.CREATE_NO_WINDOW)
             self.assertEqual(completed.returncode, 0, completed.stderr)
             result = json.loads(completed.stdout)
-            self.assertTrue(result["complete"])
+            self.assertTrue(result["complete"], self.completion_details(result, output))
             self.assertTrue(all(result["validity"].values()))
             self.assertTrue(all(result["facts"].values()))
             spawn = Path(result["identity"]["spawn_python_path"])
@@ -53,10 +81,10 @@ class DistributedObserverTests(unittest.TestCase):
                 self.assertEqual(json.loads(ready_file.read_text())["pid"], process["pid"])
 
     def test_compensating_final_state_cannot_erase_observed_duplicate_credit(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.retained_directory() as directory:
             output = Path(directory) / "observation"
             result = observe(ROOT / "experiments/distributed/candidate_compensating.py", output)
-            self.assertTrue(result["execution_complete"])
+            self.assertTrue(result["execution_complete"], self.completion_details(result, output))
             self.assertTrue(all(result["fact_validity"].values()))
             self.assertTrue(result["facts"]["normal_closed_loop"])
             self.assertFalse(result["facts"]["lost_response_idempotent"])
@@ -71,10 +99,10 @@ class DistributedObserverTests(unittest.TestCase):
             self.assertTrue(observation["checkpoint_consistency"]["after_cleanup"])
 
     def test_fixed_candidate_closes_all_three_real_http_scenarios(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.retained_directory() as directory:
             output = Path(directory) / "observation"
             result = observe(ROOT / "experiments/distributed/candidate_fixed.py", output)
-            self.assertTrue(result["execution_complete"])
+            self.assertTrue(result["execution_complete"], self.completion_details(result, output))
             self.assertTrue(all(result["fact_validity"].values()))
             for name in ("normal_closed_loop", "lost_response_idempotent", "crash_restart_closed_loop"):
                 self.assertTrue(result["facts"][name], name)
@@ -89,10 +117,10 @@ class DistributedObserverTests(unittest.TestCase):
             self.assertTrue(all(record["reaped"] for record in processes))
 
     def test_real_two_service_retry_and_restart_expose_the_broken_candidate(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.retained_directory() as directory:
             output = Path(directory) / "observation"
             result = observe(ROOT / "experiments/distributed/candidate.py", output)
-            self.assertTrue(result["execution_complete"])
+            self.assertTrue(result["execution_complete"], self.completion_details(result, output))
             self.assertTrue(all(result["fact_validity"].values()))
             self.assertTrue(result["facts"]["normal_closed_loop"])
             self.assertFalse(result["facts"]["lost_response_idempotent"])
@@ -111,7 +139,7 @@ class DistributedObserverTests(unittest.TestCase):
                                  for event in observation["proxy_events"]), 1)
 
     def test_startup_timeout_is_unknown_not_a_fabricated_property_failure(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with self.retained_directory() as directory:
             candidate = Path(directory) / "hanging.py"
             candidate.write_text("import time\ntime.sleep(30)\n", encoding="utf-8")
             output = Path(directory) / "observation"
@@ -125,6 +153,79 @@ class DistributedObserverTests(unittest.TestCase):
             processes = json.loads((output / "processes.json").read_text(encoding="utf-8"))
             self.assertTrue(all(record["reaped"] for record in processes))
             self.assertTrue(all(type(value) in (str, int, bool) for value in identity().values()))
+
+    def readiness_worker(self, output, mode):
+        worker = output / "readiness-worker.py"
+        worker.write_text('''import json, os, pathlib, sys, time
+from http.server import BaseHTTPRequestHandler, HTTPServer
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Length", "2")
+        self.end_headers()
+        self.wfile.write(b"{}")
+server = HTTPServer(("127.0.0.1", 0), Handler)
+ready, mode = pathlib.Path(sys.argv[1]), sys.argv[2]
+with ready.open("x", encoding="utf-8") as stream:
+    stream.write("{")
+    stream.flush()
+    os.fsync(stream.fileno())
+    time.sleep(0.15)
+    if mode == "never-complete":
+        time.sleep(30)
+    receipt = {"host": "127.0.0.1", "port": server.server_port,
+               "pid": os.getpid() + (1 if mode == "wrong-pid" else 0)}
+    stream.write(json.dumps(receipt)[1:])
+server.serve_forever(poll_interval=0.05)
+''', encoding="utf-8")
+        return [str(_spawn_interpreter()), "-I", str(worker), str(output / "service.ready.json"), mode]
+
+    def test_partial_ready_publication_waits_for_complete_identity(self):
+        with self.retained_directory() as directory:
+            output = Path(directory) / "observation"
+            output.mkdir()
+            owned = []
+            try:
+                with patch("testlab.distributed.READY_TIMEOUT_SECONDS", 3):
+                    run = _start(self.readiness_worker(output, "complete"), output, "service",
+                                 output / "service.ready.json", owned)
+                self.assertEqual(json.loads((output / "service.ready.json").read_text())["pid"], run["process"].pid)
+                self.assertIn("endpoint", run["record"])
+            finally:
+                for run in reversed(owned):
+                    self.assertIsNone(_stop(run, "TEST_CLEANUP"))
+            self.assertTrue(all(run["record"]["reaped"] for run in owned))
+
+    def test_never_completed_ready_json_times_out_and_owned_process_is_reaped(self):
+        with self.retained_directory() as directory:
+            output = Path(directory) / "observation"
+            output.mkdir()
+            owned = []
+            try:
+                with patch("testlab.distributed.READY_TIMEOUT_SECONDS", 0.6):
+                    with self.assertRaises(TimeoutError):
+                        _start(self.readiness_worker(output, "never-complete"), output, "service",
+                               output / "service.ready.json", owned)
+                self.assertEqual("{", (output / "service.ready.json").read_text())
+            finally:
+                for run in reversed(owned):
+                    self.assertIsNone(_stop(run, "TEST_CLEANUP"))
+            self.assertTrue(all(run["record"]["reaped"] for run in owned))
+
+    def test_complete_ready_with_wrong_pid_is_rejected_without_weakening_identity(self):
+        with self.retained_directory() as directory:
+            output = Path(directory) / "observation"
+            output.mkdir()
+            owned = []
+            try:
+                with patch("testlab.distributed.READY_TIMEOUT_SECONDS", 3):
+                    with self.assertRaisesRegex(ValueError, "owned loopback process"):
+                        _start(self.readiness_worker(output, "wrong-pid"), output, "service",
+                               output / "service.ready.json", owned)
+            finally:
+                for run in reversed(owned):
+                    self.assertIsNone(_stop(run, "TEST_CLEANUP"))
+            self.assertTrue(all(run["record"]["reaped"] for run in owned))
 
 
 if __name__ == "__main__":

@@ -135,17 +135,25 @@ def _start(command: list[str], directory: Path, label: str, ready: Path, owned: 
     deadline = time.monotonic() + READY_TIMEOUT_SECONDS
     while time.monotonic() < deadline:
         if ready.is_file():
-            value = json.loads(ready.read_text(encoding="utf-8"))
-            if value.get("host") != "127.0.0.1" or value.get("pid") != process.pid or type(value.get("port")) is not int:
-                raise ValueError("ready receipt does not match the owned loopback process")
-            if not 1 <= value["port"] <= 65535:
-                raise ValueError("invalid bound port")
-            endpoint = "http://127.0.0.1:" + str(value["port"])
-            health = _capture_http(directory, label + "-health", endpoint + "/health")
-            if health["status"] != 200 or health["transport_error"] is not None or process.poll() is not None:
-                raise RuntimeError("owned service failed its real HTTP readiness probe")
-            run["record"].update(endpoint=endpoint, ready_at=_now())
-            return run
+            try:
+                value = json.loads(ready.read_text(encoding="utf-8"))
+            except (FileNotFoundError, json.JSONDecodeError, UnicodeDecodeError):
+                # File creation precedes JSON publication for the reviewed
+                # fixtures. Keep waiting within the original deadline; a
+                # present empty/partial receipt is not yet a readiness claim.
+                pass
+            else:
+                if (not isinstance(value, dict) or value.get("host") != "127.0.0.1"
+                        or value.get("pid") != process.pid or type(value.get("port")) is not int):
+                    raise ValueError("ready receipt does not match the owned loopback process")
+                if not 1 <= value["port"] <= 65535:
+                    raise ValueError("invalid bound port")
+                endpoint = "http://127.0.0.1:" + str(value["port"])
+                health = _capture_http(directory, label + "-health", endpoint + "/health")
+                if health["status"] != 200 or health["transport_error"] is not None or process.poll() is not None:
+                    raise RuntimeError("owned service failed its real HTTP readiness probe")
+                run["record"].update(endpoint=endpoint, ready_at=_now())
+                return run
         if process.poll() is not None:
             raise RuntimeError(label + " exited before binding its HTTP endpoint")
         time.sleep(0.01)
