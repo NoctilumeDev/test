@@ -1,0 +1,13 @@
+{
+  "id": "distributed-local-transfer",
+  "domain": "distributed",
+  "version": 1,
+  "purpose": "A bounded multi-process HTTP transfer experiment with independent durable service state",
+  "scope": "One host; two Python HTTP services bound only to 127.0.0.1; one SQLite database per service; a separately owned HTTP fault proxy; integer transfer of 125",
+  "required_facts": ["normal_closed_loop", "lost_response_idempotent", "crash_restart_closed_loop"],
+  "experiment_preconditions": [],
+  "minimum_closure": "Sender debit, receiver credit and sender settlement must agree on one business ID and amount; retries and sender process restart must not duplicate either durable effect. The caller must receive HTTP 200 on the normal first request or the final retry; a final business error is a failed property, not missing evidence.",
+  "controls": "Fresh pair of databases per scenario; independent before-state readback must show sender balance 1000, receiver balance 0, and empty transfer ledgers on both sides. Fixed transfer amount 125. Proxy drops the first response only after the receiver has returned and the observer independently reads committed receiver state. Crash case kills the sender process, restarts the same database, then explicitly retries the same business ID.",
+  "observation_validity": "Each property is eligible only with the declared initial database state, completed HTTP attempts, independent before/after database readback, reached fault conditions where required, and confirmed cleanup of owned direct children. Missing or timed-out collection omits the property rather than fabricating false. A first-call 503 after the injected response loss is an allowed intermediate unknown state.",
+  "non_claims": ["production payment", "multi-host network", "network partition tolerance", "all interleavings", "automatic recovery without a caller retry", "disk loss or physical crash durability", "hostile candidate sandbox", "general distributed-system correctness"]
+}

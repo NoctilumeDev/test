@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from testlab.harness import check, evidence_document, read_json, run, write_json
+from testlab.harness import check, evidence_document, projected_facts, read_json, run, write_json
 from veritrail.acceptance_evaluation import evaluate_acceptance
 from veritrail.acceptance_plan import seal_acceptance_plan
 from veritrail.evidence import import_evidence_document
@@ -46,6 +46,35 @@ class HostGateTests(unittest.TestCase):
         report = read_json(self.success / "acceptance" / "acceptance-report.json")
         self.assertEqual(report["verdict"], "PASS")
         self.assertEqual(read_json(self.success / "request.json")["candidate_sha256"], read_json(self.success / "observation" / "request.json")["candidate_sha256"])
+
+    def test_sources_of_the_selected_verifier_are_retained(self):
+        import hashlib
+        identity = read_json(self.success / "tool-identity.json")
+        for name, digest in identity["sources"].items():
+            source = self.success / "tool-sources" / name
+            self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(), digest)
+
+    def test_generic_domain_unknown_fact_cannot_become_true_or_false(self):
+        raw = {"facts": {"observed_failure": False, "unobserved_success": True, "unobserved_failure": False, "measurements": {"attempts": 2}},
+               "fact_validity": {"observed_failure": True, "unobserved_success": False, "unobserved_failure": False}}
+        projected = projected_facts(raw)
+        self.assertEqual(projected, {"observed_failure": False, "measurements": {"attempts": 2}})
+
+    def test_new_domain_cannot_fall_back_to_ledger_when_validity_is_missing(self):
+        for domain in ("compiler", "distributed", "operating_system"):
+            with self.subTest(domain=domain), self.assertRaisesRegex(ValueError, "fact_validity"):
+                projected_facts({"facts": {"claimed_success": True}}, domain)
+
+    def test_unknown_domain_is_rejected_before_execution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            contract = Path(directory) / "contract.json"
+            data = read_json(CONTRACT)
+            data["domain"] = "not-an-approved-observer"
+            write_json(contract, data)
+            output = Path(directory) / "never-run"
+            with self.assertRaisesRegex(ValueError, "Unsupported domain"):
+                run(FIXED, contract, output)
+            self.assertFalse(output.exists())
 
     def test_real_domain_failure_blocks_delivery(self):
         with tempfile.TemporaryDirectory() as directory:

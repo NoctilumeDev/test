@@ -1,0 +1,106 @@
+{
+  "broken": {
+    "verdict": "FAIL",
+    "facts": {
+      "fork_preserves_parent_page": false,
+      "linux_environment_available": true,
+      "measurements": {
+        "fork_private": {
+          "child_after_write": true,
+          "child_before_write": true,
+          "child_exit": 0,
+          "child_pid": 494,
+          "child_reaped": true,
+          "child_signal": 0,
+          "child_value": 99,
+          "mode": "fork_private",
+          "page_size": 4096,
+          "parent_after": 99,
+          "read_before": 17,
+          "setup_complete": true,
+          "unmap_status": 0,
+          "wait_status": 0
+        },
+        "readonly": {
+          "child_after_write": true,
+          "child_before_write": true,
+          "child_exit": 0,
+          "child_pid": 496,
+          "child_reaped": true,
+          "child_signal": 0,
+          "child_value": 99,
+          "mode": "readonly",
+          "page_size": 4096,
+          "parent_after": 99,
+          "read_before": 17,
+          "setup_complete": true,
+          "unmap_status": 0,
+          "wait_status": 0
+        },
+        "writable": {
+          "mode": "writable",
+          "observed": 23,
+          "page_size": 4096,
+          "setup_complete": true,
+          "unmap_status": 0
+        }
+      },
+      "probe_binary_built": true,
+      "readonly_write_traps": false,
+      "target_writes_reached": true,
+      "writable_page_operates": true
+    }
+  },
+  "fixed": {
+    "verdict": "PASS",
+    "facts": {
+      "fork_preserves_parent_page": true,
+      "linux_environment_available": true,
+      "measurements": {
+        "fork_private": {
+          "child_after_write": true,
+          "child_before_write": true,
+          "child_exit": 0,
+          "child_pid": 509,
+          "child_reaped": true,
+          "child_signal": 0,
+          "child_value": 99,
+          "mode": "fork_private",
+          "page_size": 4096,
+          "parent_after": 17,
+          "read_before": 17,
+          "setup_complete": true,
+          "unmap_status": 0,
+          "wait_status": 0
+        },
+        "readonly": {
+          "child_after_write": false,
+          "child_before_write": true,
+          "child_exit": -1,
+          "child_pid": 511,
+          "child_reaped": true,
+          "child_signal": 11,
+          "child_value": 0,
+          "mode": "readonly",
+          "page_size": 4096,
+          "parent_after": 17,
+          "read_before": 17,
+          "setup_complete": true,
+          "unmap_status": 0,
+          "wait_status": 139
+        },
+        "writable": {
+          "mode": "writable",
+          "observed": 23,
+          "page_size": 4096,
+          "setup_complete": true,
+          "unmap_status": 0
+        }
+      },
+      "probe_binary_built": true,
+      "readonly_write_traps": true,
+      "target_writes_reached": true,
+      "writable_page_operates": true
+    }
+  }
+}

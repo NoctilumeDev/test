@@ -1,0 +1,32 @@
+{
+  "broken": {
+    "verdict": "FAIL",
+    "facts": {
+      "baseline_matches_oracle": true,
+      "boundary_cases_preserved": false,
+      "candidate_compiles": true,
+      "measurements": {
+        "boundary_cases": 32,
+        "checked_cases": 1280,
+        "domain_size": 1280,
+        "mismatch_count": 513
+      },
+      "semantics_preserved": false
+    }
+  },
+  "fixed": {
+    "verdict": "PASS",
+    "facts": {
+      "baseline_matches_oracle": true,
+      "boundary_cases_preserved": true,
+      "candidate_compiles": true,
+      "measurements": {
+        "boundary_cases": 32,
+        "checked_cases": 1280,
+        "domain_size": 1280,
+        "mismatch_count": 0
+      },
+      "semantics_preserved": true
+    }
+  }
+}

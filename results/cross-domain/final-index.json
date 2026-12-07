@@ -1,0 +1,240 @@
+{
+  "groups": [
+    {
+      "name": "final-linux",
+      "archive": "final-linux.zip",
+      "sha256": "66432cff8df1603668552ff776bb435e546ab32015725c3127b8d8f013298e26",
+      "bytes": 1169262,
+      "attempts": [
+        {
+          "run": "compiler/broken",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "88e2cfe4e7a506fcc2a35578e0f5ce2e92eb8208712c8597d7168d2efb0b7ad5",
+            "contract_sha256": "0ed8740ba0473687b7d7cd59317f839db4360a9cb38da4c14e0b00d71425869b",
+            "domain": "compiler",
+            "run_id": "run-bc40cfe3d5a64496aff6480deb033929",
+            "tools_sha256": "d842a9517ca5611cfb934f9bb44ca26424bc290510141109e9e90bf3bf736041"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "FAIL"
+        },
+        {
+          "run": "compiler/fixed",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "1fb793ba01b61d2df60bb9968ee4e2ebfe5ce8fde28b8457ab8afdb3ae46c119",
+            "contract_sha256": "0ed8740ba0473687b7d7cd59317f839db4360a9cb38da4c14e0b00d71425869b",
+            "domain": "compiler",
+            "run_id": "run-47912e7753374206a3dac134e49de5d5",
+            "tools_sha256": "d842a9517ca5611cfb934f9bb44ca26424bc290510141109e9e90bf3bf736041"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "PASS"
+        },
+        {
+          "run": "distributed/broken",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "cbac2b7e3309fe2e54030d9c4ee22d03403b1a6a90811959b7ba6f8acc9496c7",
+            "contract_sha256": "eb89715959a39831defcb62aca3acccda7c664c15a89c25a0de9fe84deaca0f2",
+            "domain": "distributed",
+            "run_id": "run-98d079e6dc5e43c38068e36739024776",
+            "tools_sha256": "7aa8e26a6a31824350c5f4f492f90bcc9aea684efed96fd8e86a9c4b9946a415"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "FAIL"
+        },
+        {
+          "run": "distributed/compensating",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "1e9c42dc849777ba8acef22e051c6c6f1f8c604c975666f23dbbf39dd0c4a8a7",
+            "contract_sha256": "eb89715959a39831defcb62aca3acccda7c664c15a89c25a0de9fe84deaca0f2",
+            "domain": "distributed",
+            "run_id": "run-b034fd5167f843c1b865037e7dc0ad29",
+            "tools_sha256": "7aa8e26a6a31824350c5f4f492f90bcc9aea684efed96fd8e86a9c4b9946a415"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "FAIL"
+        },
+        {
+          "run": "distributed/fixed",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "945dc7690705bd2b7bd687bef18af03a0575677e61b19d800a17746ef5a09481",
+            "contract_sha256": "eb89715959a39831defcb62aca3acccda7c664c15a89c25a0de9fe84deaca0f2",
+            "domain": "distributed",
+            "run_id": "run-28902af8f7bb426e85a7d15e4111ca15",
+            "tools_sha256": "7aa8e26a6a31824350c5f4f492f90bcc9aea684efed96fd8e86a9c4b9946a415"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "PASS"
+        },
+        {
+          "run": "operating_system/broken",
+          "request": {
+            "candidate_name": "candidate.c",
+            "candidate_sha256": "727e305fe3129784d201c6a3531971a358d467e08aa1b1f6cea2f2707cb836b8",
+            "contract_sha256": "5bb1e83d9a3e1f184b33bfecc015c676d613bbf03f4c43f5af5efa1f42a819ac",
+            "domain": "operating_system",
+            "run_id": "run-e4f4ca5fb3ed41bdbdd79c14a920f469",
+            "tools_sha256": "28307c5ae2fbd8554aa8b4521b842e6595cb90945c36e22e6877b150888d784f"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "FAIL"
+        },
+        {
+          "run": "operating_system/fixed",
+          "request": {
+            "candidate_name": "candidate.c",
+            "candidate_sha256": "c8be7ba4d852e255aee3009cf19537816beb2cc98abf14a27a787975742733ec",
+            "contract_sha256": "5bb1e83d9a3e1f184b33bfecc015c676d613bbf03f4c43f5af5efa1f42a819ac",
+            "domain": "operating_system",
+            "run_id": "run-959d09d826e5496b8888c9ce40739cb4",
+            "tools_sha256": "28307c5ae2fbd8554aa8b4521b842e6595cb90945c36e22e6877b150888d784f"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "final-windows-reviewed",
+      "archive": "final-windows-reviewed.zip",
+      "sha256": "2333507d7bd5dc80647cba8ece5fe778734e33f3c487da11e2391ecfbf47db30",
+      "bytes": 675723,
+      "attempts": [
+        {
+          "run": "distributed/broken",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "cbac2b7e3309fe2e54030d9c4ee22d03403b1a6a90811959b7ba6f8acc9496c7",
+            "contract_sha256": "eb89715959a39831defcb62aca3acccda7c664c15a89c25a0de9fe84deaca0f2",
+            "domain": "distributed",
+            "run_id": "run-bf25568221b14c47b646e82a2f98654a",
+            "tools_sha256": "41023de8d30bc391e093000824c3a289c37e952214fba26d78845aedfdc6a047"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "FAIL"
+        },
+        {
+          "run": "distributed/compensating",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "1e9c42dc849777ba8acef22e051c6c6f1f8c604c975666f23dbbf39dd0c4a8a7",
+            "contract_sha256": "eb89715959a39831defcb62aca3acccda7c664c15a89c25a0de9fe84deaca0f2",
+            "domain": "distributed",
+            "run_id": "run-e3e3ab403716466983ed4a1bd093ea2e",
+            "tools_sha256": "41023de8d30bc391e093000824c3a289c37e952214fba26d78845aedfdc6a047"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "FAIL"
+        },
+        {
+          "run": "distributed/fixed",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "945dc7690705bd2b7bd687bef18af03a0575677e61b19d800a17746ef5a09481",
+            "contract_sha256": "eb89715959a39831defcb62aca3acccda7c664c15a89c25a0de9fe84deaca0f2",
+            "domain": "distributed",
+            "run_id": "run-0eae7394c4c64b548ca3204d5c3af55c",
+            "tools_sha256": "41023de8d30bc391e093000824c3a289c37e952214fba26d78845aedfdc6a047"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "PASS"
+        },
+        {
+          "run": "os-unavailable",
+          "request": {
+            "candidate_name": "candidate.c",
+            "candidate_sha256": "c8be7ba4d852e255aee3009cf19537816beb2cc98abf14a27a787975742733ec",
+            "contract_sha256": "5bb1e83d9a3e1f184b33bfecc015c676d613bbf03f4c43f5af5efa1f42a819ac",
+            "domain": "operating_system",
+            "run_id": "run-4963bbc56cd446a6876d256d4e3ddb74",
+            "tools_sha256": "0ad13d8797a17269a2d97d147a1d428ff95f442f2023e724e3bce44852105e28"
+          },
+          "execution_status": "ERROR",
+          "m_verdict": "PENDING"
+        }
+      ]
+    },
+    {
+      "name": "initial-installed-windows",
+      "archive": "initial-installed-windows.zip",
+      "sha256": "a0173248167eab20957e9424f2a90c6d1f63707ae3448c76841d3a75914010eb",
+      "bytes": 868394,
+      "attempts": [
+        {
+          "run": "compiler/broken",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "88e2cfe4e7a506fcc2a35578e0f5ce2e92eb8208712c8597d7168d2efb0b7ad5",
+            "contract_sha256": "0ed8740ba0473687b7d7cd59317f839db4360a9cb38da4c14e0b00d71425869b",
+            "domain": "compiler",
+            "run_id": "run-e3ccc52c16704a84a6d81853d33d9900",
+            "tools_sha256": "3497b8f3cb2894b56d5f1f9eaf86095285fd197f7fb6b098592a48ac547cbe9a"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "FAIL"
+        },
+        {
+          "run": "compiler/fixed",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "1fb793ba01b61d2df60bb9968ee4e2ebfe5ce8fde28b8457ab8afdb3ae46c119",
+            "contract_sha256": "0ed8740ba0473687b7d7cd59317f839db4360a9cb38da4c14e0b00d71425869b",
+            "domain": "compiler",
+            "run_id": "run-3814b1a893d740fd8d0d184313475cad",
+            "tools_sha256": "3497b8f3cb2894b56d5f1f9eaf86095285fd197f7fb6b098592a48ac547cbe9a"
+          },
+          "execution_status": "COMPLETED",
+          "m_verdict": "PASS"
+        },
+        {
+          "run": "distributed/broken",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "cbac2b7e3309fe2e54030d9c4ee22d03403b1a6a90811959b7ba6f8acc9496c7",
+            "contract_sha256": "eb89715959a39831defcb62aca3acccda7c664c15a89c25a0de9fe84deaca0f2",
+            "domain": "distributed",
+            "run_id": "run-cd132ecc2cff41fd9d1a3fdd00c751de",
+            "tools_sha256": "50bc7b152760177150c3f51f3e7e690ff7a5a3dc6b2f0948e433ccf94d097c07"
+          },
+          "execution_status": "ERROR",
+          "m_verdict": "PENDING"
+        },
+        {
+          "run": "distributed/compensating",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "1e9c42dc849777ba8acef22e051c6c6f1f8c604c975666f23dbbf39dd0c4a8a7",
+            "contract_sha256": "eb89715959a39831defcb62aca3acccda7c664c15a89c25a0de9fe84deaca0f2",
+            "domain": "distributed",
+            "run_id": "run-5e7cecc0939c44b491f1a0e42459a47d",
+            "tools_sha256": "50bc7b152760177150c3f51f3e7e690ff7a5a3dc6b2f0948e433ccf94d097c07"
+          },
+          "execution_status": "ERROR",
+          "m_verdict": "PENDING"
+        },
+        {
+          "run": "distributed/fixed",
+          "request": {
+            "candidate_name": "candidate.py",
+            "candidate_sha256": "945dc7690705bd2b7bd687bef18af03a0575677e61b19d800a17746ef5a09481",
+            "contract_sha256": "eb89715959a39831defcb62aca3acccda7c664c15a89c25a0de9fe84deaca0f2",
+            "domain": "distributed",
+            "run_id": "run-29b261b75911485fbd3241bae821d522",
+            "tools_sha256": "50bc7b152760177150c3f51f3e7e690ff7a5a3dc6b2f0948e433ccf94d097c07"
+          },
+          "execution_status": "ERROR",
+          "m_verdict": "PENDING"
+        }
+      ]
+    }
+  ],
+  "logs": {
+    "archive": "local-check-logs.zip",
+    "sha256": "70f9fd67a674f4c0c1576322b3c72e494652d54f6e25ca53b64b1363615b856e"
+  }
+}

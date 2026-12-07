@@ -1,0 +1,430 @@
+{
+  "broken": {
+    "verdict": "FAIL",
+    "facts": {
+      "crash_restart_closed_loop": false,
+      "lost_response_idempotent": false,
+      "measurements": {
+        "crash_restart": {
+          "receiver": {
+            "balances": [
+              [
+                1,
+                250
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-crash_restart",
+                "id": 1,
+                "state": "CREDITED"
+              },
+              {
+                "amount": 125,
+                "business_id": "transfer-crash_restart",
+                "id": 2,
+                "state": "CREDITED"
+              }
+            ]
+          },
+          "sender": {
+            "balances": [
+              [
+                1,
+                750
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-crash_restart",
+                "id": 1,
+                "state": "PENDING"
+              },
+              {
+                "amount": 125,
+                "business_id": "transfer-crash_restart",
+                "id": 2,
+                "state": "SETTLED"
+              }
+            ]
+          }
+        },
+        "lost_response": {
+          "receiver": {
+            "balances": [
+              [
+                1,
+                250
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-lost_response",
+                "id": 1,
+                "state": "CREDITED"
+              },
+              {
+                "amount": 125,
+                "business_id": "transfer-lost_response",
+                "id": 2,
+                "state": "CREDITED"
+              }
+            ]
+          },
+          "sender": {
+            "balances": [
+              [
+                1,
+                750
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-lost_response",
+                "id": 1,
+                "state": "PENDING"
+              },
+              {
+                "amount": 125,
+                "business_id": "transfer-lost_response",
+                "id": 2,
+                "state": "SETTLED"
+              }
+            ]
+          }
+        },
+        "normal": {
+          "receiver": {
+            "balances": [
+              [
+                1,
+                125
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-normal",
+                "id": 1,
+                "state": "CREDITED"
+              }
+            ]
+          },
+          "sender": {
+            "balances": [
+              [
+                1,
+                875
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-normal",
+                "id": 1,
+                "state": "SETTLED"
+              }
+            ]
+          }
+        }
+      },
+      "normal_closed_loop": true
+    }
+  },
+  "fixed": {
+    "verdict": "PASS",
+    "facts": {
+      "crash_restart_closed_loop": true,
+      "lost_response_idempotent": true,
+      "measurements": {
+        "crash_restart": {
+          "receiver": {
+            "balances": [
+              [
+                1,
+                125
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL UNIQUE,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-crash_restart",
+                "id": 1,
+                "state": "CREDITED"
+              }
+            ]
+          },
+          "sender": {
+            "balances": [
+              [
+                1,
+                875
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL UNIQUE,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-crash_restart",
+                "id": 1,
+                "state": "SETTLED"
+              }
+            ]
+          }
+        },
+        "lost_response": {
+          "receiver": {
+            "balances": [
+              [
+                1,
+                125
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL UNIQUE,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-lost_response",
+                "id": 1,
+                "state": "CREDITED"
+              }
+            ]
+          },
+          "sender": {
+            "balances": [
+              [
+                1,
+                875
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL UNIQUE,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-lost_response",
+                "id": 1,
+                "state": "SETTLED"
+              }
+            ]
+          }
+        },
+        "normal": {
+          "receiver": {
+            "balances": [
+              [
+                1,
+                125
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL UNIQUE,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-normal",
+                "id": 1,
+                "state": "CREDITED"
+              }
+            ]
+          },
+          "sender": {
+            "balances": [
+              [
+                1,
+                875
+              ]
+            ],
+            "integrity_check": [
+              "ok"
+            ],
+            "schema": [
+              [
+                "table",
+                "account",
+                "CREATE TABLE account(id INTEGER PRIMARY KEY, balance INTEGER NOT NULL)"
+              ],
+              [
+                "table",
+                "transfers",
+                "CREATE TABLE transfers(\n                id INTEGER PRIMARY KEY, business_id TEXT NOT NULL UNIQUE,\n                amount INTEGER NOT NULL, state TEXT NOT NULL\n            )"
+              ]
+            ],
+            "transfers": [
+              {
+                "amount": 125,
+                "business_id": "transfer-normal",
+                "id": 1,
+                "state": "SETTLED"
+              }
+            ]
+          }
+        }
+      },
+      "normal_closed_loop": true
+    }
+  }
+}

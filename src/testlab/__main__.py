@@ -8,7 +8,7 @@ from testlab.harness import check, run
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Bounded M acceptance experiments. Executes trusted local Python fixtures only.")
+    parser = argparse.ArgumentParser(description="Bounded M acceptance experiments. The selected contract chooses a trusted domain observer.")
     sub = parser.add_subparsers(dest="command", required=True)
     for name in ("run", "check"):
         cmd = sub.add_parser(name)

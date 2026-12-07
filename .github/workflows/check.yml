@@ -9,8 +9,8 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.10'
       - run: python scripts/test_all.py
@@ -19,8 +19,11 @@ jobs:
         run: python -I -m testlab run --candidate experiments/ledger/candidate_fixed.py --contract contracts/ledger-v1.json --output runs/installed
       - name: Delivery readback
         run: python -I -m testlab check --candidate experiments/ledger/candidate_fixed.py --contract contracts/ledger-v1.json --output runs/installed
-      - uses: actions/upload-artifact@v4
+      - name: Three domain experiments (actual Linux kernel and GCC)
+        if: runner.os == 'Linux'
+        run: python -I scripts/run_domains.py --output runs/cross-domain
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: installed-run-${{ matrix.os }}
-          path: runs/installed
+          path: runs/
