@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1220" viewBox="0 0 1880 1220" lang="zh-CN" font-family="'Segoe UI','Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title desc"><title id="title">验迹如何核实 Agent 的工作</title><desc id="desc">从内向外看，AI 与 Harness 组成 Agent。工具在云端沙箱运行。验迹按合同接收证据，验收结果与对账差异各自直达用户。人可听 Agent 解释、核对原始记录，再决定是否接受或要求修正。</desc><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="2220" height="1400" viewBox="0 0 2220 1400" lang="zh-CN" font-family="'Segoe UI','Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title desc"><title id="title">验迹总体架构</title><desc id="desc">从内向外看，AI 与 Harness 组成 Agent。工具在云端沙箱运行。验迹按合同接收证据，验收结果与对账差异各自直达用户。人可听 Agent 解释、核对原始记录，再决定是否接受或要求修正。</desc><defs>
 <marker id="arr102E3A" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#102E3A"/></marker>
 <marker id="arr1264A1" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#1264A1"/></marker>
 <marker id="arr007865" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#007865"/></marker>
@@ -8,14 +8,41 @@
 <marker id="arr994909" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#994909"/></marker>
 <marker id="arr274752" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#274752"/></marker>
 <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#123E48"/><stop offset="1" stop-color="#0C2736"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0.6" y2="1"><stop stop-color="#E8F4FF"/><stop offset="1" stop-color="#D7EAFB"/></linearGradient></defs>
-<rect x="0" y="0" width="1880" height="1220" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+<rect x="0" y="0" width="2220" height="1400" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
 <g id="heading" data-stage="0" class="layer ">
 <circle cx="65" cy="64" r="26" fill="#0C303C" stroke="none" stroke-width="2"/>
 <circle cx="65" cy="64" r="17" fill="none" stroke="#75DBC2" stroke-width="2.6"/>
 <circle cx="65" cy="64" r="7" fill="#fff" stroke="none" stroke-width="2"/>
-<text x="108" y="80" text-anchor="start" font-size="45" font-weight="750" fill="#102E3A" letter-spacing="-0.6">验迹如何核实 Agent 的工作</text>
-<text x="1834" y="73" text-anchor="end" font-size="19" font-weight="650" fill="#466474" letter-spacing="1.2">总 体 架 构    /    设 计 稿</text>
+<text x="108" y="80" text-anchor="start" font-size="45" font-weight="750" fill="#102E3A" letter-spacing="-0.6">验迹总体架构</text>
+<text x="2176" y="73" text-anchor="end" font-size="19" font-weight="650" fill="#466474" letter-spacing="1.2">设 计 稿    /    含 下 一 阶 段</text>
 </g>
+<g id="human" data-stage="1" class="layer ">
+<rect x="1845" y="107" width="335" height="1132" rx="31" fill="url(#deep)" stroke="none" stroke-width="1.5" />
+<g transform="translate(1880 143) scale(1.25)">
+<path d="M15 15a6 6 0 1 0 0-12a6 6 0 1 0 0 12M3 28c0-14 24-14 24 0" fill="none" stroke="#ABEDDE" stroke-width="2.1"  />
+</g>
+<text x="1937" y="177" text-anchor="start" font-size="38" font-weight="750" fill="#fff" letter-spacing="0">人</text>
+<text x="1880" y="220" text-anchor="start" font-size="21" font-weight="620" fill="#E4F7F5" letter-spacing="0">说出目标，核对具体场景</text>
+<text x="1880" y="270" text-anchor="start" font-size="22" font-weight="655" fill="#fff" letter-spacing="0">确认合同，决定授权</text>
+<path d="M1876 311 H2148" fill="none" stroke="#466876" stroke-width="1.5"  />
+<path d="M1876 810 H2148" fill="none" stroke="#466876" stroke-width="1.5"  />
+<path d="M1876 1002 H2148" fill="none" stroke="#466876" stroke-width="1.5"  />
+</g>
+<g id="draft-for-review" data-stage="8" class="layer ">
+<rect x="38" y="107" width="1452" height="117" rx="20" fill="#F1F3FE" stroke="#7583BC" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="75" y="156" text-anchor="start" font-size="28" font-weight="735" fill="#505C9D" letter-spacing="0">向下语言编译</text>
+<text x="75" y="196" text-anchor="start" font-size="19" font-weight="600" fill="#505C9D" letter-spacing="0">下一阶段 · 可选</text>
+<text x="411" y="155" text-anchor="start" font-size="25" font-weight="675" fill="#102E3A" letter-spacing="0">把人的要求写成合同草案</text>
+<text x="411" y="195" text-anchor="start" font-size="19.5" font-weight="500" fill="#274752" letter-spacing="0">技术问题先调查，只问影响结果的选择。</text>
+<path d="M872 166 H954" fill="none" stroke="#625291" stroke-width="2.8"  marker-end="url(#arr625291)"/>
+<text x="993" y="155" text-anchor="start" font-size="25" font-weight="670" fill="#102E3A" letter-spacing="0">用具体场景让人核对</text>
+<text x="993" y="195" text-anchor="start" font-size="19.5" font-weight="500" fill="#274752" letter-spacing="0">商家做错了餐，顾客能退款吗？</text>
+<path d="M1845 137 H1490" fill="none" stroke="#625291" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arr625291)"/>
+<path d="M1490 202 H1845" fill="none" stroke="#625291" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arr625291)"/>
+<text x="1665" y="123" text-anchor="middle" font-size="20" font-weight="660" fill="#625291" letter-spacing="0">需求</text>
+<text x="1665" y="187" text-anchor="middle" font-size="20" font-weight="660" fill="#625291" letter-spacing="0">草案和场景</text>
+</g>
+<g transform="translate(0,120)">
 <g id="reconciliation-scope" data-stage="7" class="layer ">
 <rect x="38" y="207" width="1336" height="792" rx="34" fill="#F7FAFB" stroke="#A9C0C9" stroke-width="2" />
 <rect x="39" y="849" width="1334" height="149" rx="33" fill="#ECF2F6" stroke="none" stroke-width="1.5" />
@@ -66,16 +93,16 @@
 <text x="794" y="656" text-anchor="middle" font-size="19" font-weight="500" fill="#274752" letter-spacing="0">结论和日志仍需核实</text>
 </g>
 <g id="requirements" data-stage="5" class="layer ">
-<path d="M1688 204 V161 Q1688 145 1672 145 H571 Q555 145 555 161 V232 H80 Q63 232 63 248 V591 Q63 607 79 607 H210" fill="none" stroke="#B74417" stroke-width="3"  marker-end="url(#arrB74417)"/>
+<path d="M1845 145 H80 Q63 145 63 162 V591 Q63 607 79 607 H210" fill="none" stroke="#B74417" stroke-width="3"  marker-end="url(#arrB74417)"/>
 <path d="M1192 145 V324" fill="none" stroke="#B74417" stroke-width="3"  marker-end="url(#arrB74417)"/>
 <circle cx="1192" cy="145" r="5" fill="#B74417" stroke="none" stroke-width="2"/>
 <rect x="623" y="117" width="506" height="56" rx="28" fill="#FFF3E9" stroke="none" stroke-width="1.5" />
 <text x="876" y="154" text-anchor="middle" font-size="24" font-weight="650" fill="#B74417" letter-spacing="0">人确认合同，分别授权执行和交付</text>
-<rect x="101" y="212" width="252" height="42" rx="12" fill="#fff" stroke="none" stroke-width="1.5" />
-<text x="227" y="240" text-anchor="middle" font-size="21" font-weight="650" fill="#B74417" letter-spacing="0">执行授权</text>
-<rect x="1205" y="228" width="145" height="43" rx="12" fill="#FFF3E9" stroke="none" stroke-width="1.5" />
-<text x="1277" y="257" text-anchor="middle" font-size="20" font-weight="650" fill="#B74417" letter-spacing="0">验收要求</text>
-<text x="1620" y="127" text-anchor="middle" font-size="20" font-weight="600" fill="#B74417" letter-spacing="0">需要修改时，回到 Agent</text>
+<rect x="119" y="124" width="252" height="42" rx="12" fill="#FFF3E9" stroke="none" stroke-width="1.5" />
+<text x="245" y="153" text-anchor="middle" font-size="21" font-weight="650" fill="#B74417" letter-spacing="0">执行授权</text>
+<rect x="1198" y="255" width="145" height="43" rx="12" fill="#FFF3E9" stroke="none" stroke-width="1.5" />
+<text x="1272" y="283" text-anchor="middle" font-size="20" font-weight="650" fill="#B74417" letter-spacing="0">验收要求</text>
+<text x="1588" y="129" text-anchor="middle" font-size="20" font-weight="600" fill="#B74417" letter-spacing="0">人确认后才生效</text>
 </g>
 <g id="verifier" data-stage="5" class="layer ">
 <rect x="974" y="324" width="362" height="331" rx="23" fill="#fff" stroke="#197A72" stroke-width="2.7" />
@@ -94,27 +121,6 @@
 <rect x="1004" y="577" width="240.05" height="11" rx="5.5" fill="#007865" stroke="none" stroke-width="1.5" />
 <text x="1155" y="627" text-anchor="middle" font-size="22" font-weight="700" fill="#102E3A" letter-spacing="0">还不能说全部通过</text>
 </g>
-<g id="person" data-stage="5" class="layer ">
-<rect x="1512" y="204" width="330" height="915" rx="30" fill="url(#deep)" stroke="none" stroke-width="1.5" />
-<circle cx="1573" cy="273" r="31" fill="#28525C" stroke="none" stroke-width="2"/>
-<g transform="translate(1556 255) scale(1.12)">
-<path d="M15 15a6 6 0 1 0 0-12a6 6 0 1 0 0 12M3 28c0-14 24-14 24 0" fill="none" stroke="#AFEADB" stroke-width="2.1"  />
-</g>
-<text x="1623" y="287" text-anchor="start" font-size="38" font-weight="720" fill="#fff" letter-spacing="0">人</text>
-<text x="1547" y="346" text-anchor="start" font-size="24" font-weight="640" fill="#fff" letter-spacing="0">定目标、给权限</text>
-<text x="1547" y="381" text-anchor="start" font-size="24" font-weight="640" fill="#fff" letter-spacing="0">决定接受还是退回</text>
-<path d="M1547 411 H1807" fill="none" stroke="#446672" stroke-width="1.5"  />
-</g>
-<g id="verification-report" data-stage="5" class="layer ">
-<path d="M1336 485 H1512" fill="none" stroke="#007865" stroke-width="3.4"  marker-end="url(#arr007865)"/>
-<text x="1423" y="464" text-anchor="middle" font-size="21" font-weight="670" fill="#007865" letter-spacing="0">验收报告</text>
-<circle cx="1512" cy="485" r="6.2" fill="#FFFFFF" stroke="#007865" stroke-width="3.4"/>
-<g transform="translate(1542 468) scale(1.03)">
-<path d="M4 5h22v22H4zM9 11h12M9 16h12M9 21h5" fill="none" stroke="#A8DED2" stroke-width="2.1"  />
-</g>
-<text x="1587" y="482" text-anchor="start" font-size="23" font-weight="680" fill="#fff" letter-spacing="0">看检查结果</text>
-<text x="1587" y="517" text-anchor="start" font-size="18.5" font-weight="450" fill="#C1DADB" letter-spacing="0">失败和未查项都要列明</text>
-</g>
 <g id="delivery" data-stage="6" class="layer ">
 <path d="M1155 655 V697" fill="none" stroke="#102E3A" stroke-width="3"  marker-end="url(#arr102E3A)"/>
 <text x="1173" y="683" text-anchor="start" font-size="17.5" font-weight="620" fill="#466474" letter-spacing="0">裁决</text>
@@ -124,29 +130,20 @@
 </g>
 <text x="1052" y="733" text-anchor="start" font-size="23" font-weight="715" fill="#102E3A" letter-spacing="0">交付入口</text>
 <text x="1052" y="763" text-anchor="start" font-size="18.5" font-weight="600" fill="#B74417" letter-spacing="0">按人批准的交付规则执行</text>
-<path d="M1336 740 H1512" fill="none" stroke="#102E3A" stroke-width="3.4"  marker-end="url(#arr102E3A)"/>
-<text x="1423" y="717" text-anchor="middle" font-size="20.5" font-weight="670" fill="#102E3A" letter-spacing="0">实际成果</text>
-<rect x="1536" y="565" width="282" height="101" rx="15" fill="#214854" stroke="none" stroke-width="1.5" />
-<text x="1677" y="607" text-anchor="middle" font-size="20" font-weight="600" fill="#E1F6EE" letter-spacing="0">你可以接受交付</text>
-<text x="1677" y="639" text-anchor="middle" font-size="20" font-weight="600" fill="#E1F6EE" letter-spacing="0">原验收结果仍然保留</text>
-<circle cx="1512" cy="740" r="6.2" fill="#FFFFFF" stroke="#102E3A" stroke-width="3.4"/>
-<g transform="translate(1542 723) scale(1.03)">
-<path d="M2 9l13-6 13 6-13 6zM2 15l13 6 13-6M2 21l13 6 13-6" fill="none" stroke="#A8DED2" stroke-width="2.1"  />
+<path d="M1336 740 H1845" fill="none" stroke="#102E3A" stroke-width="3.4"  marker-end="url(#arr102E3A)"/>
+<text x="1582" y="723" text-anchor="middle" font-size="22" font-weight="670" fill="#102E3A" letter-spacing="0">实际交付的文件和回执</text>
+<circle cx="1845" cy="740" r="6.4" fill="#FFFFFF" stroke="#102E3A" stroke-width="3.3"/>
+<g transform="translate(1872 722) scale(1.02)">
+<path d="M2 9l13-6 13 6-13 6zM2 15l13 6 13-6M2 21l13 6 13-6" fill="none" stroke="#ADE3D7" stroke-width="2.1"  />
 </g>
-<text x="1587" y="737" text-anchor="start" font-size="23" font-weight="680" fill="#fff" letter-spacing="0">核对交付内容</text>
-<text x="1587" y="772" text-anchor="start" font-size="18.5" font-weight="450" fill="#C1DADB" letter-spacing="0">收到的是验过的版本吗？</text>
+<text x="1918" y="740" text-anchor="start" font-size="23" font-weight="670" fill="#FFFFFF" letter-spacing="0">核实交付内容</text>
+<text x="1918" y="772" text-anchor="start" font-size="18" font-weight="480" fill="#CBE6E5" letter-spacing="0">收到的是验过的版本吗？</text>
 </g>
 <g id="agent-direct" data-stage="5" class="layer ">
-<path d="M933 624 V803 Q933 818 948 818 H1512" fill="none" stroke="#994909" stroke-width="3.2" stroke-dasharray="10 7" marker-end="url(#arr994909)"/>
+<path d="M933 624 V803 Q933 818 948 818 H1845" fill="none" stroke="#994909" stroke-width="3.2" stroke-dasharray="10 7" marker-end="url(#arr994909)"/>
 <circle cx="933" cy="624" r="5.2" fill="#994909" stroke="none" stroke-width="2"/>
-<rect x="1036" y="797" width="268" height="40" rx="18" fill="#FFF4E5" stroke="none" stroke-width="1.5" />
-<text x="1170" y="825" text-anchor="middle" font-size="20" font-weight="670" fill="#994909" letter-spacing="0">Agent 直接向人汇报</text>
-<circle cx="1512" cy="818" r="6.2" fill="#FFFFFF" stroke="#994909" stroke-width="3.4"/>
-<g transform="translate(1542 801) scale(1.03)">
-<path d="M3 4H27v18H12l-6 5v-5H3zM9 11h12M9 16h7" fill="none" stroke="#A8DED2" stroke-width="2.1"  />
-</g>
-<text x="1587" y="815" text-anchor="start" font-size="23" font-weight="680" fill="#fff" letter-spacing="0">听 Agent 解释</text>
-<text x="1587" y="850" text-anchor="start" font-size="18.5" font-weight="450" fill="#C1DADB" letter-spacing="0">可以直接追问</text>
+<rect x="1280" y="797" width="355" height="40" rx="18" fill="#FFF4E5" stroke="none" stroke-width="1.5" />
+<text x="1458" y="825" text-anchor="middle" font-size="20" font-weight="670" fill="#994909" letter-spacing="0">Agent 直接向人汇报</text>
 </g>
 <g id="reconciliation" data-stage="7" class="layer ">
 <g transform="translate(77 874) scale(1.12)">
@@ -168,14 +165,6 @@
 <text x="1212" y="902" text-anchor="middle" font-size="21" font-weight="670" fill="#102E3A" letter-spacing="0">验过的版本</text>
 <path d="M1190 922 h44 l-7 -6 M1234 931 h-44 l7 6" fill="none" stroke="#52647D" stroke-width="2"  />
 <text x="1212" y="968" text-anchor="middle" font-size="21" font-weight="600" fill="#102E3A" letter-spacing="0">独立查到的交付版本</text>
-<path d="M1374 927 H1512" fill="none" stroke="#52647D" stroke-width="3.4"  marker-end="url(#arr52647D)"/>
-<text x="1443" y="906" text-anchor="middle" font-size="20" font-weight="670" fill="#52647D" letter-spacing="0">对账报告</text>
-<circle cx="1512" cy="927" r="6.2" fill="#FFFFFF" stroke="#52647D" stroke-width="3.4"/>
-<g transform="translate(1542 910) scale(1.03)">
-<path d="M2 9h24l-6-6M28 21H4l6 6" fill="none" stroke="#A8DED2" stroke-width="2.1"  />
-</g>
-<text x="1587" y="924" text-anchor="start" font-size="23" font-weight="680" fill="#fff" letter-spacing="0">看记录差异</text>
-<text x="1587" y="959" text-anchor="start" font-size="18.5" font-weight="450" fill="#C1DADB" letter-spacing="0">冲突、缺失、迟到都显示</text>
 </g>
 <g id="source-records" data-stage="7" class="layer ">
 <rect x="38" y="1020" width="1336" height="99" rx="20" fill="#F4F2FA" stroke="#D7D2EB" stroke-width="1.5" />
@@ -185,19 +174,76 @@
 <text x="135" y="1079" text-anchor="start" font-size="25" font-weight="740" fill="#625291" letter-spacing="0">受保护的原始记录</text>
 <text x="447" y="1062" text-anchor="start" font-size="21" font-weight="550" fill="#102E3A" letter-spacing="0">证据、原始裁决、收到的裁决和交付回执分别保存，Agent 无权改写。</text>
 <text x="447" y="1095" text-anchor="start" font-size="19" font-weight="450" fill="#466474" letter-spacing="0">同一版本每次交付都单独记录。人可以核对两端的裁决，再查实际交付的文件。</text>
-<path d="M1374 1070 H1512" fill="none" stroke="#625291" stroke-width="3.4"  marker-end="url(#arr625291)"/>
-<text x="1443" y="1049" text-anchor="middle" font-size="20" font-weight="650" fill="#625291" letter-spacing="0">直接查阅</text>
-<circle cx="1512" cy="1070" r="6.2" fill="#FFFFFF" stroke="#625291" stroke-width="3.4"/>
-<g transform="translate(1542 1053) scale(1.03)">
-<path d="M1 15Q14-6 29 15Q14 36 1 15ZM19 15a4 4 0 1 1 -8 0a4 4 0 1 1 8 0" fill="none" stroke="#A8DED2" stroke-width="2.1"  />
+<path d="M1374 1070 H1845" fill="none" stroke="#625291" stroke-width="3.4"  marker-end="url(#arr625291)"/>
+<text x="1605" y="1051" text-anchor="middle" font-size="22" font-weight="675" fill="#625291" letter-spacing="0">直接查原始记录</text>
+<circle cx="1845" cy="1070" r="6.4" fill="#FFFFFF" stroke="#625291" stroke-width="3.3"/>
+<g transform="translate(1872 1052) scale(1.02)">
+<path d="M1 15Q14-6 29 15Q14 36 1 15ZM19 15a4 4 0 1 1 -8 0a4 4 0 1 1 8 0" fill="none" stroke="#ADE3D7" stroke-width="2.1"  />
 </g>
-<text x="1587" y="1067" text-anchor="start" font-size="23" font-weight="680" fill="#fff" letter-spacing="0">查原件，复核对账</text>
-<text x="1587" y="1102" text-anchor="start" font-size="18.5" font-weight="450" fill="#C1DADB" letter-spacing="0">无需 Agent 或编译器</text>
+<text x="1918" y="1070" text-anchor="start" font-size="23" font-weight="670" fill="#FFFFFF" letter-spacing="0">查原件，复核对账</text>
+<text x="1918" y="1102" text-anchor="start" font-size="18" font-weight="480" fill="#CBE6E5" letter-spacing="0">可以请其他人或 AI 复查</text>
 </g>
-<g id="optional-compiler" data-stage="8" class="layer ">
-<rect x="38" y="1143" width="1804" height="61" rx="16" fill="#fff" stroke="#A6B4C6" stroke-width="1.5" stroke-dasharray="7 7"/>
-<text x="68" y="1182" text-anchor="start" font-size="21" font-weight="700" fill="#52647D" letter-spacing="0">双向语言编译器   /   下一阶段可选</text>
-<text x="517" y="1182" text-anchor="start" font-size="20" font-weight="500" fill="#466474" letter-spacing="0">辅助起草合同、解释记录。停用后，基础报告和原件照常可查。</text>
-<text x="1812" y="1182" text-anchor="end" font-size="19" font-weight="650" fill="#52647D" letter-spacing="0">不裁决，不授权</text>
+<g id="independent-reports" data-stage="8" class="layer ">
+<circle cx="1845" cy="818" r="6.4" fill="#FFFFFF" stroke="#994909" stroke-width="3.3"/>
+<g transform="translate(1872 800) scale(1.02)">
+<path d="M3 4H27v18H12l-6 5v-5H3zM9 11h12M9 16h7" fill="none" stroke="#ADE3D7" stroke-width="2.1"  />
+</g>
+<text x="1918" y="818" text-anchor="start" font-size="23" font-weight="670" fill="#FFFFFF" letter-spacing="0">听 Agent 解释</text>
+<text x="1918" y="850" text-anchor="start" font-size="18" font-weight="480" fill="#CBE6E5" letter-spacing="0">可以直接追问</text>
+<rect x="1205" y="206" width="144" height="41" rx="12" fill="#E6ECF3" stroke="none" stroke-width="1.5" />
+<text x="1277" y="234" text-anchor="middle" font-size="19.5" font-weight="670" fill="#52647D" letter-spacing="0">对账系统</text>
+<path d="M1349 227 H1845" fill="none" stroke="#52647D" stroke-width="3.4"  marker-end="url(#arr52647D)"/>
+<text x="1594" y="211" text-anchor="middle" font-size="20" font-weight="680" fill="#52647D" letter-spacing="0">对账系统自带的基础报告</text>
+<circle cx="1845" cy="227" r="6.4" fill="#FFFFFF" stroke="#52647D" stroke-width="3.3"/>
+<g transform="translate(1872 209) scale(1.02)">
+<path d="M2 9h24l-6-6M28 21H4l6 6" fill="none" stroke="#ADE3D7" stroke-width="2.1"  />
+</g>
+<text x="1918" y="227" text-anchor="start" font-size="23" font-weight="670" fill="#FFFFFF" letter-spacing="0">看对账差异</text>
+<text x="1918" y="259" text-anchor="start" font-size="18" font-weight="480" fill="#CBE6E5" letter-spacing="0">哪些记录冲突或缺失？</text>
+<path d="M1336 624 H1845" fill="none" stroke="#007865" stroke-width="3.4"  marker-end="url(#arr007865)"/>
+<text x="1594" y="607" text-anchor="middle" font-size="20" font-weight="680" fill="#007865" letter-spacing="0">验迹自带的基础报告</text>
+<circle cx="1845" cy="624" r="6.4" fill="#FFFFFF" stroke="#007865" stroke-width="3.3"/>
+<g transform="translate(1872 606) scale(1.02)">
+<path d="M4 5h22v22H4zM9 11h12M9 16h12M9 21h5" fill="none" stroke="#ADE3D7" stroke-width="2.1"  />
+</g>
+<text x="1918" y="624" text-anchor="start" font-size="23" font-weight="670" fill="#FFFFFF" letter-spacing="0">看验收结果</text>
+<text x="1918" y="656" text-anchor="start" font-size="18" font-weight="480" fill="#CBE6E5" letter-spacing="0">哪项失败，哪项没查？</text>
+<rect x="1871" y="917" width="282" height="91" rx="12" fill="#234C56" stroke="none" stroke-width="1.5" />
+<text x="2012" y="951" text-anchor="middle" font-size="21" font-weight="660" fill="#FFFFFF" letter-spacing="0">是否接受由你决定</text>
+<text x="2012" y="984" text-anchor="middle" font-size="18.5" font-weight="500" fill="#CEEBE7" letter-spacing="0">人的决定不改写原验收结果</text>
+</g>
+<g id="extra-explanation" data-stage="8" class="layer ">
+<rect x="1468" y="294" width="302" height="258" rx="20" fill="#F1F3FE" stroke="#7583BC" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M1406 227 V355 H1468" fill="none" stroke="#52647D" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr52647D)"/>
+<circle cx="1406" cy="227" r="5" fill="#52647D" stroke="none" stroke-width="2"/>
+<text x="1436" y="332" text-anchor="middle" font-size="18" font-weight="600" fill="#52647D" letter-spacing="0">差异</text>
+<path d="M1336 499 H1468" fill="none" stroke="#007865" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr007865)"/>
+<text x="1405" y="480" text-anchor="middle" font-size="19" font-weight="630" fill="#007865" letter-spacing="0">裁决</text>
+<text x="1619" y="341" text-anchor="middle" font-size="26" font-weight="735" fill="#505C9D" letter-spacing="0">向上语言编译</text>
+<text x="1619" y="377" text-anchor="middle" font-size="19" font-weight="620" fill="#505C9D" letter-spacing="0">下一阶段 · 可选</text>
+<path d="M1493 398 H1745" fill="none" stroke="#BCC5E2" stroke-width="1.5"  />
+<text x="1619" y="436" text-anchor="middle" font-size="21" font-weight="610" fill="#102E3A" letter-spacing="0">直接读验迹和对账记录</text>
+<text x="1619" y="473" text-anchor="middle" font-size="20" font-weight="550" fill="#274752" letter-spacing="0">讲清问题、影响和未知</text>
+<text x="1619" y="517" text-anchor="middle" font-size="19" font-weight="660" fill="#505C9D" letter-spacing="0">不改原意，附原件入口</text>
+<path d="M1770 422 H1845" fill="none" stroke="#625291" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arr625291)"/>
+<circle cx="1845" cy="422" r="6.4" fill="#FFFFFF" stroke="#625291" stroke-width="3.3"/>
+<g transform="translate(1872 404) scale(1.02)">
+<path d="M6 2h12l6 6v20H6zM18 2v7h6M11 15h8M11 20h6" fill="none" stroke="#ADE3D7" stroke-width="2.1"  />
+</g>
+<text x="1918" y="422" text-anchor="start" font-size="23" font-weight="670" fill="#FFFFFF" letter-spacing="0">听补充解释</text>
+<text x="1918" y="454" text-anchor="start" font-size="18" font-weight="480" fill="#CBE6E5" letter-spacing="0">不用 Agent 转述或筛选</text>
+<text x="2008" y="508" text-anchor="middle" font-size="18" font-weight="550" fill="#CBE6E5" letter-spacing="0">编译器停用时</text>
+<text x="2008" y="539" text-anchor="middle" font-size="19" font-weight="625" fill="#CBE6E5" letter-spacing="0">两份基础报告仍直接可读</text>
+</g>
+</g>
+<g id="shared-language" data-stage="8" class="layer ">
+<rect x="38" y="1272" width="2142" height="98" rx="19" fill="#E7F3F0" stroke="none" stroke-width="1.5" />
+<g transform="translate(72 1300) scale(1.25)">
+<path d="M4 5h22v22H4zM9 11h12M9 16h12M9 21h5" fill="none" stroke="#007865" stroke-width="2.1"  />
+</g>
+<text x="134" y="1315" text-anchor="start" font-size="25" font-weight="720" fill="#007865" letter-spacing="0">全系统共用一套 JSON 规范</text>
+<text x="134" y="1348" text-anchor="start" font-size="19" font-weight="560" fill="#274752" letter-spacing="0">同一件事用同一个名字、同一种含义</text>
+<text x="628" y="1314" text-anchor="start" font-size="22" font-weight="570" fill="#102E3A" letter-spacing="0">合同、授权、主张、观察、裁决、实际动作分开记录。所有模块按同一套任务、对象、版本和轮次编号对齐。</text>
+<text x="628" y="1349" text-anchor="start" font-size="20" font-weight="500" fill="#274752" letter-spacing="0">写清来源、时间、单位和缺失原因。中英文使用同一份事实，原始记录保持不变。</text>
 </g>
 </svg>
