@@ -99,7 +99,7 @@ class DeliveryTraceTests(unittest.TestCase):
                 record = read_json(directory / file)
                 self.assertEqual(record["delivery_id"], directory.name)
                 self.assertEqual(record["attempt_id"], result["request"]["attempt_id"])
-                self.assertEqual(Path(record["destination"]), self.root / destination)
+                self.assertEqual(Path(record["destination"]), (self.root / destination).resolve())
             self.check_events(directory)
 
     def test_rejection_before_and_after_recheck_differ(self):

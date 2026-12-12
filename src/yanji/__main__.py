@@ -68,6 +68,7 @@ def parser(language="zh") -> argparse.ArgumentParser:
     p.add_argument("--key", type=Path, required=True, help=t("操作者密钥文件", "operator key file"))
     p.add_argument("--ttl-seconds", type=int, default=900, help=t("授权有效期，单位秒", "authorization lifetime in seconds"))
     p.add_argument("--output", type=Path, required=True, help=t("保存授权的文件", "authorization output file"))
+    p.add_argument("--message", action="store_true", help=t("用公共消息保存签名授权", "save the signed approval as a message"))
     p = command("sample", t("复制一个有明确范围的示例", "copy a bounded example"))
     p.add_argument("--domain", choices=["ledger", "distributed", "compiler", "operating_system"], default="ledger", help=t("示例：转账、分布式、编译器或操作系统", "example: ledger, distributed system, compiler, or operating system"))
     p.add_argument("--output", type=Path, required=True, help=t("新的示例目录", "new example directory"))
@@ -77,9 +78,13 @@ def parser(language="zh") -> argparse.ArgumentParser:
         p = command(name, t("准备原因排查示例；不修复程序" if name == "method-sample" else "运行有明确范围的 SQLite 原因排查；不修复程序", "prepare a bounded diagnosis example; no repair" if name == "method-sample" else "run a bounded SQLite diagnosis; no repair"))
         p.add_argument("--output", type=Path, required=True, help=t("新的示例目录", "new example directory"))
     p = command("reconcile", t("只读核对历次验收和交付，列出差异与缺失", "compare checks with delivery records without authorizing or changing anything"))
+    p.add_argument("--message", action="store_true", help=t("按公共消息格式输出报告", "output the report as a message"))
     p.add_argument("--task", required=True, help=t("任务编号", "task identifier"))
     p.add_argument("--delivery", type=Path, action="append", default=[], help=t("直接核对这个导出目录。多个目录可重复指定", "read back this exported directory. Repeat for multiple deliveries"))
-    p = command("records", t("用统一格式查看 JSON 字段说明和原值", "show a JSON record with field descriptions and the original values"))
+    p = command("message", t("核对一条公共消息的格式、摘要和对应的请求", "check a message, its digest and optionally its request"))
+    p.add_argument("--input", type=Path, required=True, help=t("要核对的消息", "message to check"))
+    p.add_argument("--parent", type=Path, help=t("回复对应的原请求", "original request for this reply"))
+    p = command("records", t("查看 JSON 阅读副本和字段说明", "show a JSON record with field descriptions and the original values"))
     p.add_argument("--input", type=Path, required=True, help=t("要查看的 JSON 文件", "JSON file to inspect"))
     p = command("explain", t("查看一轮检查或单个 JSON 文件，不重跑实验", "explain a saved attempt or a single file without rerunning the experiment"))
     group = p.add_mutually_exclusive_group(required=True)
@@ -127,6 +132,13 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     args = parser(requested_language(argv)).parse_args(argv)
     try:
+        if args.command == "message":
+            from . import exchange, message_io
+            parent = exchange.load(args.parent) if args.parent else None
+            message = exchange.load(args.input, parent=parent)
+            print(message_io.render(message, args.lang, paired=bool(parent), details=args.details)
+                  if args.human else json.dumps(message, ensure_ascii=False, indent=2))
+            return 0
         if args.command == "records":
             from .reconcile import load_record
             print(dumps(describe(load_record(args.input), language=args.lang, source=str(args.input))))
@@ -134,6 +146,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "reconcile":
             from .reconcile import reconcile, render_reconciliation
             report = reconcile(args.store, args.task, args.delivery)
+            if args.message:
+                from .message_io import wrap_review
+                if args.human:
+                    raise ValueError("Choose --message or --human")
+                print(json.dumps(wrap_review(report), ensure_ascii=False, indent=2))
+                return 0
             print(render_reconciliation(report, args.lang, args.details) if args.human else dumps(report))
             # Successful reporting is never an approval to deliver.
             return 0
@@ -161,13 +179,24 @@ def main(argv: list[str] | None = None) -> int:
             value = create_operator_key(args.output)
         elif name == "authorize-revision":
             from .revision import authorize
-            # Decisions are a JSON array, whereas read_json deliberately only
-            # admits objects for the other protocol files.
-            decisions = json.loads(args.decisions.read_text(encoding="utf-8"))
-            value = authorize(read_json(args.proposal), args.key, decisions, ttl_seconds=args.ttl_seconds)
+            from .reconcile import load_record
+            proposal = load_record(args.proposal)
+            value = authorize(proposal, args.key, load_record(args.decisions), ttl_seconds=args.ttl_seconds)
+            if args.message:
+                from . import exchange, message_io
+                value = message_io.wrap_approval(proposal, value)
+                exchange.save(args.output, value)
+                print(message_io.render(value, args.lang, details=args.details) if args.human else dumps(value))
+                return 0
             write_json(args.output, value)
         elif name == "revise":
-            value = product.revise(args.task, args.proposal_id, read_json(args.authorization), args.key)
+            from .reconcile import load_record
+            from . import exchange, message_io, revision
+            approval = load_record(args.authorization)
+            if isinstance(approval, dict) and approval.get("schema_version") == exchange.PROTOCOL:
+                folder = revision.proposal_directory(product.store, args.task, args.proposal_id)
+                approval = message_io.approval_for(approval, load_record(folder / "proposal.json"))
+            value = product.revise(args.task, args.proposal_id, approval, args.key)
         elif name == "verify":
             value = product.verify(args.task)
         elif name == "status":
@@ -194,13 +223,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     except KeyboardInterrupt:
         value = {"error": "ABORTED"}
-        if args.command not in {"records", "reconcile"}:
+        if args.command not in {"records", "reconcile", "message"}:
             value["delivery_eligible"] = False
         print(render_error(value, language=args.lang) if args.human or args.command == "explain" else dumps(value))
         return 130
     except Exception as exc:
         value = {"error": type(exc).__name__, "detail": str(exc)}
-        if args.command not in {"records", "reconcile"}:
+        if args.command not in {"records", "reconcile", "message"}:
             value["delivery_eligible"] = False
         print(render_error(value, language=args.lang) if args.human or args.command == "explain" else dumps(value))
         return 1

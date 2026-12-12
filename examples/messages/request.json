@@ -1,0 +1,21 @@
+{
+  "schema_version": "yanji-message/1",
+  "kind": "action",
+  "event": "check_request",
+  "task_id": "ticket-demo",
+  "object_id": "ticket-reservation",
+  "version": "d210ce5bba74fc32777cc5177e43086cf11e9e8fe1c98dcc2eefcbcea3c20b23",
+  "contract_sha256": "bd76ce9f9b9226deb1e5a824228c72a4176c4ea13b771146af96920ad0894c3b",
+  "run_id": "run-1",
+  "source": "host",
+  "recorded_at": "2026-12-12T08:00:01Z",
+  "reply_to": null,
+  "missing": [],
+  "evidence": [],
+  "data": {
+    "check_id": "remaining-tickets",
+    "tools_sha256": "597a29b88e9c9ce9ac5acf2ab95d44a7349db76ddd4dc668b4a903ccb94268f5",
+    "created_at": "2026-12-12T08:00:00Z"
+  },
+  "sha256": "882a611629e2a689d974b2642b6b5a4929ab5d76eae868002d5f937fb064389a"
+}

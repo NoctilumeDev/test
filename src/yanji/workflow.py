@@ -18,7 +18,7 @@ import veritrail
 from testlab.harness import observer_for, projected_facts
 from veritrail.canonical import sha256_json
 
-from . import agents, command_adapter, delivery, revision
+from . import agents, attempt_messages, command_adapter, delivery, exchange, revision
 from .artifacts import checked_path, snapshot_tree, tree_identity, verify_snapshot
 from .contract import validate_contract
 from .proof import evaluate
@@ -187,6 +187,7 @@ class Product:
                     target.write_bytes(data)
                 checks_root = attempt / "checks"
                 checks_root.mkdir()
+                questions = attempt_messages.begin(attempt, contract, request)
                 for check in contract["checks"]:
                     check_id, spec = check["id"], check["adapter"]
                     try:
@@ -202,9 +203,11 @@ class Product:
                                       else key in projected and type(value) is bool)
                                 for key, value in observed["facts"].items()}
                         else:
+                            options = ({"message": questions[check_id]}
+                                       if spec.get("protocol") == exchange.PROTOCOL else {})
                             observed = command_adapter.observe(selection["authorities"][check_id],
                                                                Path(snapshot["root"]), request,
-                                                               checks_root / check_id)
+                                                               checks_root / check_id, **options)
                         observations[check_id] = observed
                         if (observed.get("process") or {}).get("status") == "ABORTED":
                             break
@@ -216,9 +219,12 @@ class Product:
                         observations[check_id] = {"facts": {}, "fact_validity": {}, "execution_complete": False,
                                                   "error": f"{type(exc).__name__}: {exc}"}
                 write_json(attempt / "observations.json", observations)
-                result = evaluate(contract, request, observations, attempt / "acceptance")
+                attempt_messages.observed(attempt, observations, questions)
+                frozen, received = attempt_messages.inputs(attempt, contract, request, observations)
+                result = evaluate(frozen, request, received, attempt / "acceptance")
+                attempt_messages.decided(attempt, contract, request)
                 write_json(attempt / "result.json", result)
-                receipt = {"request": request, "candidate": snapshot,
+                receipt = {"message_protocol": exchange.PROTOCOL, "request": request, "candidate": snapshot,
                            "contract_sha256": request["contract_sha256"], "tools_sha256": request["tools_sha256"],
                            "execution_status": result["execution_status"], "m_verdict": result["m_verdict"],
                            "files": tree_identity(attempt)["files"]}
@@ -273,6 +279,18 @@ class Product:
             if checked["reasons"]:
                 return checked
             observations = read_json(attempt / "observations.json")
+            if receipt.get("message_protocol") != exchange.PROTOCOL:
+                raise ValueError("Missing attempt message protocol")
+            try:
+                contract, observations = attempt_messages.inputs(
+                    attempt, contract, request, observations,
+                    source=read_json(attempt / "acceptance" / "acceptance-report.json"))
+            except ValueError:
+                if observations != {}:
+                    raise
+                # Retained messages cannot replace absent observations. Replay with
+                # zero evidence so M can still show what the empty record supports.
+                checked["reasons"].append("OBSERVATIONS_MISSING_OR_INCONSISTENT")
             checked["aborted"] = any(item.get("error") == "ABORTED" or
                                      (item.get("process") or {}).get("status") == "ABORTED"
                                      for item in observations.values())

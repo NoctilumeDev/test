@@ -1,0 +1,37 @@
+{
+  "schema_version": "yanji-message/1",
+  "kind": "observation",
+  "event": "observation",
+  "task_id": "ticket-demo",
+  "object_id": "ticket-reservation",
+  "version": "d210ce5bba74fc32777cc5177e43086cf11e9e8fe1c98dcc2eefcbcea3c20b23",
+  "contract_sha256": "bd76ce9f9b9226deb1e5a824228c72a4176c4ea13b771146af96920ad0894c3b",
+  "run_id": "run-1",
+  "source": "checker",
+  "recorded_at": "2026-12-12T08:00:03Z",
+  "reply_to": "882a611629e2a689d974b2642b6b5a4929ab5d76eae868002d5f937fb064389a",
+  "missing": [
+    "payment_records"
+  ],
+  "evidence": [],
+  "data": {
+    "check_id": "remaining-tickets",
+    "facts": {
+      "tickets_available_before": 1,
+      "tickets_reserved": 2,
+      "tickets_released": 0,
+      "within_capacity": false,
+      "payment_count": null
+    },
+    "fact_validity": {
+      "tickets_available_before": true,
+      "tickets_reserved": true,
+      "tickets_released": true,
+      "within_capacity": true,
+      "payment_count": false
+    },
+    "execution_complete": false,
+    "raw_evidence": []
+  },
+  "sha256": "6fbe12dfb976d3961bcfd669ec153aafba423e085478312120b0a10a1781f9b5"
+}

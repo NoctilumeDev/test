@@ -11,8 +11,11 @@ import hashlib
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from veritrail.canonical import sha256_json
+from veritrail.errors import VeriTrailError
 
-from . import artifacts, processes
+from . import artifacts, exchange, processes
+from .agents import verify_command_input
+from .contract import validate_command_shape
 
 
 def _hash(path: Path) -> str:
@@ -28,9 +31,7 @@ def _overlap(left: Path, right: Path) -> bool:
 
 
 def freeze(spec: dict, destination: Path) -> dict:
-    if not isinstance(spec, dict) or set(spec) != {"kind", "pack", "argv", "timeout_seconds"} \
-            or spec["kind"] != "command":
-        raise ValueError("external observer requires kind, pack, argv and timeout_seconds")
+    validate_command_shape(spec)
     argv = processes.validate_argv(spec["argv"])
     processes.validate_timeout(spec["timeout_seconds"])
     source = Path(spec["pack"])
@@ -108,7 +109,28 @@ def _raw_evidence(value: object, output: Path) -> list[dict]:
     return result
 
 
-def observe(frozen: dict, candidate: Path, request: dict, output: Path) -> dict:
+def _check_request(message, request, version, check_id):
+    exchange.validate(message, event="check_request")
+    expected = {"check_id": check_id, "tools_sha256": request["tools_sha256"], "created_at": request["created_at"]}
+    if (message["task_id"] != request["task_id"] or message["run_id"] != request["attempt_id"]
+            or message["contract_sha256"] != request["contract_sha256"]
+            or message["version"] != request["candidate_sha256"] or message["version"] != version
+            or message["data"] != expected or message["missing"]):
+        raise ValueError("The checker request does not match this run")
+
+
+def _check_files(response, files):
+    """Compare claimed evidence with the files the host actually retained."""
+    paths = response["data"]["raw_evidence"]
+    for path in paths:
+        if path not in files or path in {"request.json", "response.json"} or path.startswith("process/"):
+            raise ValueError("Expected a checker output file: " + path)
+    for item in response["evidence"]:
+        if files[item["path"]] != item["sha256"]:
+            raise ValueError("Evidence digest differs: " + item["path"])
+
+
+def observe(frozen: dict, candidate: Path, request: dict, output: Path, *, message=None) -> dict:
     candidate = artifacts.checked_path(candidate)
     output = artifacts.checked_path(output, exists=False)
     if _overlap(candidate, output):
@@ -127,22 +149,35 @@ def observe(frozen: dict, candidate: Path, request: dict, output: Path) -> dict:
         if _overlap(output, pack):
             raise ValueError("observer pack and output must be separate trees")
         # Reject linked candidate contents even when observe is used without TaskStore.
-        artifacts.tree_identity(candidate)
+        version = artifacts.tree_identity(candidate)["sha256"]
+        validate_command_shape(frozen["spec"])
+        if "protocol" in frozen["spec"]:
+            _check_request(message, request, version, output.name)
+        elif message is not None:
+            raise ValueError("The selected checker did not opt in to messages")
+        command_input = message if message is not None else request
         request_path, response_path = output / "request.json", output / "response.json"
-        processes.write_json(request_path, request)
+        processes.write_json(request_path, command_input)
         command = processes.expand_argv(frozen["spec"]["argv"], {
             "python": frozen["python"]["path"], "pack": str(pack), "candidate": str(candidate),
             "output": str(output), "request": str(request_path), "response": str(response_path)})
         command[0] = frozen["executable"]["path"]
-        process = processes.run(command, output, request, frozen["spec"]["timeout_seconds"],
+        process = processes.run(command, output, command_input, frozen["spec"]["timeout_seconds"],
                                 output / "process")
         result["process"] = process
         if not verify(frozen):
             raise ValueError("observer authority changed during execution")
-        artifacts.tree_identity(output)  # Reject any symlink in retained raw output.
+        files = artifacts.tree_identity(output)["files"]  # Reject any symlink in retained raw output.
         if process["status"] != "COMPLETED":
             raise ValueError("observer execution " + process["status"])
         response = processes.read_json_object(response_path)
+        if message is not None:
+            verify_command_input(output, message)
+            if artifacts.tree_identity(candidate)["sha256"] != version:
+                raise ValueError("The checked files changed during execution")
+            exchange.validate(response, event="observation", parent=message)
+            _check_files(response, files)
+            response = response["data"]
         facts, validity = response.get("facts"), response.get("fact_validity")
         if not isinstance(facts, dict) or not isinstance(validity, dict) \
                 or type(response.get("execution_complete")) is not bool:
@@ -155,7 +190,7 @@ def observe(frozen: dict, candidate: Path, request: dict, output: Path) -> dict:
         if any(type(value) is not bool for value in validity.values()) or set(validity) - set(facts):
             result["execution_complete"] = False
             result["error"] = "invalid fact_validity entry"
-    except (OSError, ValueError, TypeError, KeyError, UnicodeError) as exc:
+    except (OSError, ValueError, TypeError, KeyError, RecursionError, VeriTrailError) as exc:
         result.update(facts={}, fact_validity={}, execution_complete=False, error=str(exc))
     processes.write_json(output / "observation.json", result)
     return result

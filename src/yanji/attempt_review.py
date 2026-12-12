@@ -222,6 +222,16 @@ def review_attempt(path: Path, task_id: str) -> dict:
                      "Cannot determine the required checks from this request and contract.")
         return review
     review["request"] = request
+    if ("message_protocol" in receipt or "tool-sources/yanji/exchange.py" in reader.files
+            or any(name.startswith("messages/") for name in reader.files)):
+        from . import attempt_messages, exchange
+        try:
+            if receipt.get("message_protocol") != exchange.PROTOCOL:
+                raise ValueError("Missing or unknown message protocol")
+            attempt_messages.inputs(path, contract, request, observations, source=source)
+        except _ERRORS:
+            reader.issue("MESSAGE_MISMATCH", "messages", "本轮消息不全，或与原始记录对不上。",
+                         "Some messages are missing or disagree with the original records.")
     review["includes_diagnosis"] = bool(contract.get("diagnoses"))
     review["plan_sha256"] = plan["seal"]["digest"]
     if (not _same(plan, saved) or not _same(plan, result.get("plan"))

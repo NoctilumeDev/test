@@ -2,7 +2,7 @@
 
 验迹按你和 Agent 约定的要求检查程序。你可以直接看到哪些要求做到了、哪些没做到、还有哪些暂时判断不了。
 
-[English](README.en.md) · [开始使用](docs/zh-CN/getting-started.md) · [怎么看报告](docs/zh-CN/reporting.md) · [核对交付记录](docs/zh-CN/reconcile.md) · [查看 JSON](docs/zh-CN/records.md) · [使用说明](docs/zh-CN/product.md)
+[English](README.en.md) · [开始使用](docs/zh-CN/getting-started.md) · [怎么看报告](docs/zh-CN/reporting.md) · [核对交付记录](docs/zh-CN/reconcile.md) · [查看 JSON](docs/zh-CN/records.md) · [收发 JSON 消息](docs/zh-CN/messages.md) · [使用说明](docs/zh-CN/product.md)
 
 [**打开交互版**](https://noctilumedev.github.io/test/#zh1) · [直接看总图](https://noctilumedev.github.io/test/#zh9) · [逐页看九张截图](#九张分步图) · [English](https://noctilumedev.github.io/test/#en1)
 
@@ -40,6 +40,8 @@ yanji --store demo-run/host reconcile --task demo --delivery demo-run/delivery -
 帮助和报告默认用中文，也可以指定 `--lang zh`。多数命令默认输出 JSON，加 `--human` 看报告，加 `--human --details` 看逐项结果。`explain` 默认显示已有报告，不重跑实验。
 
 想看带字段说明的 JSON，运行 `yanji records --input demo-run/delivery/receipt.json --lang zh`。[查看 JSON](docs/zh-CN/records.md) 时可以对照字段说明和原始内容。
+
+要让另一个 Agent 或检查工具接手，先看[一份请求和它的回复](docs/zh-CN/messages.md)。人和程序都能用同一份 JSON 核对查了什么、结果怎样、还缺什么。
 
 ## 做过哪些实验
 

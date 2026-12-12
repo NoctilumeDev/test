@@ -440,6 +440,11 @@ def render_error(value, *, language="zh"):
     key = "error_abort" if error == "ABORTED" else "error_file" if error in {"FileNotFoundError", "PermissionError", "IsADirectoryError"} else "error_json" if error in {"JSONDecodeError", "UnicodeDecodeError"} else "error_other"
     detail = str(value.get("detail", ""))
     known = [
+        (("Unexpected message event", "Unexpected value", "Wrong type in", "Invalid message", "Missing or unexpected fields"),
+         ("消息类型或内容不符合约定。请核对字段和格式版本。", "The message type or contents do not match the agreed format. Check its fields and version.")),
+        (("Reply does not match", "This message is not a reply"),
+         ("这份回复和你提供的请求对不上。请检查任务、版本和轮次。", "The reply does not match the supplied request. Check the task, version and run.")),
+        (("Message digest mismatch",), ("消息和保存的摘要对不上。请核对原件。", "The message differs from its saved digest. Check the original.")),
         (("Task ID must be",), ("任务编号须为 1 到 64 个字符，只能用英文字母、数字、下划线或连字符。", "Use 1 to 64 characters for the task ID. Only English letters, digits, underscores and hyphens are allowed.")),
         (("Could not safely read this JSON record",), ("无法读取这份 JSON。请检查文件路径、格式、重复字段和权限。", "Cannot read this JSON. Check the path, format, duplicate keys and file permissions.")),
         (("Task records not found",), ("找不到任务记录。请核对任务编号和保存目录。", "No task records found. Check the task ID and store.")),

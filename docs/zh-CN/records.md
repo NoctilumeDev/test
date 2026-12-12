@@ -1,8 +1,10 @@
 # 直接查看 JSON 记录
 
-[English](../en/records.md) · [中文主页](../../README.md) · [怎么看报告](reporting.md)
+[English](../en/records.md) · [中文主页](../../README.md) · [怎么看报告](reporting.md) · [收发 JSON 消息](messages.md)
 
 **收据写着通过，文件就真的交付了吗？** 收据只能告诉你当时准备导出哪些文件。要看目标目录里现在有什么，请[核对交付记录](reconcile.md)。
+
+查旧文件，用 `records` 生成带说明的阅读副本（`yanji-record-view/1`）。要把任务交给 Agent、接收工具的回复或核对回复到底对应哪次请求，请用[公共消息格式](messages.md)（`yanji-message/1`）。
 
 跑完[转账演示](getting-started.md)后，可以分别打开整次演示的记录和导出收据。
 
@@ -15,7 +17,7 @@ yanji records --input demo-run/delivery/receipt.json --lang zh
 
 ## 怎么读
 
-[打开实际的 JSON](../../results/language-review/2026-12-12/zh/e04-source.json) · [查看统一格式](../record-view.schema.json) · [同一次交付的对账报告](../../results/language-review/2026-12-12/zh/e04.txt)
+[打开实际的 JSON](../../results/language-review/2026-12-12/zh/e04-source.json) · [查看阅读副本的格式](../record-view.schema.json) · [同一次交付的对账报告](../../results/language-review/2026-12-12/zh/e04.txt)
 
 这份原始报告写着 **未通过**。它列出 9 条规则，其中 2 条不符。对账报告写的是 6 项要求，为什么少了 3 项？转账合同有 4 项转账要求和 2 项实验前提。验迹还查了 3 件事，分别是工具是否执行完毕、请求编号是否对应、验收轮次是否对应。两边记录的失败都是重复扣款和收款失败后没有退回扣款。
 
@@ -46,6 +48,7 @@ yanji records --input demo-run/delivery/receipt.json --lang zh
 | 任务历史 | `events/` 中每条记录的 `previous_sha256` | 上一条记录的 JSON 内容和这条记录引用的摘要。第一条没有前一条。编号只在同一任务内排序。 |
 | 合同和验收材料 | 任务历史中的合同摘要、每轮的请求、收据和文件清单 | 当时的合同、检查工具、程序副本和原始材料。换了要求要按对应版本查。 |
 | 交付前的两份结果 | `DELIVERY_FINISHED` 里的 `source_sha256` 和 `received_sha256` | 分别重算同一交付目录下 `source/acceptance-report.json` 和 `received.json` 的文件哈希。两份文件格式不同，还要单独比较结果。 |
+| 交付消息 | 新交付记录 `DELIVERY_FINISHED` 里的 `message_sha256` | 它按每个消息文件的原始字节计算。消息里的 `sha256` 则按[约定写法](messages.md)计算内容摘要，两种值不能直接比较。 |
 | 实际导出的程序 | 验收请求和交付收据里的程序摘要 | 用 `reconcile --delivery` 指定原目录，重新读取 `artifact/` 的内容和文件清单。收据也要单独核对。 |
 
 合同和历史事件按统一的 JSON 写法计算摘要，空格和键的排列不影响结果。原始文件按字节计算，重新排版就可能改变摘要。因此 `records` 只生成阅读用的副本。核对哈希请用原件。

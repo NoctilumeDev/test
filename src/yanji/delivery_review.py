@@ -9,10 +9,13 @@ from veritrail.canonical import sha256_bytes, sha256_json
 from veritrail.errors import VeriTrailError
 from veritrail.jsonio import load_json_object_bytes, read_stable_bytes
 
+from . import exchange
 from .artifacts import checked_path, tree_identity
+from .proof import _id
+from .trace import DELIVERY_FILES, delivery_message
 
 
-_SOURCE = "source/acceptance-report.json"
+_SOURCE = DELIVERY_FILES["verdict"]
 _BUNDLE = "source/acceptance-bundle-manifest.json"
 _VERDICTS = ("PASS", "FAIL", "PENDING", "INCONCLUSIVE")
 _ERRORS = (OSError, ValueError, TypeError, KeyError, RecursionError, VeriTrailError)
@@ -94,6 +97,46 @@ class _Records:
                 if key not in event or event[key] != self.hashes.get(name):
                     self.issue("HASH_MISMATCH", name, "这份记录与交付结束时保存的文件摘要对不上。",
                                "This record does not match the file digest saved at the end of delivery.")
+
+    def messages(self, request, finished, source, received, outcome):
+        # A missing end event is reported separately. Still compare each
+        # message with its original, without claiming a file hash mismatch.
+        has_end = isinstance(finished, dict)
+        end = finished if has_end else {}
+        saved = end.get("message_sha256")
+        originals = {_SOURCE: source, "received.json": received, "outcome.json": outcome}
+        try:
+            root = checked_path(self.path / "messages", exists=False)
+            if ("message_protocol" not in request and "message_sha256" not in end
+                    and "messages_recorded_at" not in end and not root.exists()):
+                return  # Older versions did not write messages.
+            expected = {event for event, name in DELIVERY_FILES.items() if originals[name]}
+            if (request.get("message_protocol") != exchange.PROTOCOL
+                    or (has_end and (not isinstance(saved, dict) or set(saved) != expected))
+                    or {p.name for p in root.iterdir()} != {f"{event}.json" for event in expected}):
+                raise ValueError
+        except _ERRORS:
+            self.issue("MESSAGE_SET", "messages", "交付消息缺失、多出，或与交付记录对不上。",
+                       "Delivery messages are missing, unexpected or inconsistent with the records.")
+        for event, original in DELIVERY_FILES.items():
+            if not originals[original]:
+                continue
+            name = f"messages/{event}.json"
+            message = self.read(name)
+            if not message:
+                continue
+            try:
+                exchange.validate(message, event=event)
+                if has_end and (not isinstance(saved, dict) or self.hashes[name] != saved.get(event)
+                                or message["recorded_at"] != end["messages_recorded_at"]):
+                    raise ValueError
+                expected_message = delivery_message(event, request, originals, self.hashes, message["recorded_at"])
+                if (not _same(message, expected_message)
+                        or (event == "verdict" and source["plan"]["id"] != _id("contract-", message["object_id"]))):
+                    raise ValueError
+            except _ERRORS:
+                self.issue("MESSAGE_MISMATCH", name, "这条消息与交付时保存的原始记录对不上。",
+                           "This message differs from the original delivery records.")
 
     def source_bundle(self):
         bundle = self.read(_BUNDLE)
@@ -256,6 +299,7 @@ def review_delivery(path: Path, task_id: str, attempts: dict[str, dict], request
     receipt = records.read("receipt.json", staged)
     records.event(requested, request)
     records.event(finished, outcome, finished=True)
+    records.messages(request, finished, source, received, outcome)
 
     coordinates = {key: (request or outcome or received).get(key) for key in _COORDINATES}
     attempt_id = coordinates["attempt_id"]

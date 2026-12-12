@@ -13,6 +13,7 @@ from veritrail.canonical import sha256_bytes, sha256_json
 from veritrail.errors import VeriTrailError
 from veritrail.jsonio import load_json_object_bytes, read_stable_bytes
 
+from . import agents, exchange
 from .artifacts import checked_path
 
 _AGENT = re.compile(r"agent-[0-9a-f]{32}")
@@ -161,6 +162,33 @@ def _process(reader, row, process, request, event):
                      "The command, workspace or exit records are incomplete or inconsistent.")
 
 
+def _messages(reader, agent_id, saved, assignment, response):
+    """Read claims from the retained pair only after matching it to the recorded run."""
+    try:
+        exchange.validate(assignment, event="assignment")
+        if (assignment["run_id"] != agent_id or assignment["version"] is not None or assignment["missing"]
+                or assignment["task_id"] != reader.root.name or saved.get("protocol") != exchange.PROTOCOL
+                or saved.get("request_sha256") != assignment["sha256"]):
+            raise ValueError
+        agents.verify_command_input(reader.root / reader.base, assignment)
+    except _ERRORS:
+        reader.issue("MESSAGE_REQUEST", "request.json", "任务消息和这次调用的记录对不上。",
+                     "The assignment does not match this agent call.")
+        return None, None
+    order = assignment["data"]["order"]
+    if response is None:
+        return order, None  # The reader already identified the missing or unreadable file.
+    try:
+        data = agents.agent_reply(assignment, response)
+        if saved.get("response_sha256") != response["sha256"]:
+            raise ValueError
+        return order, data
+    except _ERRORS:
+        reader.issue("MESSAGE_REPLY", "response.json", "回复和这次任务的请求或原回复记录对不上。",
+                     "The reply does not match this assignment or the originally recorded reply.")
+        return order, None
+
+
 def _review(root, agent_id, matches):
     row = _row(agent_id)
     reader = _Reader(root, row)
@@ -169,7 +197,8 @@ def _review(root, agent_id, matches):
                                     f"Expected one reply event, found {len(matches)}."))
     event, state = matches[0] if len(matches) == 1 else (None, None)
     reply = _object(_object(event).get("response"))
-    event_action = _action({k: v for k, v in reply.items() if k != "process"})
+    recorded = {k: v for k, v in reply.items() if k not in ("process", "message")}
+    event_action = _action(recorded)
     row["event_action"] = event_action
     try:
         directory = checked_path(root / "agent-runs" / agent_id)
@@ -180,17 +209,22 @@ def _review(root, agent_id, matches):
                      "The local reply folder is missing or unsafe to read.")
         return row
     request = reader.read("request.json")
-    _request(reader, row, state, request, reader.read("process/stdin.json"))
+    stdin = reader.read("process/stdin.json")
+    actual = reader.read("response.json")
+    if "message" in reply or any(_object(doc).get("schema_version") == exchange.PROTOCOL
+                                 for doc in (request, stdin, actual)):
+        request, actual = _messages(reader, agent_id, _object(reply.get("message")), request, actual)
+        # Compare the unwrapped order to the original task only after checking both exact inputs.
+        stdin = None
+    _request(reader, row, state, request, stdin)
     process = reader.read("process/process.json")
     _process(reader, row, process, request, event)
-    actual = reader.read("response.json")
     if actual is not None:
         row["action"] = _action(actual)
         if row["action"] is None:
             reader.issue("INVALID_REPLY", "response.json", "助手回复的格式不符合约定。",
                          "The agent reply does not follow the agreed format.")
     if event is not None:
-        recorded = {k: v for k, v in reply.items() if k != "process"}
         # The host reports a blocked command on failure, even if a partial reply exists.
         if (event_action is None or (row["process_status"] == "COMPLETED" and actual is not None
                                      and not _same(recorded, actual))

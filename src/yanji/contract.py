@@ -9,6 +9,8 @@ from typing import Any
 from veritrail.acceptance_plan import RULE_OPERATORS
 from veritrail.canonical import sha256_json
 
+from .exchange import PROTOCOL
+
 
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 OPERATORS = RULE_OPERATORS - {"exists"}
@@ -68,6 +70,18 @@ def _operand(value: Any, check_ids: set[str], label: str) -> str:
     return value["check"]
 
 
+def validate_command_shape(adapter: dict) -> None:
+    """Legacy commands retain their four fields. The fifth opts in to a specific protocol."""
+    fields = {"kind", "pack", "argv", "timeout_seconds"}
+    if not isinstance(adapter, dict) or adapter.get("kind") != "command":
+        raise ContractError("external observer requires a command adapter")
+    if "protocol" in adapter:
+        if adapter["protocol"] != PROTOCOL:
+            raise ContractError("Unsupported checker protocol")
+        fields.add("protocol")
+    _object(adapter, fields, "command adapter")
+
+
 def validate_contract(contract: dict) -> dict:
     """Check the contract's format and return a separate copy.
 
@@ -115,7 +129,7 @@ def validate_contract(contract: dict) -> dict:
             if not isinstance(adapter["domain"], str) or adapter["domain"] not in DOMAINS:
                 raise ContractError("unknown builtin domain")
         elif adapter.get("kind") == "command":
-            _object(adapter, {"kind", "pack", "argv", "timeout_seconds"}, "command adapter")
+            validate_command_shape(adapter)
             _text(adapter["pack"], "adapter.pack")
             if not (PurePosixPath(adapter["pack"]).is_absolute() or PureWindowsPath(adapter["pack"]).is_absolute()):
                 raise ContractError("adapter.pack must be an operator-selected absolute path")

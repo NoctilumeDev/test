@@ -8,21 +8,72 @@ that account or establish who authorized an action.
 from __future__ import annotations
 
 from datetime import datetime, timezone
-import hashlib
 import os
 from pathlib import Path
 import uuid
 
-from veritrail.canonical import sha256_json
+from veritrail.canonical import sha256_bytes, sha256_json
+from veritrail.errors import VeriTrailError
+from veritrail.jsonio import load_json_object_bytes, read_stable_bytes
 
+from . import exchange
 from .artifacts import checked_path
 from .proof import ReportTarget
-from .store import TaskStore, write_json
+from .store import TaskStore, read_json, write_json
 
 
-def _file_digest(path: Path) -> str | None:
-    path = checked_path(path, exists=False)
-    return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
+DELIVERY_FILES = {"verdict": "source/acceptance-report.json", "received": "received.json",
+                  "export": "outcome.json"}
+
+
+def delivery_message(event, request, originals, hashes, recorded_at):
+    """Keep M's verdict and the value seen by delivery in separate messages."""
+    name = DELIVERY_FILES[event]
+    original = originals[name]
+    evidence = [{"path": name, "sha256": hashes[name]}]
+    missing = []
+    if event == "verdict":
+        version = original["subject"]["version"]
+        data = {k: original[k] for k in ("verdict", "execution_status", "rule_results")}
+        missing = original["missing_evidence"]
+    elif event == "received":
+        version = original["candidate_sha256"]
+        data = {k: original[k] for k in ("attempt_id", "m_verdict", "execution_status",
+                                         "delivery_eligible", "reasons")}
+    else:
+        version = original["candidate_sha256"]
+        # A rejected delivery can have a checked version but no staged copy.
+        if version is None and originals.get("received.json", {}).get("candidate_sha256"):
+            version = originals["received.json"]["candidate_sha256"]
+            evidence.append({"path": "received.json", "sha256": hashes["received.json"]})
+        data = {k: original[k] for k in ("attempt_id", "status", "published", "destination", "receipt_sha256")}
+    return exchange.make(event, task_id=request["task_id"], object_id=request["object_id"],
+                         contract_sha256=request["contract_sha256"], run_id=request["delivery_id"],
+                         version=version, recorded_at=recorded_at,
+                         data=data, missing=missing, evidence=evidence)
+
+
+def _save_messages(directory, request, recorded_at):
+    """Report recording failures in history without changing the export decision."""
+    originals, hashes, messages = {}, {}, {}
+    for event, name in DELIVERY_FILES.items():
+        try:
+            path = checked_path(directory / name, exists=False)
+            if not path.exists():
+                continue
+            raw = read_stable_bytes(path, label=name, max_bytes=32 * 1024 * 1024)
+            hashes[name] = sha256_bytes(raw)
+            originals[name] = load_json_object_bytes(raw, name=name, label=name)
+            message = delivery_message(event, request, originals, hashes, recorded_at)
+            root = checked_path(directory / "messages", exists=False)
+            root.mkdir(exist_ok=True)
+            output = root / f"{event}.json"
+            exchange.save(output, message)
+            messages[event] = sha256_bytes(read_stable_bytes(checked_path(output), label=event,
+                                                            max_bytes=32 * 1024 * 1024))
+        except (OSError, ValueError, KeyError, TypeError, RecursionError, VeriTrailError):
+            messages[event] = None
+    return hashes, messages
 
 
 class DeliveryTrace:
@@ -50,9 +101,10 @@ class DeliveryTrace:
         self.published = False
         self.receipt_sha256 = None
         self.candidate_sha256 = None
-        request = self._record("request.json")
+        contract = read_json(store.task_dir(self.task_id) / "contracts" / f"{state['revision']:04d}.json")
+        self.request = self._record("request.json", object_id=contract["id"], message_protocol=exchange.PROTOCOL)
         store.append_event(self.task_id, "DELIVERY_REQUESTED", {
-            "delivery_id": self.delivery_id, "request_sha256": sha256_json(request),
+            "delivery_id": self.delivery_id, "request_sha256": sha256_json(self.request),
         })
 
     def _record(self, name: str, **values) -> dict:
@@ -86,8 +138,11 @@ class DeliveryTrace:
                                staging=getattr(self, "staging", None),
                                published=self.published, receipt_sha256=self.receipt_sha256,
                                candidate_sha256=self.candidate_sha256, **failure)
+        recorded_at = datetime.now(timezone.utc).isoformat()
+        hashes, messages = _save_messages(self.directory, self.request, recorded_at)
         self.store.append_event(self.task_id, "DELIVERY_FINISHED", {
             "delivery_id": self.delivery_id, "outcome_sha256": sha256_json(outcome),
-            "source_sha256": _file_digest(self.directory / "source" / "acceptance-report.json"),
-            "received_sha256": _file_digest(self.directory / "received.json"),
+            "source_sha256": hashes.get(DELIVERY_FILES["verdict"]),
+            "received_sha256": hashes.get(DELIVERY_FILES["received"]),
+            "message_sha256": messages, "messages_recorded_at": recorded_at,
         })

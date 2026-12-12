@@ -1,0 +1,872 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "yanji-message/1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "yanji-message/1"
+    },
+    "kind": {},
+    "event": {},
+    "task_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "object_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "version": {},
+    "contract_sha256": {},
+    "run_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "source": {},
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?(Z|\\+00:00)$"
+    },
+    "reply_to": {},
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 0
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "data": {},
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "event",
+    "task_id",
+    "object_id",
+    "version",
+    "contract_sha256",
+    "run_id",
+    "source",
+    "recorded_at",
+    "reply_to",
+    "missing",
+    "evidence",
+    "data",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "kind": {
+          "const": "contract"
+        },
+        "event": {
+          "const": "requirements"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "host"
+        },
+        "reply_to": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "contract": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "contract"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "contract"
+        },
+        "event": {
+          "const": "draft"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "author"
+        },
+        "reply_to": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "intent": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "contract": {
+              "type": "object"
+            },
+            "context": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "intent",
+            "contract",
+            "context"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "authorization"
+        },
+        "event": {
+          "const": "confirmation"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "operator"
+        },
+        "reply_to": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "const": "confirm_draft"
+            }
+          },
+          "required": [
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "authorization"
+        },
+        "event": {
+          "const": "revision_authorization"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "operator"
+        },
+        "reply_to": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "authorization": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "authorization"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "contract"
+        },
+        "event": {
+          "const": "assignment"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "host"
+        },
+        "reply_to": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "order"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "claim"
+        },
+        "event": {
+          "const": "agent_reply"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "agent"
+        },
+        "reply_to": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "const": "candidate"
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "const": "ask"
+                },
+                "questions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "action",
+                "questions"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "const": "blocked"
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "action",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "action"
+        },
+        "event": {
+          "const": "check_request"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "host"
+        },
+        "reply_to": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "check_id": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "tools_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            "created_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?(Z|\\+00:00)$"
+            }
+          },
+          "required": [
+            "check_id",
+            "tools_sha256",
+            "created_at"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "observation"
+        },
+        "event": {
+          "const": "observation"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "checker"
+        },
+        "reply_to": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "check_id": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "facts": {
+              "type": "object"
+            },
+            "fact_validity": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "execution_complete": {
+              "type": "boolean"
+            },
+            "raw_evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "check_id",
+            "facts",
+            "fact_validity",
+            "execution_complete",
+            "raw_evidence"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "observation"
+        },
+        "event": {
+          "const": "findings"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "host"
+        },
+        "reply_to": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "check_id": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "observation": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "check_id",
+            "observation"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "verdict"
+        },
+        "event": {
+          "const": "verdict"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "yanji"
+        },
+        "reply_to": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "PENDING",
+                "INCONCLUSIVE"
+              ]
+            },
+            "execution_status": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "rule_results": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "verdict",
+            "execution_status",
+            "rule_results"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "observation"
+        },
+        "event": {
+          "const": "received"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "delivery"
+        },
+        "reply_to": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "attempt_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "m_verdict": {
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "PASS",
+                        "FAIL",
+                        "PENDING",
+                        "INCONCLUSIVE"
+                      ]
+                    },
+                    {
+                      "const": "UNAVAILABLE"
+                    }
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "execution_status": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "delivery_eligible": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "attempt_id",
+            "m_verdict",
+            "execution_status",
+            "delivery_eligible",
+            "reasons"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "action"
+        },
+        "event": {
+          "const": "export"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "source": {
+          "const": "delivery"
+        },
+        "reply_to": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "attempt_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "status": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "published": {
+              "type": "boolean"
+            },
+            "destination": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "receipt_sha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "attempt_id",
+            "status",
+            "published",
+            "destination",
+            "receipt_sha256"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "observation"
+        },
+        "event": {
+          "const": "reconciliation"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "const": "reconciler"
+        },
+        "reply_to": {
+          "type": "null"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "report": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "report"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}

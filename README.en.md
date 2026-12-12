@@ -2,7 +2,7 @@
 
 Yanji checks an agent’s work against the requirements you agree on. See what passed, what failed, and what the evidence leaves open.
 
-[简体中文](README.md) · [Get started](docs/en/getting-started.md) · [Read a report](docs/en/reporting.md) · [Check delivery records](docs/en/reconcile.md) · [Inspect JSON](docs/en/records.md) · [Command guide](docs/en/product.md)
+[简体中文](README.md) · [Get started](docs/en/getting-started.md) · [Read a report](docs/en/reporting.md) · [Check delivery records](docs/en/reconcile.md) · [Inspect JSON](docs/en/records.md) · [Exchange JSON](docs/en/messages.md) · [Command guide](docs/en/product.md)
 
 [**Open the interactive diagram**](https://noctilumedev.github.io/test/#en1) · [Go to the full map](https://noctilumedev.github.io/test/#en9) · [All nine screenshots](#nine-screenshots) · [中文交互版](https://noctilumedev.github.io/test/#zh1)
 
@@ -40,6 +40,8 @@ The demo runs real SQLite checks. A script copies in the supplied fix, then Yanj
 Use `--lang en` for English help and reports. Most commands print JSON by default. Add `--human` for a report or `--human --details` to see each check. `explain` displays a saved report by default. It does not repeat the experiment.
 
 To inspect the export receipt, run `yanji records --input demo-run/delivery/receipt.json --lang en`. The [JSON view](docs/en/records.md) explains the fields and includes the original values.
+
+Connecting another agent or checker? Try [a request and reply](docs/en/messages.md). People and programs can use the same JSON to see what was checked, what the tool found and what’s missing.
 
 ## What the checks cover
 

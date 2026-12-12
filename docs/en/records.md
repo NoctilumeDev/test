@@ -1,8 +1,10 @@
 # Inspect a JSON record
 
-[简体中文](../zh-CN/records.md) · [Home](../../README.en.md) · [Read a report](reporting.md)
+[简体中文](../zh-CN/records.md) · [Home](../../README.en.md) · [Read a report](reporting.md) · [Exchange JSON](messages.md)
 
 **Does a passing receipt prove the files arrived?** The receipt lists the files prepared for export. To see what the destination holds now, [check the delivery records](reconcile.md).
+
+Use `records` to make a reading copy of an existing file (`yanji-record-view/1`). To send an assignment, receive a checker’s reply or match it to a specific request, use the [message format](messages.md) (`yanji-message/1`).
 
 After the [transfer demo](getting-started.md), inspect the summary and the receipt separately.
 
@@ -15,7 +17,7 @@ yanji records --input demo-run/delivery/receipt.json --lang en
 
 ## Where to look
 
-[Open a real JSON record](../../results/language-review/2026-12-12/en/e04-source.json) · [View the shared format](../record-view.schema.json) · [Compare the delivery report](../../results/language-review/2026-12-12/en/e04.txt)
+[Open a real JSON record](../../results/language-review/2026-12-12/en/e04-source.json) · [View the reading copy schema](../record-view.schema.json) · [Compare the delivery report](../../results/language-review/2026-12-12/en/e04.txt)
 
 The original verdict was **FAIL**. Why does that file show nine rules, while the delivery report lists six requirements? The contract has four transfer requirements and two experiment preconditions. Yanji also checks that the tool finished and that the request and attempt IDs match. Both reports show two failures. One transfer charged twice. Another kept the debit after the credit failed.
 
@@ -46,6 +48,7 @@ Yanji computes a SHA-256 digest of a file or a set of values. A later check comp
 | Task history | Each event in `events/` has a `previous_sha256` field | Compare that field with the preceding event's JSON. The first event has no predecessor. Sequence numbers apply to one task. |
 | Requirements and evidence | Task history, the request, receipt and file lists for each attempt | Check the version of the requirements, tools, program and evidence that the attempt used. |
 | Verdict sent and received | `source_sha256` and `received_sha256` in `DELIVERY_FINISHED` | Hash `source/acceptance-report.json` and `received.json` for the same delivery separately. Each has its own format. Then compare the verdicts inside them. |
+| Delivery messages | `message_sha256` in new `DELIVERY_FINISHED` events | Compare the hash of each message file’s exact bytes. The `sha256` inside each message covers [its encoded content](messages.md). The two hashes serve different purposes. |
 | Files actually delivered | Program digest in the verification request and export receipt | Give `reconcile --delivery` the original folder. It checks the files and directory listing under `artifact/` and checks the receipt separately. |
 
 Yanji serializes the contract and event JSON consistently before hashing. Key order and spacing do not matter there. For file digests, changing the spacing can change the bytes. Always check the original file. The output of `records` is a separate reading view.
