@@ -28,7 +28,7 @@ yanji --lang en --help
 
 `--input` reads the report you name. You can supply a separate `--contract` file to explain the checks if it matches that report. To check the underlying records for one attempt, use `yanji explain --lang en --attempt DIR --details`. Replace `DIR` with that attempt's directory. Neither option reruns the experiment.
 
-Help and reports default to Chinese. Use `--lang en` for English or `--lang zh` for Chinese. `explain` prints a readable report. Other commands return JSON by default. Add `--human` before or after the subcommand for a readable report and `--details` to expand it.
+Help and reports default to Chinese. Use `--lang en` for English or `--lang zh` for Chinese. `explain` prints a readable report. Other commands return JSON by default. For most commands, add `--human` for a text report and `--details` to expand it. `records` always prints [JSON with field descriptions](records.md).
 
 ## Run the checks yourself
 
@@ -74,7 +74,7 @@ When `verify` and `run` return a decision, 0 means the files qualify for export 
 
 ## Check what arrived
 
-The [reconciliation report](reconcile.md) compares the saved decisions for a task. Supply `--delivery release` to check the export directory too. For multiple exports, repeat `--delivery` for each directory. Without it the report covers only the task records. A report can flag an inconsistency, but it cannot approve a release, block delivery or rewrite a decision.
+The [reconciliation report](reconcile.md) compares the saved decisions for a task. Supply `--delivery release` to check the export directory too. For multiple exports, repeat `--delivery` for each directory. Without it the report covers only the task records. An exit code of 0 from `reconcile` means it produced a report. The report may still show discrepancies. A report can flag an inconsistency, but it cannot approve a release, block delivery or rewrite a decision.
 
 ## Agree on requirements
 
@@ -216,7 +216,7 @@ If a reading is missing, an operation timed out or the environment lacks a tool,
   "adapter": {
     "kind": "command",
     "pack": "/absolute/operator-owned/probe",
-    "argv": ["{python}", "-I", "{pack}/observe.py", "{candidate}", "{output}"],
+    "argv": ["{python}", "-I", "{pack}/observe.py", "{candidate}", "{output}", "{response}"],
     "timeout_seconds": 60
   }
 }
@@ -291,7 +291,7 @@ Other programs can change files after verification. `status` checks the workspac
 <details>
 <summary>Files saved for each attempt</summary>
 
-Yanji keeps the request, contract, tool information, candidate tree, raw files supplied by each checker, observations, M bundle, rule ledger, feedback and host receipt. Each checker determines what it records. A missing record can leave part of the process unknown.
+Each run keeps the request, contract, details of the tools and a complete copy of the program. You can also inspect the checker’s original files and observations, the inputs to M, each rule’s result, feedback and the receipt for that run. Yanji can only show what the checkers recorded. [Find the files for each step](reporting.md).
 
 On export, Yanji rebuilds the plan and full list of requirements from the saved contract, recomputes the result, checks the snapshot and writes the artifact and delivery receipt. The report keeps the M decision, diagnosis, task status and export status separate.
 

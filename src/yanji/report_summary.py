@@ -60,11 +60,13 @@ def check_counts(rows, coverage, zh):
         yield (f"{prefix} {len(rows)} 项，{passed} 项相符，{failed} 项不符，{unknown} 项尚未判断。" if zh else
                f"{prefix} ({len(rows)}) — {passed} matched, {failed} did not match, {unknown} unresolved.")
         if all(_dict(r.get("method")).get("hypothesis") for r in observations):
-            yield (f"其中 {len(observations)} 项是预测和实测结果不符。这些预测用来比较不同解释，不单独决定验收结果。"
-                   if zh else f"{len(observations)} predictions did not match the data. They help compare explanations and do not decide acceptance on their own.")
+            count = len(observations)
+            noun = "prediction" if count == 1 else "predictions"
+            yield (f"其中 {count} 项是预测和实测结果不符。这些预测用来比较不同解释，不单独决定验收结果。"
+                   if zh else f"{count} {noun} did not match the data. Predictions help compare explanations and do not decide acceptance on their own.")
         else:
             yield (f"其中 {len(observations)} 项只供观察，不单独决定验收结果。" if zh else
-                   f"Of those mismatches, {len(observations)} are observations that do not decide acceptance on their own.")
+                   f"Observations that differed from expectations: {len(observations)}. These alone do not decide acceptance.")
         hard = sum(r.get("status") == "FAIL" and _dict(r.get("rule_result", r)).get("severity") == "HARD" for r in rows)
         if hard:
             yield (f"另有 {hard} 项必须满足的要求未通过。" if zh else
@@ -74,7 +76,7 @@ def check_counts(rows, coverage, zh):
                f"{prefix} ({len(rows)}) — {passed} passed, {failed} failed, {unknown} unresolved.")
     if counted["ERROR"]:
         n = counted["ERROR"]
-        yield (f"尚未判断的项目中有 {n} 项检查出错。" if zh else f"Check errors account for {n} unresolved results.")
+        yield (f"尚未判断的项目中有 {n} 项检查出错。" if zh else f"Checks left unresolved by errors: {n}.")
 
 
 def _row_matches(row, path):
@@ -144,10 +146,11 @@ def readings(bound, zh, details):
             entries = "入账条数未记录" if trial.entries is None else f"入账 {trial.entries} 次"
             yield f"- {place}。请求送达 {trial.deliveries} 次，余额 {trial.balance}，{entries}。"
         else:
-            place = ("Round 1" if first else "Round 2") + (" baseline" if baseline else " intervention")
+            place = ("Round 1" if first else "Round 2") + (" baseline" if baseline else " test")
             entries = ("entry count unavailable" if trial.entries is None else
                        "1 entry" if trial.entries == 1 else f"{trial.entries} entries")
-            yield f"- {place}. Request deliveries {trial.deliveries}, balance {trial.balance}, {entries}."
+            times = "once" if trial.deliveries == 1 else f"{trial.deliveries} times"
+            yield f"- {place}. Request delivered {times}, balance {trial.balance}, {entries}."
         if details:
             yield f"  {trial.path}"
 

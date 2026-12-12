@@ -1,5 +1,7 @@
 # Yanji
 
+Yanji checks an agent’s work against the requirements you agree on. See what passed, what failed, and what the evidence leaves open.
+
 [简体中文](README.md) · [Get started](docs/en/getting-started.md) · [Read a report](docs/en/reporting.md) · [Check delivery records](docs/en/reconcile.md) · [Inspect JSON](docs/en/records.md) · [Command guide](docs/en/product.md)
 
 [**Open the interactive diagram**](https://noctilumedev.github.io/test/#en1) · [Go to the full map](https://noctilumedev.github.io/test/#en9) · [All nine screenshots](#nine-screenshots) · [中文交互版](https://noctilumedev.github.io/test/#zh1)
@@ -10,13 +12,15 @@
 
 **The payer requested a transfer of 125. The program debited 250.** In another test, the payer lost 125 and the recipient got nothing. Yanji found both problems in a local transfer example. After the fix, the same checks passed. [See the reports and records](results/language-review/2026-12-12/README.md).
 
-Yanji checks the files an agent delivers against requirements you agree on together. You decide what matters and which actions are allowed. The agent can write code and respond to failures. Check tools run experiments and record what happened. Yanji uses those records to judge each requirement and keeps the results of every attempt.
+You decide what matters and which actions to allow. The agent writes and revises the program. Checkers run the program and record what happened. Yanji uses those records to judge each requirement and keeps the results of every attempt.
 
 ## How to check an agent’s work
 
 Start at the AI in the center of the circles. The harness runs tools for the agent. In this design, the harness and sandbox send their own records directly to Yanji. You can hear the agent’s account, read both reports, or check the original records yourself.
 
 You can run checks locally, keep each result, export files, and [compare the delivery records](docs/en/reconcile.md). Reconciliation reports discrepancies. You decide how to respond.
+
+Two fault tests show why the distinction matters. In one, [a program failed its checks but was exported anyway](results/language-review/2026-12-12/en/e04.txt). In the other, [the program passed, but the files at the destination differed from the ones Yanji checked](results/language-review/2026-12-12/en/e13.txt).
 
 Your providers would need to supply protected tool and sandbox records. This release provides English and Chinese reports. It does not include a two-way language compiler.
 
@@ -49,7 +53,7 @@ The transfer tests start with 1,000 in the payer's account and 0 in the recipien
 
 The [experiment guide](docs/en/examples/index.md) covers the broken and fixed programs and the limits of each result. The experiments keep earlier failures, including cases where the checks once accepted a bad result.
 
-To investigate duplicate credits separately, run `yanji --lang en --human method-demo --output controlled-run` in a new directory. It compares one delivery with two and includes five cases where the experiment or its records go wrong. **A passed diagnosis means the evidence supports the explanation within that experiment. The example program still has the bug.**
+To investigate duplicate credits separately, run `yanji --lang en --human method-demo --output controlled-run` in a new directory. It compares one delivery with two and includes five cases where the experiment or its records go wrong. **The experiment confirms that repeated requests cause duplicate credits in this example. The bug is still there.**
 
 ## What you can rely on
 

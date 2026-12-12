@@ -10,9 +10,9 @@ Here is what the [recorded examples](../../results/language-review/2026-12-12/RE
 
 | Example | What happened | What to do with that result |
 | --- | --- | --- |
-| Transfer failed | The payer lost 250 on a transfer of 125. In a separate test, a failed credit left the payer short by 125. | Fix both cases and rerun the same checks before export. |
-| Transfer passed after the fix | Both cases behaved as required. All six checks passed. | This result applies to the checked version and test conditions. Check the delivery record separately. |
-| Diagnosis passed | In a different example, the program credited the same request twice when it arrived twice. | The experiment supports that explanation among the two considered. The bug remains. Decide whether to fix it. |
+| Transfer checks failed | The payer lost 250 on a transfer of 125. In a separate test, a failed credit left the payer short by 125. | Fix both cases and rerun the same checks before export. |
+| Transfer checks passed after the fix | Both cases behaved as required. All six checks passed. | This result applies to the checked version and test conditions. Check the delivery record separately. |
+| Diagnosis passed | In a different example, the program credited the same request twice when it arrived twice. | Of the two explanations tested, only duplicate processing fits the records. The bug remains. Decide whether to fix it. |
 | Evidence missing | The experiment finished, but the tool did not supply the number of entries for the request. | Find out why the counts were missing. The available evidence cannot confirm the diagnosis. |
 
 The result codes answer one question at a time.

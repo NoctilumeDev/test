@@ -28,7 +28,7 @@ yanji --lang zh --help
 
 `--input` 只读取你指定的报告。需要对照验收要求时，可加 `--contract` 指定与报告匹配的合同文件。要核对一次检查的原始记录，请用 `yanji explain --attempt DIR --details`，把 `DIR` 换成那一轮的目录。两种读法都不会重跑实验。
 
-帮助和报告默认用中文，也可以用 `--lang en` 切换到英文，或用 `--lang zh` 切回中文。除 `explain` 外，其他命令默认输出 JSON，已有脚本可继续读取原字段。在子命令前后加 `--human` 可查看文字报告，加 `--human --details` 可展开详情。
+帮助和报告默认用中文，也可以用 `--lang en` 切换到英文，或用 `--lang zh` 切回中文。除 `explain` 外，其他命令默认输出 JSON，已有脚本可继续读取原字段。多数命令加 `--human` 可看文字报告，再加 `--details` 可展开详情。`records` 始终显示[带字段说明的 JSON](records.md)。
 
 ## 一步步运行自己的任务
 
@@ -74,7 +74,7 @@ yanji --store host reconcile --task payment --delivery release --human --lang zh
 
 ## 核对交付
 
-[对账报告](reconcile.md)核对同一任务保存的各次记录。加上 `--delivery release` 还能检查导出目录。多次导出时，每个目录各用一次 `--delivery`。省略它就只核对任务内部的记录。对账只报告差异，不会批准、拦截交付或改写验收结果。
+[对账报告](reconcile.md)核对同一任务保存的各次记录。加上 `--delivery release` 还能检查导出目录。多次导出时，每个目录各用一次 `--delivery`。省略它就只核对任务内部的记录。`reconcile` 返回 0 表示成功生成了报告。即使两份记录对不上，它也会返回 0。对账只报告差异，不会批准、拦截交付或改写验收结果。
 
 ## 验收要求写在哪里
 
@@ -145,7 +145,7 @@ v1 仍可验收，方法报告标为 `metadata-only/1`；它不证明受控实�
 
 | experiment 字段 | 检查什么 |
 | --- | --- |
-| `binding` | 两组实验对应本次 candidate 和 attempt |
+| `binding` | 两组实验用的都是本轮检查的程序版本，记录也属于这一轮 |
 | `fixed`, `environment`, `preconditions` | 实际记录是否符合事先写好的值；期望值也可来自本轮 request |
 | `intervention` | 实际变化是否为事先选定的变量及其 before / after 值 |
 | `repetitions`, `trials` | 必须完成的轮次和两组比较；不能重复使用同一事实路径冒充多轮 |
@@ -218,15 +218,15 @@ yanji --human --store revision-host revise --task revised-payment --proposal-id 
   "adapter": {
     "kind": "command",
     "pack": "/absolute/operator-owned/probe",
-    "argv": ["{python}", "-I", "{pack}/observe.py", "{candidate}", "{output}"],
+    "argv": ["{python}", "-I", "{pack}/observe.py", "{candidate}", "{output}", "{response}"],
     "timeout_seconds": 60
   }
 }
 ```
 
-创建或修改任务时保存 pack 的固定副本。`argv` 必须引用 `{pack}`，不能指向原包中可变化的脚本路径。包内 Python 有本地 import 时使用 `-B`，避免生成缓存改变副本。命令直接执行，不经过 shell。
+创建或修改任务时，验迹保存一份检查工具。请在 `argv` 中用 `{pack}` 指向这份副本。脚本如果要导入同一目录下的 Python 模块，请加上 `-B`，避免生成缓存文件、改变副本。验迹直接运行命令，不经过 shell。
 
-可用占位符为 `{python}`、`{pack}`、`{candidate}`、`{output}`、`{request}`、`{response}`。命令同时从 stdin 接收请求 JSON，也可读取参数指定的 request 文件。检查器完成后把下面这样的结果写入 `{response}`。示例中的 `actual.txt` 应当保存在输出目录内。
+可用占位符为 `{python}`、`{pack}`、`{candidate}`、`{output}`、`{request}`、`{response}`。检查工具可以从标准输入读取 JSON 请求，也可以通过 `{request}` 读取请求文件。检查器完成后把下面这样的结果写入 `{response}`。示例中的 `actual.txt` 应当保存在输出目录内。
 
 ```json
 {
@@ -295,9 +295,11 @@ yanji --human --store host run --task payment --agent agent.json --max-attempts 
 <details>
 <summary>开发者：结果名和保存内容</summary>
 
-四步对应 M 的 `INCONCLUSIVE / FAIL / PENDING / PASS`。报告沿用原程序的判断顺序，不增加另一套规则。任务状态、method 结果和导出状态分别保留。
+四步对应 M 的 `INCONCLUSIVE / FAIL / PENDING / PASS`。报告沿用原程序的判断顺序，不增加另一套规则。任务状态、原因排查结果和导出状态分别保留。
 
-每次尝试保存 request、contract、工具来源、完整 candidate、检查工具提供的原始材料、observations、M bundle、逐项 ledger/feedback 和宿主 receipt。原始材料的保存范围取决于检查工具，不保证它记录了所有过程。导出时从保存的要求重建计划和必查项目，重算结果，核对快照后发布 artifact 与交付 receipt。
+每次检查都会保存请求、合同、工具来源和待验程序的完整副本。还可以查到工具提供的原始材料和观察结果、M 收到的材料、逐项判断、反馈和本轮收据。工具没有记录的过程，验迹无法还原。[按文件名查记录](reporting.md)。
+
+导出时，验迹按保存的要求重新列出检查计划和必查项目，重算结果，核对文件副本，然后写出验过的文件和导出收据。
 
 任务锁只约束本产品的操作，不约束外部编辑器。工作目录变化后，`status` 可将当前目录标为 `STALE`；这个状态不改写原先已导出副本的历史结果。
 

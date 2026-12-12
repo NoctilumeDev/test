@@ -1,5 +1,7 @@
 # 验迹
 
+验迹按你和 Agent 约定的要求检查程序。你可以直接看到哪些要求做到了、哪些没做到、还有哪些暂时判断不了。
+
 [English](README.en.md) · [开始使用](docs/zh-CN/getting-started.md) · [怎么看报告](docs/zh-CN/reporting.md) · [核对交付记录](docs/zh-CN/reconcile.md) · [查看 JSON](docs/zh-CN/records.md) · [使用说明](docs/zh-CN/product.md)
 
 [**打开交互版**](https://noctilumedev.github.io/test/#zh1) · [直接看总图](https://noctilumedev.github.io/test/#zh9) · [逐页看九张截图](#九张分步图) · [English](https://noctilumedev.github.io/test/#en1)
@@ -10,13 +12,15 @@
 
 **本来只转 125，付款方却少了 250。** 另一次测试里，付款方少了 125，收款方一分没收到。验迹在本机转账示例里发现了这两个问题。换上修复版，再按原来的要求检查，结果通过了。[查看实际报告和记录](results/language-review/2026-12-12/README.zh-CN.md)。
 
-你和 Agent 可以一起写清验收要求。你决定要做成什么、允许做什么。Agent 负责编写和修改程序。检查工具实际运行实验，记录发生了什么。验迹按事先约定的要求逐项判断，保留每次检查的结果。
+你和 Agent 可以一起写清验收要求。你决定要做成什么、允许做什么。Agent 负责编写和修改程序。检查工具运行程序，记录发生了什么。验迹按事先约定的要求逐项判断，保留每次检查的结果。
 
 ## 怎么核实 Agent 做了什么
 
 从左边最小的 AI 圆圈开始看。Harness 帮 Agent 调用工具。按图中的设计，Harness 和云端沙箱各自把记录直接交给验迹。你可以听 Agent 解释，分别看验收报告和对账报告，也可以自己查原件。
 
 你可以在本机运行检查、保留每次结果、导出文件和[核对交付记录](docs/zh-CN/reconcile.md)。对账只报告差异，由你决定怎么处理。
+
+看两次故障实验，区别就很清楚。一次是[验收没通过，程序却导出了](results/language-review/2026-12-12/zh/e04.txt)。另一次是[验收通过了，导出目录里的文件却跟验过的不同](results/language-review/2026-12-12/zh/e13.txt)。
 
 **还有哪些没做？** 工具调用和沙箱运行的独立记录需要厂商提供并保护。当前版本提供中英文报告，尚未实现双向语言编译器。
 
@@ -35,7 +39,7 @@ yanji --store demo-run/host reconcile --task demo --delivery demo-run/delivery -
 
 帮助和报告默认用中文，也可以指定 `--lang zh`。多数命令默认输出 JSON，加 `--human` 看报告，加 `--human --details` 看逐项结果。`explain` 默认显示已有报告，不重跑实验。
 
-自己查导出收据时，运行 `yanji records --input demo-run/delivery/receipt.json --lang zh`。[查看 JSON](docs/zh-CN/records.md) 时可以对照字段说明和原始内容。
+想看带字段说明的 JSON，运行 `yanji records --input demo-run/delivery/receipt.json --lang zh`。[查看 JSON](docs/zh-CN/records.md) 时可以对照字段说明和原始内容。
 
 ## 做过哪些实验
 

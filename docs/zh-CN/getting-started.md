@@ -33,6 +33,12 @@ yanji explain --lang zh --input demo-run/delivery/receipt.json
 
 收据列出了当时检查的文件。想知道导出目录里现在有什么，请直接查看 `demo-run/delivery/artifact`。想从报告查到当时的余额，见[怎么看报告](reporting.md)。
 
+想知道收据里的字段是什么意思，可以打开[带说明的 JSON](records.md)。`original` 里保留了原来的内容。
+
+```console
+yanji records --input demo-run/delivery/receipt.json --lang zh
+```
+
 ## 核对实际导出的文件
 
 ```console
@@ -48,12 +54,12 @@ yanji --lang zh --human method-demo --output controlled-run
 yanji explain --lang zh --input controlled-run/summary.json
 ```
 
-这个示例用另一个程序排查同一请求送达两次为什么会重复入账。正常实验的预期结果是“原因排查通过”。示例程序仍会重复入账。另有五种情况，演示实验条件不对或证据有问题时会发生什么。
+这个示例换了一个程序。对照实验表明，同一请求送达两次，程序就会入账两次。“原因排查通过”说明查清了原因。程序还没修好。另有五种情况，演示实验条件不对或证据有问题时会发生什么。
 
 ## 遇到问题时
 
 - 如果目录已存在，换个新的输出目录。后续命令里的目录名也要跟着换。
-- 如果看到的是 JSON，想改看报告，加上 `--human`。`explain` 默认就显示报告。
+- 想看文字报告，运行 `demo` 或 `reconcile` 时加上 `--human`。`explain` 默认显示报告。`records` 始终显示 JSON。
 - 看到 PENDING 时，先看缺了什么。实验可能已经跑完了。
 - 如果只想看已经跑出的结果，可以直接打开[实际报告](../../results/language-review/2026-12-12/README.zh-CN.md)，不用安装。
 

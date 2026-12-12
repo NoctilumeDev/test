@@ -42,8 +42,7 @@ MESSAGES = {
     "no_delivery": ("这份记录没有说明是否已交付。", "Delivery: the actual outcome is not recorded here."),
     "receipt_scope": ("这份收据记录了导出前的检查结果。单凭收据无法确认文件是否已导出，也无法确认文件现在的内容。", "This receipt records the checks before export. It cannot confirm that export finished or what the files contain now."),
     "diagnosis": ("这次验收的是原因排查。排查通过不等于程序已修好。", "This is a diagnosis result. A completed diagnosis does not mean the program is fixed."),
-    "repair_unknown": ("修复情况：没有完成修复的记录。", "Repair: no completed repair is recorded."),
-    "diagnosis_row": ("- 排查结果：{status}。{scope} [{id}]", "- Diagnosis {id}: {status}; scope: {scope}"),
+    "diagnosis_row": ("- 排查结果：{status}。{scope} [{id}]", "- Diagnosis {id} — {status}. Scope: {scope}"),
     "missing_evidence": ("缺少的检查材料：{value}", "Missing check evidence: {value}"),
     "mixed_result": ("需要核对：总结果为 PASS，但下列项目仍有未通过、出错或未能判断的记录。", "Needs review: the overall result is PASS, but some checks below failed, errored, or were not evaluated."),
     "rules": ("各项要求与实际记录：", "Requirements and recorded values:"),
@@ -106,7 +105,6 @@ MESSAGES = {
     "error_file": ("未能读取或写入指定位置。请核对路径、文件是否存在以及访问权限。", "Couldn't read or write the requested location. Check the path, whether the file exists, and access permissions."),
     "error_json": ("文件未能按 UTF-8 JSON 读取。请检查文件格式和编码。", "Couldn't read this file as UTF-8 JSON. Check its format and encoding."),
     "error_other": ("操作未完成。请核对输入并查看技术详情；用法见 yanji --help。", "The operation did not complete. Check the inputs and technical details. Run yanji --help for usage."),
-    "error_effects": ("不能仅凭报错认定没有产生文件或其他结果。", "An error does not prove that no files or other effects were produced."),
     "technical": ("技术详情：{value}", "Technical details: {value}"),
 }
 VERDICTS = {
@@ -120,6 +118,8 @@ STATES = {
     "PASS": ("通过", "passed"), "FAIL": ("未通过", "failed"),
     "NOT_EVALUATED": ("未能判断", "not evaluated"), "ERROR": ("检查出错", "check error"),
     "PENDING": ("暂时不能确认是否通过", "not enough evidence to confirm a pass"),
+    "INCONCLUSIVE": ("无法判断", "inconclusive"), "UNAVAILABLE": ("没有可用结果", "unavailable"),
+    "INTERRUPTED": ("已中断", "interrupted"),
     "COMPLETED": ("已执行完毕", "completed"), "PLANNED": ("尚未执行", "not run"),
     "ABORTED": ("已中断", "interrupted"), "SUPPORTED": ("现有材料支持这个解释", "supported by the recorded evidence"),
     "REFUTED": ("现有记录与这个解释不符", "refuted by the recorded evidence"),
@@ -132,7 +132,7 @@ STATES = {
     "STALE": ("旧结果已不能用于当前工作目录", "previous result is stale for the current workspace"),
     "NEEDS_REPAIR": ("需要修正后重新检查", "changes and another check are needed"),
     "NEEDS_INPUT": ("等待回答问题", "waiting for answers"), "BLOCKED": ("当前无法继续", "cannot continue"),
-    "VERIFIED": ("本次检查通过，尚不等于已交付", "checks passed; this does not establish delivery"),
+    "VERIFIED": ("检查通过，是否交付还要另查", "checks passed. Check delivery separately"),
     "BUDGET_EXHAUSTED": ("本次尝试次数已用完", "attempt limit reached"),
     "CONTRACT_CHANGED": ("任务要求已变化", "task requirements changed"),
 }
@@ -440,6 +440,7 @@ def render_error(value, *, language="zh"):
     key = "error_abort" if error == "ABORTED" else "error_file" if error in {"FileNotFoundError", "PermissionError", "IsADirectoryError"} else "error_json" if error in {"JSONDecodeError", "UnicodeDecodeError"} else "error_other"
     detail = str(value.get("detail", ""))
     known = [
+        (("Task ID must be",), ("任务编号须为 1 到 64 个字符，只能用英文字母、数字、下划线或连字符。", "Use 1 to 64 characters for the task ID. Only English letters, digits, underscores and hyphens are allowed.")),
         (("Could not safely read this JSON record",), ("无法读取这份 JSON。请检查文件路径、格式、重复字段和权限。", "Cannot read this JSON. Check the path, format, duplicate keys and file permissions.")),
         (("Task records not found",), ("找不到任务记录。请核对任务编号和保存目录。", "No task records found. Check the task ID and store.")),
         (("Path does not exist: ",), ("找不到指定的文件或目录。请检查路径是否正确。", "The file or directory was not found. Check the path.")),
@@ -475,13 +476,24 @@ def render_report(value, *, source=None, contract=None, language="zh", details=F
     view = _View(language, details)
     if not isinstance(value, dict):
         raise ValueError(choose(("记录必须是 JSON 对象。", "The record must be a JSON object."), language))
-    if "error" in value:
+    if value.get("schema_version") == "yanji-reconciliation/1":
+        from .reconciliation_text import render_reconciliation
+        try:
+            view.lines.append(render_reconciliation(value, language, details, saved=True))
+        except (KeyError, TypeError, AttributeError) as exc:
+            raise ValueError(choose(("对账报告缺少字段或格式有误。请核对原文件。",
+                                     "The reconciliation report is incomplete or malformed. Check the original file."), language)) from exc
+        if source is not None:
+            view.add("source", value=source)
+        return "\n".join(view.lines)
+    delivery_trace = all(key in value for key in ("delivery_id", "task_id", "destination"))
+    if "error" in value and not delivery_trace:
         view.lines.append(render_error(value, language=language))
         if source is not None:
             view.add("source", value=source)
         return "\n".join(view.lines)
     attempts = _objects(value.get("attempts"))
-    known = _is_contract(value) or attempts or any(key in value for key in (
+    known = _is_contract(value) or attempts or delivery_trace or any(key in value for key in (
         "m_verdict", "verdict", "status", "results", "broken", "repaired", "delivery", "receipt", "feedback",
         "root", "workspace", "path", "proposal_id", "execution_status", "delivery_eligible", "scope", "goal"))
     if not known:
@@ -512,7 +524,21 @@ def render_report(value, *, source=None, contract=None, language="zh", details=F
     rows = _objects(value.get("ledger")) or _objects(value.get("rule_results"))
     coverage = bound.result["coverage"] if bound else value.get("coverage")
     highlights = transfer_results(bound, rows, zh) if bound else {}
-    if verdict is not None:
+    if delivery_trace and "published" in value:
+        if value["published"] is True:
+            view.lines.append("交付记录显示文件已导出。" if zh else "Delivery recorded an export.")
+        else:
+            view.lines.append("交付记录未确认文件已导出。" if zh else "Delivery did not confirm an export.")
+        if "error" in value:
+            view.lines.append(render_error(value, language=language))
+    elif delivery_trace and "m_verdict" in value:
+        received = view.state(verdict) if isinstance(verdict, str) else view.t("unknown")
+        view.lines.append(f"交付系统收到的结果是{received}。请另查验迹发出的结果。" if zh else
+                          f"The delivery system received this result: {received}. Check Yanji's original result separately.")
+    elif delivery_trace:
+        view.lines.append("有人请求导出文件。是否导出还要另查。" if zh else
+                          "An export was requested. Check the outcome to see whether it finished.")
+    elif verdict is not None:
         title = headline(verdict, diagnosis_task, zh)
         if title:
             view.lines.append(title)
@@ -583,7 +609,7 @@ def render_report(value, *, source=None, contract=None, language="zh", details=F
     if "created_at" in request and not rows:
         view.add("record_time", field="request.created_at", value=request["created_at"])
     candidate = value.get("candidate") if isinstance(value.get("candidate"), dict) else {}
-    identifiers = {key: value.get(key, request.get(key)) for key in ("task_id", "attempt_id", "run_id", "acceptance_id")}
+    identifiers = {key: value.get(key, request.get(key)) for key in ("task_id", "attempt_id", "run_id", "acceptance_id", "delivery_id")}
     identifiers["candidate_sha256"] = value.get("candidate_sha256", request.get("candidate_sha256", candidate.get("sha256")))
     if details:
         for field in ("contract_sha256", "tools_sha256"):
@@ -656,7 +682,6 @@ def render_report(value, *, source=None, contract=None, language="zh", details=F
     if diagnosis_task and not _is_contract(value):
         if not method_summary and verdict is None:
             view.add("diagnosis")
-        view.add("repair_unknown")
         for diagnosis in diagnoses:
             view.add("diagnosis_row", id=diagnosis.get("id", view.t("unknown")), status=view.state(diagnosis.get("status", "UNKNOWN")), scope=view.text(diagnosis.get("scope", view.t("unknown"))))
             for hypothesis in _objects(diagnosis.get("hypotheses")):
@@ -737,7 +762,8 @@ def render_report(value, *, source=None, contract=None, language="zh", details=F
         if coverage.get("unresolved"):
             unresolved = coverage["unresolved"]
             if grouped_count and isinstance(unresolved, list) and all(item in visible_ids for item in unresolved):
-                view.add("unresolved_count", count=len(unresolved))
+                if len(unresolved) != grouped_count:
+                    view.add("unresolved_count", count=len(unresolved))
             else:
                 view.add("unresolved", value="; ".join(map(str, unresolved)) if isinstance(unresolved, list) else view.value(unresolved))
     facts = value.get("facts")
@@ -754,11 +780,7 @@ def render_report(value, *, source=None, contract=None, language="zh", details=F
         for field in ("assumptions", "exclusions"):
             if isinstance(context.get(field), list) and context[field]:
                 items = [view.text(item) for item in context[field]]
-                if bound and not details and zh and len(items) > 1:
-                    view.add(field, value="，".join(items))
-                else:
-                    prefix = "\n  • " if language == "zh" and len(items) > 1 else ""
-                    view.add(field, value=prefix + view.join_items(items))
+                view.add(field, value=items[0] if len(items) == 1 else "\n  • " + "\n  • ".join(items))
     for limitation in method.get("limitations", []) if isinstance(method.get("limitations"), list) else []:
         view.add("limitation", value=view.text(limitation))
     if rows:

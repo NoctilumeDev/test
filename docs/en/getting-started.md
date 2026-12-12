@@ -33,6 +33,12 @@ yanji explain --lang en --input demo-run/delivery/receipt.json
 
 The receipt identifies the checked files. To see what is currently at the destination, inspect `demo-run/delivery/artifact`. See [Read a report](reporting.md) to trace a finding back to the recorded balances.
 
+To look up a field in the receipt, open the [annotated JSON](records.md). The original values appear under `original`.
+
+```console
+yanji records --input demo-run/delivery/receipt.json --lang en
+```
+
 ## Compare the export with the records
 
 ```console
@@ -48,12 +54,12 @@ yanji --lang en --human method-demo --output controlled-run
 yanji explain --lang en --input controlled-run/summary.json
 ```
 
-This example uses a different program. It checks why repeated requests lead to duplicate credits. The expected result for the main experiment is a passed diagnosis. The program still credits a duplicate request twice. Five additional cases show what happens when the evidence or experiment has a problem.
+This example uses a different program. The main experiment shows that sending the same request twice causes two credits. The diagnosis passes, but the bug remains. Five additional cases show what happens when the evidence or experiment has a problem.
 
 ## If you get stuck
 
 - If a directory already exists, choose a new output name. Use that name in subsequent commands.
-- If a command prints JSON when you want a report, add `--human`. The `explain` command already opens a report.
+- For a text report, add `--human` to `demo` or `reconcile`. `explain` opens a report by default. `records` always shows JSON.
 - If you see PENDING, check what is missing. The experiment may already have finished.
 - If you only want to read an existing run, open the [recorded examples](../../results/language-review/2026-12-12/README.md). No installation is required.
 
