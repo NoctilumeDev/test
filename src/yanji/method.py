@@ -1,7 +1,7 @@
-"""Compile preregistered experiments and bounded claims into the existing M plan.
+"""Turn the agreed experiments and claims into checks for the existing M engine.
 
-This module does not run a second verdict engine. Its reports classify the rule
-results returned by M; it never accepts an agent's ``controls_ok`` declaration.
+Reports use M's rule results. They do not run a second acceptance engine or
+accept an agent's ``controls_ok`` claim as proof that the experiment was valid.
 """
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ def _arm_operand(experiment: dict, trial: str, arm: str, path: str) -> dict:
 
 
 def validate_method(contract: dict) -> set[str]:
-    """Validate explicit v2 registration and return referenced check IDs."""
+    """Check the v2 experiment definitions and return the check IDs they use."""
     if contract["schema_version"] == 1:
         return set()
     check_ids = {check["id"] for check in contract["checks"]}
@@ -261,8 +261,8 @@ def compiled_obligations(contract: dict, request: dict) -> list[dict]:
         add(role, coordinates, _arm_operand(experiment, predicate["trial"], predicate["arm"], predicate["path"]),
             predicate["expected"], metadata, operator=operator, hard=claim is not None)
         if claim is None:
-            # Reflexivity requires the actual, independently valid value to
-            # exist without requiring every competing prediction to be true.
+            # Comparing a value with itself checks that a usable measurement
+            # exists. It does not require every competing prediction to be true.
             operand = _arm_operand(experiment, predicate["trial"], predicate["arm"], predicate["path"])
             add("measurement", [role, *coordinates], operand, operand, metadata)
 
@@ -287,7 +287,7 @@ def compiled_obligations(contract: dict, request: dict) -> list[dict]:
 
 
 def report(contract: dict, ledger: list[dict], decision: dict, check_completion: dict[str, bool]) -> dict:
-    """Project qualified conclusions from M rule results, never from raw claims."""
+    """Build the diagnosis report from M's checks, not the agent's claims."""
     integrity_valid = decision["verdict"] != "INCONCLUSIVE"
     result = {"protocol": "metadata-only/1" if contract["schema_version"] == 1 else "yanji-method/2",
               "experimental_qualification": False, "experiments": [], "diagnoses": [], "claims": [],

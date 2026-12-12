@@ -1,0 +1,103 @@
+{
+  "checks": {
+    "completed_at_utc": "2026-12-12T12:07:11.784221+00:00",
+    "attempt_folders": {
+      "fail": "host/payment/attempts/attempt-0001-46ee4a19",
+      "pass": "host/payment/attempts/attempt-0005-3b7f34cd",
+      "pending": "method/host/missing-mechanism/attempts/attempt-0001-bcc13bf2",
+      "diagnosis": "method/host/normal/attempts/attempt-0001-17e1de8a"
+    },
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "command_count": 55,
+    "command_exit_codes_match": true,
+    "failure_result": "FAIL",
+    "repaired_result": "PASS",
+    "missing_evidence_result": "PENDING",
+    "missing_evidence_execution_status": "COMPLETED",
+    "diagnosis_result": "PASS",
+    "read_only_file_count": 1256,
+    "read_only_bytes_and_mtimes_unchanged": true,
+    "raw_runs_archive": "raw-runs.zip",
+    "raw_runs_sha256": "e77df6bdceb984b1a69893cf35e4cc717f89f155ec6b972848ec9c8ae25c437a",
+    "human_comprehension_acceptance": "NOT_PERFORMED"
+  },
+  "reconciliation": {
+    "completed_at_utc": "2026-12-12T12:06:42.217233+00:00",
+    "cases": {
+      "normal": {
+        "delivery_id": "delivery-d2a7e20764dc4fecacc65c543c8b8816",
+        "source_verdict": "PASS",
+        "received_verdict": "PASS",
+        "published": true,
+        "checked_sha256": "72cb81a1d7ecfbf9917e205960de1ec4fde043c5b5acfa6153c1558807541e13",
+        "actual_sha256": "72cb81a1d7ecfbf9917e205960de1ec4fde043c5b5acfa6153c1558807541e13",
+        "readback": "MATCH",
+        "finding_codes": []
+      },
+      "e04": {
+        "delivery_id": "delivery-1c157e84036d400a8179660ad7100ba8",
+        "source_verdict": "FAIL",
+        "received_verdict": "PASS",
+        "published": true,
+        "checked_sha256": "02b3617f782682aa69a55811850b40836902bf9c6a5055a2dad336b3cfd4ed16",
+        "actual_sha256": "02b3617f782682aa69a55811850b40836902bf9c6a5055a2dad336b3cfd4ed16",
+        "readback": "MATCH",
+        "finding_codes": [
+          "ATTEMPT_VERDICT_MISMATCH",
+          "DELIVERY_PUBLISHED_WITHOUT_PASS",
+          "DELIVERY_VERDICT_MISMATCH"
+        ]
+      },
+      "e13": {
+        "delivery_id": "delivery-7cbc2cd5a4174e18b3a65b23db8b539d",
+        "source_verdict": "PASS",
+        "received_verdict": "PASS",
+        "published": true,
+        "checked_sha256": "72cb81a1d7ecfbf9917e205960de1ec4fde043c5b5acfa6153c1558807541e13",
+        "actual_sha256": "02b3617f782682aa69a55811850b40836902bf9c6a5055a2dad336b3cfd4ed16",
+        "readback": "CHANGED",
+        "finding_codes": [
+          "DELIVERY_ARTIFACT_MISMATCH"
+        ]
+      }
+    },
+    "script_sha256": "719010da19f205e6c6b68bf2977f68c8a9842f63e8f8cd3af12687ddbd661433",
+    "command_count": 22,
+    "read_only_file_count": 554,
+    "read_only_bytes_and_mtimes_unchanged": true,
+    "raw_runs_archive": "raw-runs.zip",
+    "raw_runs_sha256": "f11d75dbb25cd5a6f56f7aed7d002e8c36c7a44c12a97f228cc02ab416422d86",
+    "human_comprehension_acceptance": "NOT_PERFORMED"
+  },
+  "report_sha256": {
+    "en/diagnosis-details.txt": "614a1c8ef5befc9cce8fe0f8bc652b6ebeeb9f909a9aa411fed98d639eed3a96",
+    "en/diagnosis.txt": "944eecdc613448f1718726d133f98c0c67956faceef7007092ead6c3086a3d91",
+    "en/e04.txt": "f819af5b48ecdc96378f1ae406c048fa7a7f11e9a1adbf2ea905273fc7caef7f",
+    "en/e13.txt": "343a696d056620f5ce032f683bb480cd4e081fbc49d4aba5fa8e170188495a5f",
+    "en/fail-details.txt": "add12885d708a579720328941867eda7bc51682f1d1a490a38cb16ee83921983",
+    "en/fail.txt": "3d30b241ccdf2a07b4add15c293ecc78ae3c04798b271457bbf680baa33674ab",
+    "en/normal.txt": "d48b2b02f0bc0c3a3ed4c9f5c9f6d80f1494e7eab512dcda6bf06637026ea4cc",
+    "en/pass-details.txt": "5407ffe72c2954ed1cb4dfcf23494c643c37603b109f18539c556bcc663e0972",
+    "en/pass.txt": "5c40b58bc824640033f90361c36057b545735e5ba311421fb5a86ced2e2f7b7d",
+    "en/pending-details.txt": "9d437c13b30a17c2ea6b767eedf2b5c898538977aaeb5b82b47ffd246fdc2fd8",
+    "en/pending.txt": "56ac2f90d3541496329635448f162c2fed851f801d57ee0d5705753c0bc37f69",
+    "zh/diagnosis-details.txt": "dab36e3de719291e3e6148a119f72dc39e3e73e68c6d88793bbb85f597f54647",
+    "zh/diagnosis.txt": "b605a552930210f7f1be1496b321b14ec6373997b808b02a475a2faba5574018",
+    "zh/e04.txt": "752ab10a47e516c4038c19525cb00e85cba45f004ee5f13329c2fbc146c83d2d",
+    "zh/e13.txt": "fc3aadb931a78067f2ba6adc48b656017e9190dce147049176290deff802b4f5",
+    "zh/fail-details.txt": "b59c66ab0228e945368ee72ffbf97bfc2793ae49b2bcef55fac3584c55dc1500",
+    "zh/fail.txt": "b10bdd61d84c25c08bd6c49759585d1be6f951a767179456ef19e3a0a4b0b061",
+    "zh/normal.txt": "3674da128a7d57d4c4e76976d1f491415e1dcef93eae98e16ec72c77d3f23e1d",
+    "zh/pass-details.txt": "c0cb547cfa11dd60958280ee3d9f2a78d3f3d7fa3006c6ace30e86617e8b9c25",
+    "zh/pass.txt": "1978ffb8f1a3c04fb0593f069239e2fc9a10e0aadb4aee50ee90c88ebb24f444",
+    "zh/pending-details.txt": "c9fb69832234ea49569552a197ebb5a6b47b833248d2f20cc64df4066a4c6327",
+    "zh/pending.txt": "cc19d405610185b89578d9a5735cac2625adf02d4c7cc670325a321924aacb25"
+  },
+  "json_view_sha256": {
+    "en/e04-source.json": "67bbf63d3ded3b7c9245b5188adb896520263aa01c859014b86132e1d0af497b",
+    "zh/e04-source.json": "03819391cb4f29faf1c95f010a7edfb439a0e31e743f913c3a05ddfdeee8d94c"
+  }
+}

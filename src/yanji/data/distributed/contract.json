@@ -2,23 +2,23 @@
   "schema_version": 1,
   "id": "distributed-local-transfer",
   "version": 1,
-  "goal": "A bounded multi-process HTTP transfer experiment with independent durable service state",
-  "scope": "One host; two Python HTTP services bound only to 127.0.0.1; one SQLite database per service; a separately owned HTTP fault proxy; integer transfer of 125",
+  "goal": "检查两个各自保存账目的 HTTP 服务，在回应丢失和付款服务重启后是否仍只完成一笔转账。",
+  "scope": "一台主机；两个 Python HTTP 服务只监听 127.0.0.1，各用一个 SQLite 数据库；另起一个代理进程制造 HTTP 故障；转账金额为整数 125。",
   "assumptions": [
-    "The host and selected observer are trusted; fact validity is qualified by that observer."
+    "这组检查依赖运行它的主机和指定检查工具可靠；哪些读数可用于判断，由检查工具确定。"
   ],
   "exclusions": [
-    "production payment",
-    "multi-host network",
-    "network partition tolerance",
-    "all interleavings",
-    "automatic recovery without a caller retry",
-    "disk loss or physical crash durability",
-    "hostile candidate sandbox",
-    "general distributed-system correctness"
+    "未验证生产支付",
+    "未验证跨主机网络",
+    "未验证网络分区下的容错",
+    "未覆盖所有并发执行顺序",
+    "未验证调用方不重试时能否自动恢复",
+    "未验证磁盘损坏或机器掉电后的数据保存",
+    "不能隔离恶意待测程序",
+    "不证明所有分布式系统都正确"
   ],
   "controls": [
-    "Fresh pair of databases per scenario; independent before-state readback must show sender balance 1000, receiver balance 0, and empty transfer ledgers on both sides. Fixed transfer amount 125. Proxy drops the first response only after the receiver has returned and the observer independently reads committed receiver state. Crash case kills the sender process, restarts the same database, then explicitly retries the same business ID."
+    "每个场景使用两个新数据库。转账前，检查工具直接读取数据库，确认付款方余额 1000、收款方余额 0，双方流水均为空；转账金额固定为 125。代理只在收到收款方回应后丢弃第一次回应，检查工具还要在重试前直接读到已入账的数据库。重启场景先终止付款服务，再用原数据库重启，并明确重试同一业务号。"
   ],
   "open_questions": [],
   "artifact": {
@@ -37,7 +37,7 @@
     {
       "id": "normal-closed-loop",
       "kind": "closure",
-      "statement": "Sender debit, receiver credit and sender settlement must agree on one business ID and amount; retries and sender process restart must not duplicate either durable effect. The caller must receive HTTP 200 on the normal first request or the final retry; a final business error is a failed property, not missing evidence.",
+      "statement": "正常转账必须成功返回 HTTP 200，付款方扣款、收款方入账和付款方确认完成都对应同一业务号与金额，且只发生一次。",
       "left": {
         "check": "domain",
         "path": "/facts/normal_closed_loop"
@@ -48,7 +48,7 @@
     {
       "id": "lost-response-idempotent",
       "kind": "invariant",
-      "statement": "Require lost_response_idempotent",
+      "statement": "收款成功后，即使回应丢失，重试也不能再收一次钱或再扣一次钱，最后必须成功确认这笔转账。",
       "left": {
         "check": "domain",
         "path": "/facts/lost_response_idempotent"
@@ -59,7 +59,7 @@
     {
       "id": "crash-restart-closed-loop",
       "kind": "invariant",
-      "statement": "Require crash_restart_closed_loop",
+      "statement": "回应丢失后，即使付款服务被终止再重启，调用方重试也只能完成原来那笔转账，不能重复扣款或收款。",
       "left": {
         "check": "domain",
         "path": "/facts/crash_restart_closed_loop"

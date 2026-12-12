@@ -1,0 +1,18 @@
+The files in the export differ from the files checked.
+Task demo · Local records
+Report generated at 2026-12-12T12:06:41.181254+00:00
+Last read at 2026-12-12T12:06:41.181254+00:00. Last event #9 was recorded at 2026-12-12T12:06:28.369765+00:00.
+
+Check 1 · Yanji reported PASS. The task runner recorded PASS.
+Of 6 checks, 6 passed, 0 failed and 0 are unresolved.
+
+Delivery 1 · exported. files differ from the checked version.
+Before export, Yanji reported PASS. Delivery received PASS.
+
+What to check
+- The exported program differs from the version checked.
+The records do not explain why. Check the originals before deciding what to do.
+
+This review covers local records and the export folders you selected. It cannot verify provider activity, who approved an action, or whether one account rewrote all records.
+Yanji 0.4.0 · This report cannot approve or block delivery.
+Use --details to locate the original records.

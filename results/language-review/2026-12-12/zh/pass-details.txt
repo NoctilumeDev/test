@@ -1,0 +1,41 @@
+验收通过（PASS）
+1. 同一笔转账重复提交，只扣了 125，收款方收到 125，留下 1 条流水。
+2. 收款失败后，双方余额和转账前一样，没有留下转账流水。
+原定 6 项，6 项通过，0 项未通过，0 项尚未判断。
+- 重复提交。付款方 1000 → 875，收款方 0 → 125，1 条流水。
+  payment-concurrent  ·  checks/domain/concurrent/snapshot.json
+- 收款故障测试。付款方 1000 → 1000，收款方 0 → 0，0 条流水。
+  payment-rollback  ·  checks/domain/rollback/snapshot.json
+- 正常转账。付款方 1000 → 875，收款方 0 → 125，1 条流水。
+  payment-normal  ·  checks/domain/normal/snapshot.json
+- 丢失确认后重试。付款方 1000 → 875，收款方 0 → 125，1 条流水。
+  payment-lost_ack  ·  checks/domain/lost_ack/snapshot.json
+本次要做什么：检查本机 SQLite 转账在重复调用和故障时是否记账正确；这不是生产支付系统。
+检查范围：一台主机、SQLite 数据库和两个 Python 进程；余额用整数表示，每次转账 125。
+任务和版本：task_id=payment; attempt_id=attempt-0005-3b7f34cd; candidate_sha256=72cb81a1d7ecfbf9917e205960de1ec4fde043c5b5acfa6153c1558807541e13; contract_sha256=7794d020bbae6722f2ace5e4f552bdbed5be2f26379a7fd5a1026bfbe60f189b; tools_sha256=ad9aaa5be6b2458d29cdafa1668ea1998980e46d990ca802e1cf110512acfb86
+检查进度：已执行完毕 (COMPLETED)
+这份记录没有说明是否已交付。
+- 必需材料齐全，决定本次验收结果的检查已通过。 [ACCEPTANCE_PASS]
+各项要求与实际记录：
+- 正常转账后，付款方扣款 125、收款方入账 125，同一业务号只留一条正确流水，数据库检查正常。 [normal-payment-consistent]：通过 (PASS) [severity=HARD]。实际记录｜正常转账后的金额与记录一致 [/facts/normal_payment_consistent]：是（true）。要求｜是（true）
+- 两个调用同时处理同一业务号时，仍然只能扣款和入账各一次，并只留一条正确流水。 [concurrent-idempotent]：通过 (PASS) [severity=HARD]。实际记录｜并发重复请求只处理一次 [/facts/concurrent_idempotent]：是（true）。要求｜是（true）
+- 第一次转账成功后，即使调用方没有收到确认，再试一次也不能重复扣款或入账。 [lost-ack-retry-idempotent]：通过 (PASS) [severity=HARD]。实际记录｜响应丢失后重试不重复入账 [/facts/lost_ack_retry_idempotent]：是（true）。要求｜是（true）
+- 收款更新失败时，整笔转账都要撤回：双方余额恢复原样，没有转账流水，数据库检查正常。 [rollback-atomic]：通过 (PASS) [severity=HARD]。实际记录｜失败时整笔操作回滚 [/facts/rollback_atomic]：是（true）。要求｜是（true）
+- 检查工具确实等到了两个调用都准备就绪，再让它们一起继续转账。 [pre-concurrency-overlapped]：通过 (PASS)。实际记录｜两个进程都已就绪且仍在运行 [/facts/concurrency_overlapped]：是（true）。要求｜是（true）
+- 检查工具确实观察到了预先设置的收款更新故障。 [pre-rollback-fault-observed]：通过 (PASS)。实际记录｜确实触发了用于检查回滚的故障 [/facts/rollback_fault_observed]：是（true）。要求｜是（true）
+共 6 项检查，已有 6 项得出结果。这个数字也包括未通过的检查。
+检查前提：这组检查依赖运行它的主机和指定检查工具可靠；哪些读数可用于判断，由检查工具确定。
+本次检查的限制：
+  • 未接入真实支付机构
+  • 未验证生产环境中的分布式支付
+  • 未覆盖所有执行先后顺序
+  • 不能隔离任意恶意程序
+  • 未测量能减少多少人工工作
+限制：本记录中的实验条件只是文字说明，不能据此认定已经完成对照实验或原因排查。
+任务 payment  ·  检查轮次 attempt-0005-3b7f34cd
+程序版本 72cb81a1d7ec…  ·  要求版本 1
+原验收报告生成时间  2026-12-12T12:06:30.926000Z
+检查请求时间  2026-12-12T12:06:29.640554Z
+原始文件可在本轮目录中查看。验收结果见 acceptance/acceptance-report.json，检查记录见 observations.json，程序见 candidate/。
+详细记录：host\payment\attempts\attempt-0005-3b7f34cd
+本说明只读记录，没有重新运行实验。

@@ -1,7 +1,7 @@
-"""A small host gate around the unmodified M acceptance API.
+"""Run experiments and check their results with the unchanged M engine.
 
-The host, observer and retained receipt are trusted. Hashes bind artifacts;
-they do not authenticate a hostile process that can rewrite the entire host.
+This code trusts the host, checking tools, and saved receipt. Hashes can reveal
+changed files, but cannot protect against a process that can rewrite them all.
 """
 from __future__ import annotations
 
@@ -120,7 +120,7 @@ def make_plan(contract: dict, request: dict) -> dict:
 
 
 def projected_facts(observation: dict, domain: str = "ledger") -> dict:
-    """A missing/unfinished experiment is not a false domain proposition."""
+    """Missing or unfinished measurements cannot be treated as observed failures."""
     facts = dict(observation["facts"])
     if domain != "ledger" and not isinstance(observation.get("fact_validity"), dict):
         raise ValueError("Non-ledger observations require an explicit fact_validity map")
@@ -223,10 +223,10 @@ def run(candidate: Path, contract_path: Path, output: Path) -> dict:
 
 
 def check(candidate: Path, contract_path: Path, output: Path) -> dict:
-    """Re-evaluate M and artifact identity at the point of delivery/readback.
+    """Rerun M and check that the code, tools, contract, and evidence still match.
 
-    The receipt is a trusted host record, not a cryptographic signature. This
-    function grants a point-in-time local eligibility result, not deployment.
+    The receipt comes from the trusted host and is not signed. The result says
+    whether this local copy can be delivered now; this function does not deploy it.
     """
     reasons = []
     verdict = "UNAVAILABLE"

@@ -1,4 +1,4 @@
-"""Closed v1/v2 contracts; frozen obligations and method rules own the denominator."""
+"""Validate v1/v2 contracts and keep the agreed checks fixed for each run."""
 from __future__ import annotations
 
 import copy
@@ -19,7 +19,7 @@ FIELDS = {"schema_version", "id", "version", "goal", "scope", "assumptions", "ex
 
 
 class ContractError(ValueError):
-    """The contract or its frozen request cannot authorize this evaluation."""
+    """The contract or saved request cannot be used for this check."""
 
 
 def _object(value: Any, fields: set[str], label: str) -> None:
@@ -69,11 +69,11 @@ def _operand(value: Any, check_ids: set[str], label: str) -> str:
 
 
 def validate_contract(contract: dict) -> dict:
-    """Validate without changing meaning; return an independent copy.
+    """Check the contract's format and return a separate copy.
 
-    Draft open questions are allowed here. make_plan/evaluate refuse execution
-    until they are resolved. This validates declared obligations, not their
-    sufficiency for every unstated intention or domain.
+    Drafts may have open questions; make_plan/evaluate require answers first.
+    This checks the written requirements. It cannot find every requirement the
+    author left out.
     """
     if not isinstance(contract, dict) or type(contract.get("schema_version")) is not int \
             or contract["schema_version"] not in (1, 2):

@@ -1,10 +1,9 @@
-"""Finite u8 IR optimization experiment through real GCC and native processes.
+"""Check an 8-bit optimizer by compiling and running a fixed set of test programs.
 
-The independent oracle interprets the original IR using Python integers modulo
-256. A trusted, bounded emitter lowers both original and candidate IR to C11.
-This does not prove GCC, a general compiler, or any input outside the frozen set.
-GCC's driver is hashed. Its installed cc1/as/ld, headers and runtime libraries
-remain trusted toolchain components; this is not full toolchain attestation.
+A separate Python interpreter computes the expected results with values wrapping
+at 256. We convert the original and optimized program descriptions (IR) to C11
+and compile them with GCC. Results apply only to the chosen programs and inputs.
+We hash the GCC driver; we still trust cc1/as/ld, headers, and runtime libraries.
 """
 from __future__ import annotations
 
@@ -20,8 +19,7 @@ import sys
 
 
 candidate_suffix = ".py"
-# Resolve the installed compiler on every platform; absence remains explicit in
-# identity() and prevents observation rather than relying on one machine's drive.
+# Find GCC on this machine. If it is missing, record that and skip execution.
 GCC = Path(shutil.which("gcc") or "/missing/gcc").resolve()
 INCREMENTS = (1, 2, 127, 128, 255)
 COMPILER_TIMEOUT_SECONDS = 30
@@ -81,7 +79,7 @@ def source_program() -> dict:
 
 
 def _oracle(node: dict, x: int) -> int:
-    """Original-IR semantics, independent of emitted C and candidate output."""
+    """Compute the original program's result without using generated C or optimizer output."""
     op = node["op"]
     if op == "x":
         return x

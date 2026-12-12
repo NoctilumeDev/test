@@ -1,7 +1,7 @@
-"""Bounded real HTTP/multi-process observations; no candidate-reported verdicts.
+"""Run two HTTP services and read their databases to check transfer behavior.
 
-The receiver database is the authority for money received. The independent
-proxy creates a real dropped TCP response only after forwarding to the receiver.
+Use the receiver's database to check money received. A separate proxy forwards
+the request and then drops the TCP response to test retries after a lost reply.
 """
 from __future__ import annotations
 
@@ -214,11 +214,11 @@ def _initial_state_valid(snapshot: dict) -> bool:
 
 
 def _checkpoint_consistent(snapshot: dict, business_id: str) -> bool:
-    """Check each retained checkpoint, not just a repaired final projection.
+    """Check every saved checkpoint, including failures hidden by a later repair.
 
-    Pending sender debit may precede credit. A captured duplicate durable effect
-    cannot become valid because a later retry compensates or deletes its row.
-    This does not claim observation of every instant between checkpoints.
+    The sender may be debited before the receiver is credited. A recorded double
+    credit still fails even if a retry later reverses it or deletes the extra row.
+    We only know what happened at the recorded checkpoints, not between them.
     """
     sender, receiver = snapshot["sender"], snapshot["receiver"]
     sent, received = sender["transfers"], receiver["transfers"]

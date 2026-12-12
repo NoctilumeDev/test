@@ -1,4 +1,4 @@
-"""Byte-bound directory snapshots for a trusted local acceptance host."""
+"""Copy directories and check their files, paths, and permissions for changes."""
 from __future__ import annotations
 
 import hashlib
@@ -16,7 +16,7 @@ class ArtifactError(ValueError):
 
 
 def checked_path(path: Path, *, exists: bool = True) -> Path:
-    """Reject linked ancestors, then canonicalize existing filesystem coordinates."""
+    """Reject links in the path, then resolve aliases to the same location."""
     absolute = Path(os.path.abspath(os.fspath(path)))
     for part in reversed((absolute, *absolute.parents)):
         try:
@@ -110,7 +110,7 @@ def _scan(source: Path) -> tuple[dict, list[str], dict[str, int]]:
 
 
 def tree_identity(source: Path) -> dict:
-    """Bind bytes, paths, empty directories and file modes, never absolute root."""
+    """Hash files, relative paths, empty directories, and modes; omit the root path."""
     return _scan(source)[0]
 
 

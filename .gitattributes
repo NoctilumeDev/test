@@ -5,4 +5,5 @@ LICENSE -text
 *.sqlite -text
 *.db -text
 results/method-controls/*.log -text
+results/language-review/2026-12-12/*/*.txt -text whitespace=cr-at-eol
 

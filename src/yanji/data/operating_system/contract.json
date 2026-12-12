@@ -2,21 +2,21 @@
   "schema_version": 1,
   "id": "linux-memory-api",
   "version": 1,
-  "goal": "Check a candidate C memory wrapper against actual Linux mmap, fork and mprotect behavior",
-  "scope": "One recorded Linux kernel and GCC toolchain; one page; one forked writer; private mapping and read-only protection",
+  "goal": "用真实 Linux 内核检查一小段 C 内存封装代码，确认 mmap、fork 和 mprotect 的实际行为符合要求。",
+  "scope": "只检查记录中的一个 Linux 内核和一套 GCC；使用一页内存、一个写入的子进程，检查私有映射和只读保护。",
   "assumptions": [
-    "The host and selected observer are trusted; fact validity is qualified by that observer."
+    "这组检查依赖运行它的主机和指定检查工具可靠；哪些读数可用于判断，由检查工具确定。"
   ],
   "exclusions": [
-    "whole operating-system verification",
-    "MiniLinux kernel verification",
-    "kernel implementation correctness",
-    "all architectures or schedules",
-    "malicious native candidate containment",
-    "measured reduction of human work"
+    "不证明整个操作系统正确",
+    "未验证 MiniLinux 内核",
+    "不证明内核实现没有错误",
+    "未覆盖所有硬件架构或执行顺序",
+    "不能隔离恶意本机程序",
+    "未测量能减少多少人工工作"
   ],
   "controls": [
-    "Fixed trusted probe, initial byte 17, child byte 99, page size from sysconf, finite process deadlines, no core dump; candidate alone changes"
+    "固定可信检查程序，初始字节为 17，子进程写入 99；页大小由 sysconf 读取，进程有超时限制，不生成 core dump；只改变待测代码。"
   ],
   "open_questions": [],
   "artifact": {
@@ -35,7 +35,7 @@
     {
       "id": "writable-page-operates",
       "kind": "closure",
-      "statement": "Compile the exact candidate with a separate observer, perform real page accesses and fork, read parent memory and kernel wait status, pass evidence to M, repair and rerun",
+      "statement": "可写内存页必须能写入并读回 23，随后成功释放映射。",
       "left": {
         "check": "domain",
         "path": "/facts/writable_page_operates"
@@ -46,7 +46,7 @@
     {
       "id": "fork-preserves-parent-page",
       "kind": "invariant",
-      "statement": "Require fork_preserves_parent_page",
+      "statement": "子进程在私有内存页写入并读到 99 后正常退出；父进程的值仍为 17，随后成功释放映射。",
       "left": {
         "check": "domain",
         "path": "/facts/fork_preserves_parent_page"
@@ -57,7 +57,7 @@
     {
       "id": "readonly-write-traps",
       "kind": "invariant",
-      "statement": "Require readonly_write_traps",
+      "statement": "只读页仍可读到 17；子进程真正尝试写入时必须收到 SIGSEGV，不能执行写入后的标记，父进程的值仍为 17，随后成功释放映射。",
       "left": {
         "check": "domain",
         "path": "/facts/readonly_write_traps"
@@ -68,7 +68,7 @@
     {
       "id": "pre-linux-environment-available",
       "kind": "precondition",
-      "statement": "Observe linux_environment_available",
+      "statement": "当前确实有本实验所需的 Linux 环境和 GCC。",
       "left": {
         "check": "domain",
         "path": "/facts/linux_environment_available"
@@ -79,7 +79,7 @@
     {
       "id": "pre-probe-binary-built",
       "kind": "precondition",
-      "statement": "Observe probe_binary_built",
+      "statement": "待测代码和检查程序已经成功编译，生成的可执行文件确实存在。",
       "left": {
         "check": "domain",
         "path": "/facts/probe_binary_built"
@@ -90,7 +90,7 @@
     {
       "id": "pre-target-writes-reached",
       "kind": "precondition",
-      "statement": "Observe target_writes_reached",
+      "statement": "检查工具确实收到了子进程在两项实验中即将写入内存的标记。",
       "left": {
         "check": "domain",
         "path": "/facts/target_writes_reached"

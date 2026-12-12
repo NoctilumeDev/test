@@ -1,7 +1,7 @@
-"""Finite, real Linux memory behavior observations for a C API candidate.
+"""Test a C memory API on Linux by reading, writing, and protecting memory.
 
-The trusted C probe, not the candidate, drives memory accesses and reads kernel
-wait status. Unsupported environments produce incomplete evidence, never PASS.
+A separate trusted C program runs the accesses and reads child exit status from
+the kernel. If the environment cannot run the test, it cannot produce a PASS.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ DOMAIN_FACTS = ("writable_page_operates", "fork_preserves_parent_page", "readonl
 
 
 def support_files() -> dict[str, Path]:
-    """Package the sole canonical C observer and expose it for host binding."""
+    """Read the packaged C probe so the host can save the exact code it runs."""
     return {"operating_system_probe.c": PROBE_SOURCE}
 
 
@@ -43,7 +43,7 @@ def _write(path: Path, value: object) -> None:
 
 
 def identity() -> dict:
-    """Stable execution coordinates; Windows GCC is not a Linux substitute."""
+    """Identify the Linux test environment; a Windows compiler cannot run this test."""
     compiler = shutil.which("gcc") if sys.platform.startswith("linux") else None
     version = ""
     reason = ""
@@ -75,7 +75,7 @@ def identity() -> dict:
 
 
 def _terminate_group(process: subprocess.Popen, record: dict) -> None:
-    """Signal the owned group only while its direct child identity is held."""
+    """Signal the process group only while we still own its direct child."""
     record["group_cleanup_requested"] = True
     if process.poll() is not None:
         record["group_cleanup_skipped_leader_reaped"] = True

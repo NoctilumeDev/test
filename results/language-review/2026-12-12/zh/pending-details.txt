@@ -1,0 +1,126 @@
+原因排查（PENDING）。证据不够，暂时不能确认是否通过。
+这次验收的是原因排查。排查通过不等于程序已修好。
+原定 87 项，65 项相符，2 项不符，20 项尚未判断。
+其中 2 项是预测和实测结果不符。这些预测用来比较不同解释，不单独决定验收结果。
+- 第一轮对照组。请求送达 1 次，余额 7，入账条数未记录。
+  checks/sqlite/first_baseline.json
+- 第一轮实验组。请求送达 2 次，余额 14，入账条数未记录。
+  checks/sqlite/first_intervention.json
+- 第二轮对照组。请求送达 1 次，余额 7，入账条数未记录。
+  checks/sqlite/second_baseline.json
+- 第二轮实验组。请求送达 2 次，余额 14，入账条数未记录。
+  checks/sqlite/second_intervention.json
+本次要做什么：检查同一收款请求被重复送达时，为什么会重复入账；结论只限于本次实验。
+检查范围：同一个 SQLite 程序重复做两轮实验，每次金额为 7；只比较事先列出的两种解释。
+任务和版本：task_id=missing-mechanism; attempt_id=attempt-0001-bcc13bf2; candidate_sha256=a3f70261605928e2f86a665d96e99b673bf43bbad12ccda04d9af4eaee537ac8; contract_sha256=cb97add525840d93fe6c5fa91b3b4e1c7643d4c609fb3c1a1beecbd9cc707eb6; tools_sha256=b46fd7431ab1313782c73d4ea80c4e88d4ab8dbb9828151ee5ac2ba462cb60ec
+检查进度：已执行完毕 (COMPLETED)
+这份记录没有说明是否已交付。
+修复情况：没有完成修复的记录。
+- 排查结果：材料不足，尚不能判断 (UNKNOWN)。只检查这个程序：同一请求重复送达后，是否重复入账并留下对应的两条入账记录。 [double-credit]
+  - 材料不足，尚不能判断 (UNKNOWN) ｜ 这个程序每收到一次相同请求，就会再入账一次。
+  - 现有记录与这个解释不符 (REFUTED) ｜ 这个程序对同一请求只入账一次。
+- 证据不够，暂时不能确认是否通过。 [ACCEPTANCE_EVIDENCE_PENDING]
+各项要求与实际记录：
+- 第二轮重复通知后，读到的余额必须与数据库中的实际入账记录相符。 [ledger-consistency]：通过 (PASS) [severity=HARD]。实际记录｜金额与实际记录一致 [/facts/second_intervention/outcome/ledger_matches_rows]：是（true）。要求｜是（true）
+- 事先安排的四次运行都必须有实际观察记录。 [all-runs]：通过 (PASS) [severity=HARD]。实际记录｜实际观察到的执行次数 [/facts/run_count]：4。要求｜4
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：程序版本 [method-475cdc01d87aa4ec64cd874b920884e3cd81e87a]：通过 (PASS)。实际记录｜程序版本 [/facts/first_baseline/candidate_sha256]：a3f70261605928e2f86a665d96e99b673bf43bbad12ccda04d9af4eaee537ac8。要求｜a3f70261605928e2f86a665d96e99b673bf43bbad12ccda04d9af4eaee537ac8
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：检查轮次 [method-4586208620b8e02ac6520ac4f775df9ffcb0d2d9]：通过 (PASS)。实际记录｜检查轮次 [/facts/first_baseline/attempt_id]：attempt-0001-bcc13bf2。要求｜attempt-0001-bcc13bf2
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：金额 [method-53b514dd5ed95e453072f93e18a45650d668fa5d]：通过 (PASS)。实际记录｜金额 [/facts/first_baseline/input/amount]：7。要求｜7
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：币种 [method-a8b1b391212df8cdf8c6fa57b7feac40db81a426]：通过 (PASS)。实际记录｜币种 [/facts/first_baseline/input/currency]：CNY。要求｜CNY
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：初始余额 [method-9bf64dfae31d0aa2e6cf3a118c63c472abcc5a3e]：通过 (PASS)。实际记录｜初始余额 [/facts/first_baseline/input/initial_balance]：0。要求｜0
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：检查工具版本 [method-edfb5cd920440eb301694a381af2247daf93ef88]：通过 (PASS)。实际记录｜检查工具版本 [/facts/first_baseline/tools_sha256]：b46fd7431ab1313782c73d4ea80c4e88d4ab8dbb9828151ee5ac2ba462cb60ec。要求｜b46fd7431ab1313782c73d4ea80c4e88d4ab8dbb9828151ee5ac2ba462cb60ec
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：Python 版本 [method-2da9ef798be80d583e357cf79c20888e8c024a8a]：通过 (PASS)。实际记录｜Python 版本 [/facts/first_baseline/environment/python]：3.10.6。要求｜3.10.6
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：SQLite 版本 [method-31f26371714d4dec37716cbca6c8dc771699f927]：通过 (PASS)。实际记录｜SQLite 版本 [/facts/first_baseline/environment/sqlite]：3.37.2。要求｜3.37.2
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：程序文件的 SHA-256 校验值 [method-ecf4c701cb99ff2467c9f38d9f3b295343cdc659]：通过 (PASS)。实际记录｜程序文件的 SHA-256 校验值 [/facts/first_baseline/environment/candidate_file_sha256]：761a34ff0f61d5e0b1d1a4795e072f5c95db08219227dfbe1b4f4c22844cbc2d。要求｜761a34ff0f61d5e0b1d1a4795e072f5c95db08219227dfbe1b4f4c22844cbc2d
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：程序退出状态 [method-871eb792cb1bb3198f85093d5af5728acc2fba15]：通过 (PASS)。实际记录｜程序退出状态 [/facts/first_baseline/runtime/exit_code]：0。要求｜0
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：请求送达总次数 [method-66bf355b5a1beb58e54b816a7d79bf98f8e7f775]：通过 (PASS)。实际记录｜请求送达总次数 [/facts/first_baseline/input/replays]：1。要求｜1
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：程序版本 [method-5674291313a68ab325c69187ed50e6ff648453ac]：通过 (PASS)。实际记录｜程序版本 [/facts/first_intervention/candidate_sha256]：a3f70261605928e2f86a665d96e99b673bf43bbad12ccda04d9af4eaee537ac8。要求｜a3f70261605928e2f86a665d96e99b673bf43bbad12ccda04d9af4eaee537ac8
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：检查轮次 [method-736e1d384be5536e91e44363a8bea9d7664f729a]：通过 (PASS)。实际记录｜检查轮次 [/facts/first_intervention/attempt_id]：attempt-0001-bcc13bf2。要求｜attempt-0001-bcc13bf2
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：金额 [method-8325ee151fb58aac1d47d45479185a5476b9446b]：通过 (PASS)。实际记录｜金额 [/facts/first_intervention/input/amount]：7。要求｜7
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：币种 [method-5bb51466e8d3bb4592d0ad420e13d1faa1b67475]：通过 (PASS)。实际记录｜币种 [/facts/first_intervention/input/currency]：CNY。要求｜CNY
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：初始余额 [method-d4217b16bd2086d0a07cdb635b0634d1e9617022]：通过 (PASS)。实际记录｜初始余额 [/facts/first_intervention/input/initial_balance]：0。要求｜0
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：检查工具版本 [method-ff635cad5b1119ca30e571e38167e6217652ed3a]：通过 (PASS)。实际记录｜检查工具版本 [/facts/first_intervention/tools_sha256]：b46fd7431ab1313782c73d4ea80c4e88d4ab8dbb9828151ee5ac2ba462cb60ec。要求｜b46fd7431ab1313782c73d4ea80c4e88d4ab8dbb9828151ee5ac2ba462cb60ec
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：Python 版本 [method-bbca587e8e96a6440ed2e456d15338be839132bd]：通过 (PASS)。实际记录｜Python 版本 [/facts/first_intervention/environment/python]：3.10.6。要求｜3.10.6
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：SQLite 版本 [method-7a0cfc53f766cd5c0af9551c58d462ec675b5c25]：通过 (PASS)。实际记录｜SQLite 版本 [/facts/first_intervention/environment/sqlite]：3.37.2。要求｜3.37.2
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：程序文件的 SHA-256 校验值 [method-22c9e6a9b10c8ffc5f1fb060e074cb5a282a4bb0]：通过 (PASS)。实际记录｜程序文件的 SHA-256 校验值 [/facts/first_intervention/environment/candidate_file_sha256]：761a34ff0f61d5e0b1d1a4795e072f5c95db08219227dfbe1b4f4c22844cbc2d。要求｜761a34ff0f61d5e0b1d1a4795e072f5c95db08219227dfbe1b4f4c22844cbc2d
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：程序退出状态 [method-55e047faaceecc3083980bc7f248310e95c0165f]：通过 (PASS)。实际记录｜程序退出状态 [/facts/first_intervention/runtime/exit_code]：0。要求｜0
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：请求送达总次数 [method-87eb62f99fb427c046babf5d1f3e55c85e6620d7]：通过 (PASS)。实际记录｜请求送达总次数 [/facts/first_intervention/input/replays]：2。要求｜2
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：程序版本 [method-424fab438f330bb88d1bd938e484d62b2f081048]：通过 (PASS)。实际记录｜程序版本 [/facts/second_baseline/candidate_sha256]：a3f70261605928e2f86a665d96e99b673bf43bbad12ccda04d9af4eaee537ac8。要求｜a3f70261605928e2f86a665d96e99b673bf43bbad12ccda04d9af4eaee537ac8
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：检查轮次 [method-0e2079dd9dbbce223b7737da126771f243fc30e6]：通过 (PASS)。实际记录｜检查轮次 [/facts/second_baseline/attempt_id]：attempt-0001-bcc13bf2。要求｜attempt-0001-bcc13bf2
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：金额 [method-6760d92febc2084fad6bf2acf7419848d45f3a31]：通过 (PASS)。实际记录｜金额 [/facts/second_baseline/input/amount]：7。要求｜7
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：币种 [method-74f53614be48b1c2a035efc737f2a4ba056b9bfb]：通过 (PASS)。实际记录｜币种 [/facts/second_baseline/input/currency]：CNY。要求｜CNY
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：初始余额 [method-9a1efa651956ff817e992219cd490ff67e3c865c]：通过 (PASS)。实际记录｜初始余额 [/facts/second_baseline/input/initial_balance]：0。要求｜0
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：检查工具版本 [method-50254841ddf5988b5c7c27632efe92b0159bf40e]：通过 (PASS)。实际记录｜检查工具版本 [/facts/second_baseline/tools_sha256]：b46fd7431ab1313782c73d4ea80c4e88d4ab8dbb9828151ee5ac2ba462cb60ec。要求｜b46fd7431ab1313782c73d4ea80c4e88d4ab8dbb9828151ee5ac2ba462cb60ec
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：Python 版本 [method-0329fe3e84a3074ff4414912b4666ed9819b099a]：通过 (PASS)。实际记录｜Python 版本 [/facts/second_baseline/environment/python]：3.10.6。要求｜3.10.6
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：SQLite 版本 [method-9cf47952ca97c07c003f007a5c4f6adfa1b83e93]：通过 (PASS)。实际记录｜SQLite 版本 [/facts/second_baseline/environment/sqlite]：3.37.2。要求｜3.37.2
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：程序文件的 SHA-256 校验值 [method-01390105a829ba3e47375ce084ec541efce078d3]：通过 (PASS)。实际记录｜程序文件的 SHA-256 校验值 [/facts/second_baseline/environment/candidate_file_sha256]：761a34ff0f61d5e0b1d1a4795e072f5c95db08219227dfbe1b4f4c22844cbc2d。要求｜761a34ff0f61d5e0b1d1a4795e072f5c95db08219227dfbe1b4f4c22844cbc2d
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：程序退出状态 [method-3d84ee097e7f8e7a6e11be8b3fd50c94d9005f29]：通过 (PASS)。实际记录｜程序退出状态 [/facts/second_baseline/runtime/exit_code]：0。要求｜0
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：请求送达总次数 [method-3c32c72a34739ea677f87a128dc6be06d44263a3]：通过 (PASS)。实际记录｜请求送达总次数 [/facts/second_baseline/input/replays]：1。要求｜1
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：程序版本 [method-2045a0711b0ce65c3d966d37c5ab299af7491d2a]：通过 (PASS)。实际记录｜程序版本 [/facts/second_intervention/candidate_sha256]：a3f70261605928e2f86a665d96e99b673bf43bbad12ccda04d9af4eaee537ac8。要求｜a3f70261605928e2f86a665d96e99b673bf43bbad12ccda04d9af4eaee537ac8
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：检查轮次 [method-43a311fd8548fee965aa82f14578fa8e0328d54e]：通过 (PASS)。实际记录｜检查轮次 [/facts/second_intervention/attempt_id]：attempt-0001-bcc13bf2。要求｜attempt-0001-bcc13bf2
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：金额 [method-050dd3fa4cbe2f9245d14f1f2c6218f2640f2e50]：通过 (PASS)。实际记录｜金额 [/facts/second_intervention/input/amount]：7。要求｜7
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：币种 [method-edc24658cceb75a9e4303a287c6ec536a647b814]：通过 (PASS)。实际记录｜币种 [/facts/second_intervention/input/currency]：CNY。要求｜CNY
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：初始余额 [method-8d5703ee10590a4b1fc86d94aa0cedb85b36bc98]：通过 (PASS)。实际记录｜初始余额 [/facts/second_intervention/input/initial_balance]：0。要求｜0
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：检查工具版本 [method-38c2ef357b461b6d8b315f4cb330bcbf40e194a3]：通过 (PASS)。实际记录｜检查工具版本 [/facts/second_intervention/tools_sha256]：b46fd7431ab1313782c73d4ea80c4e88d4ab8dbb9828151ee5ac2ba462cb60ec。要求｜b46fd7431ab1313782c73d4ea80c4e88d4ab8dbb9828151ee5ac2ba462cb60ec
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：Python 版本 [method-2d20b77c8ff0e13ad23e67524205b60d7a6a663a]：通过 (PASS)。实际记录｜Python 版本 [/facts/second_intervention/environment/python]：3.10.6。要求｜3.10.6
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：SQLite 版本 [method-7404acd8b6ae15bccc2ad1c6904d7f6ebe619dfb]：通过 (PASS)。实际记录｜SQLite 版本 [/facts/second_intervention/environment/sqlite]：3.37.2。要求｜3.37.2
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：程序文件的 SHA-256 校验值 [method-7a247ea5a541c8f8b9d73258a90105ae99e6774c]：通过 (PASS)。实际记录｜程序文件的 SHA-256 校验值 [/facts/second_intervention/environment/candidate_file_sha256]：761a34ff0f61d5e0b1d1a4795e072f5c95db08219227dfbe1b4f4c22844cbc2d。要求｜761a34ff0f61d5e0b1d1a4795e072f5c95db08219227dfbe1b4f4c22844cbc2d
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：程序退出状态 [method-447af78b299740db577c4d6337817ab6b2f7c6fd]：通过 (PASS)。实际记录｜程序退出状态 [/facts/second_intervention/runtime/exit_code]：0。要求｜0
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：请求送达总次数 [method-8debea2d07c38c320682de939ac205679965fcba]：通过 (PASS)。实际记录｜请求送达总次数 [/facts/second_intervention/input/replays]：2。要求｜2
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：账户余额 (每次都入账 duplicate) [method-c2060353ad92e9160e4848fcdc667068ecf0e1fc]：通过 (PASS)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]。实际记录｜账户余额 [/facts/first_baseline/outcome/balance]：7。该解释的预测｜7
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：账户余额 (每次都入账 duplicate) [method-d00359afa9ff1666bef687bcb1fc5fe7154d8e27]：通过 (PASS)。实际记录｜账户余额 [/facts/first_baseline/outcome/balance]：7。要求｜账户余额 [/facts/first_baseline/outcome/balance]：7
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：账户余额 (每次都入账 duplicate) [method-a76db80715e8bfe8eb7d5798e7cd5ab9d973045c]：通过 (PASS)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]。实际记录｜账户余额 [/facts/first_intervention/outcome/balance]：14。该解释的预测｜14
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：账户余额 (每次都入账 duplicate) [method-b3dc690975f93031b9fd00b9d0fa5d022373fb14]：通过 (PASS)。实际记录｜账户余额 [/facts/first_intervention/outcome/balance]：14。要求｜账户余额 [/facts/first_intervention/outcome/balance]：14
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：账户余额 (每次都入账 duplicate) [method-ef9001e029cd2c410285837cc6479a09ebdbb2d2]：通过 (PASS)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]。实际记录｜账户余额 [/facts/second_baseline/outcome/balance]：7。该解释的预测｜7
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：账户余额 (每次都入账 duplicate) [method-ab61b272d12413af8e5ab39b947f59a091cac810]：通过 (PASS)。实际记录｜账户余额 [/facts/second_baseline/outcome/balance]：7。要求｜账户余额 [/facts/second_baseline/outcome/balance]：7
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：账户余额 (每次都入账 duplicate) [method-c832d9c495c459ea9ed32e3ef45885159584ec54]：通过 (PASS)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]。实际记录｜账户余额 [/facts/second_intervention/outcome/balance]：14。该解释的预测｜14
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：账户余额 (每次都入账 duplicate) [method-ffa3b285c304c21d54f8085182ad210206a6df40]：通过 (PASS)。实际记录｜账户余额 [/facts/second_intervention/outcome/balance]：14。要求｜账户余额 [/facts/second_intervention/outcome/balance]：14
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：同一请求对应的入账条数 (每次都入账 duplicate) [method-7c9c3612c37899ac5f12f42d5b5473311c12004c]：未能判断 (NOT_EVALUATED)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]；实际记录 同一请求对应的入账条数 [/facts/first_baseline/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 1
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：同一请求对应的入账条数 (每次都入账 duplicate) [method-8f683b3d725929314613b57f3fa0f2772e083124]：未能判断 (NOT_EVALUATED)；实际记录 同一请求对应的入账条数 [/facts/first_baseline/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：同一请求对应的入账条数 (每次都入账 duplicate) [method-a6bd68f8fc347575fe014dcf0e3955faa462e986]：未能判断 (NOT_EVALUATED)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]；实际记录 同一请求对应的入账条数 [/facts/first_intervention/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 2
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：同一请求对应的入账条数 (每次都入账 duplicate) [method-544393a6bb39f9a5e74311d5389e6d0ae84955af]：未能判断 (NOT_EVALUATED)；实际记录 同一请求对应的入账条数 [/facts/first_intervention/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：同一请求对应的入账条数 (每次都入账 duplicate) [method-e1d2c9e8a3b5ef40a47257761387d3d0fa04053b]：未能判断 (NOT_EVALUATED)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]；实际记录 同一请求对应的入账条数 [/facts/second_baseline/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 1
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：同一请求对应的入账条数 (每次都入账 duplicate) [method-480c01f9452e53a4e2e9d25004787bcb9d89cc60]：未能判断 (NOT_EVALUATED)；实际记录 同一请求对应的入账条数 [/facts/second_baseline/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：同一请求对应的入账条数 (每次都入账 duplicate) [method-f98175056efe99949821cdb0573282a16641a5c1]：未能判断 (NOT_EVALUATED)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]；实际记录 同一请求对应的入账条数 [/facts/second_intervention/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 2
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：同一请求对应的入账条数 (每次都入账 duplicate) [method-89349c7ad83cd2ca05a35e02f0320bb2134177cb]：未能判断 (NOT_EVALUATED)；实际记录 同一请求对应的入账条数 [/facts/second_intervention/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：账户余额 (只入账一次 idempotent) [method-f47df8cd05cb6aa79c06ebd343fbab034918973b]：通过 (PASS)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]。实际记录｜账户余额 [/facts/first_baseline/outcome/balance]：7。该解释的预测｜7
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：账户余额 (只入账一次 idempotent) [method-5b24c5c11061695ab94b2c2d5a7e36fd71ea6e31]：通过 (PASS)。实际记录｜账户余额 [/facts/first_baseline/outcome/balance]：7。要求｜账户余额 [/facts/first_baseline/outcome/balance]：7
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：账户余额 (只入账一次 idempotent) [method-2ecfc8a51ea3f4bb9724a78a21531f2f56682cde]：未通过 (FAIL)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]。实际记录｜账户余额 [/facts/first_intervention/outcome/balance]：14。该解释的预测｜7
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：账户余额 (只入账一次 idempotent) [method-c8c59cbceed782c1b0698d624f7f82e2c5b3a289]：通过 (PASS)。实际记录｜账户余额 [/facts/first_intervention/outcome/balance]：14。要求｜账户余额 [/facts/first_intervention/outcome/balance]：14
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：账户余额 (只入账一次 idempotent) [method-bbbf553070656d66048ee27e50ccc61144b08314]：通过 (PASS)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]。实际记录｜账户余额 [/facts/second_baseline/outcome/balance]：7。该解释的预测｜7
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：账户余额 (只入账一次 idempotent) [method-5d596c63596b0e70b4027085a55b59c1a4ffb9b8]：通过 (PASS)。实际记录｜账户余额 [/facts/second_baseline/outcome/balance]：7。要求｜账户余额 [/facts/second_baseline/outcome/balance]：7
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：账户余额 (只入账一次 idempotent) [method-9532ec86455a25bb1a8b874fc5f197215121baa4]：未通过 (FAIL)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]。实际记录｜账户余额 [/facts/second_intervention/outcome/balance]：14。该解释的预测｜7
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：账户余额 (只入账一次 idempotent) [method-270ac478a13490e15582a7c4745cd14f89432687]：通过 (PASS)。实际记录｜账户余额 [/facts/second_intervention/outcome/balance]：14。要求｜账户余额 [/facts/second_intervention/outcome/balance]：14
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：同一请求对应的入账条数 (只入账一次 idempotent) [method-af61424dafaf76ef5c39f1a18adf742fc513d858]：未能判断 (NOT_EVALUATED)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]；实际记录 同一请求对应的入账条数 [/facts/first_baseline/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 1
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：同一请求对应的入账条数 (只入账一次 idempotent) [method-4c72d4ba3e0c5dad6ab62b0c91225bb9e20f06b5]：未能判断 (NOT_EVALUATED)；实际记录 同一请求对应的入账条数 [/facts/first_baseline/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：同一请求对应的入账条数 (只入账一次 idempotent) [method-fb5959f437e74b3ec7f6cbd603aedb83b86adada]：未能判断 (NOT_EVALUATED)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]；实际记录 同一请求对应的入账条数 [/facts/first_intervention/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 1
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：同一请求对应的入账条数 (只入账一次 idempotent) [method-4ae868429d7d3ade21b091f0fd42d5798786d20e]：未能判断 (NOT_EVALUATED)；实际记录 同一请求对应的入账条数 [/facts/first_intervention/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：同一请求对应的入账条数 (只入账一次 idempotent) [method-6b7291292daf2855f07ca961c8e34428d6d8b713]：未能判断 (NOT_EVALUATED)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]；实际记录 同一请求对应的入账条数 [/facts/second_baseline/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 1
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：同一请求对应的入账条数 (只入账一次 idempotent) [method-8721f8b241e1dd9642223b9fad23a95d0ea9530d]：未能判断 (NOT_EVALUATED)；实际记录 同一请求对应的入账条数 [/facts/second_baseline/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：同一请求对应的入账条数 (只入账一次 idempotent) [method-32a1fa11446b2952d85addd80c341bc8fb56b3d2]：未能判断 (NOT_EVALUATED)。仅供观察，不单独决定验收结果 [severity=OBSERVATION]；实际记录 同一请求对应的入账条数 [/facts/second_intervention/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 1
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：同一请求对应的入账条数 (只入账一次 idempotent) [method-6e88cde412de8620cf4085b6b88136af2e3097e7]：未能判断 (NOT_EVALUATED)；实际记录 同一请求对应的入账条数 [/facts/second_intervention/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：账户余额 (每次都入账 duplicate) [method-085827dfda1f5e08f6ca31b417cdb6b858e2ddfc]：通过 (PASS) [severity=HARD]。实际记录｜账户余额 [/facts/first_baseline/outcome/balance]：7。要求｜7
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：账户余额 (每次都入账 duplicate) [method-3ed6ae8df09b620d2fddbce62530cb8687c53cf2]：通过 (PASS) [severity=HARD]。实际记录｜账户余额 [/facts/first_intervention/outcome/balance]：14。要求｜14
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：账户余额 (每次都入账 duplicate) [method-2ebb9694093334e50927f7b158576b1bf1cfa10b]：通过 (PASS) [severity=HARD]。实际记录｜账户余额 [/facts/second_baseline/outcome/balance]：7。要求｜7
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：账户余额 (每次都入账 duplicate) [method-793f856edd2631eebf89dcb30feab07f795f9c41]：通过 (PASS) [severity=HARD]。实际记录｜账户余额 [/facts/second_intervention/outcome/balance]：14。要求｜14
+- 重复请求实验，第一轮对照组 [replay/first/baseline]：同一请求对应的入账条数 (每次都入账 duplicate) [method-f55a86c61fbc7f58dbaa8761be79187431e6ec65]：未能判断 (NOT_EVALUATED) [severity=HARD]；实际记录 同一请求对应的入账条数 [/facts/first_baseline/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 1
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：同一请求对应的入账条数 (每次都入账 duplicate) [method-bc058f938218100426ce053893b70e0082f278fd]：未能判断 (NOT_EVALUATED) [severity=HARD]；实际记录 同一请求对应的入账条数 [/facts/first_intervention/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 2
+- 重复请求实验，第二轮对照组 [replay/second/baseline]：同一请求对应的入账条数 (每次都入账 duplicate) [method-c152fc955a58c5e390095fdc5300c4323f2a73d9]：未能判断 (NOT_EVALUATED) [severity=HARD]；实际记录 同一请求对应的入账条数 [/facts/second_baseline/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 1
+- 重复请求实验，第二轮实验组 [replay/second/intervention]：同一请求对应的入账条数 (每次都入账 duplicate) [method-0b5a6e79cfb180d6487bdb843fbed38659f867f4]：未能判断 (NOT_EVALUATED) [severity=HARD]；实际记录 同一请求对应的入账条数 [/facts/second_intervention/mechanism/same_request_rows]：未取得可用值（MISSING_PATH）；尚未比较（NOT_APPLICABLE）；原规则要求 等于 2
+- 重复请求实验，第一轮实验组 [replay/first/intervention]：账户余额 (只入账一次 idempotent) [method-d4a617f8f2f9e7a45788717773512613c357e235]：通过 (PASS) [severity=HARD]。实际值｜账户余额 [/facts/first_intervention/outcome/balance]：14。要求不等于 7
+共 87 项检查，已有 67 项得出结果。这个数字也包括未通过的检查。
+尚未判断的要求：method-7c9c3612c37899ac5f12f42d5b5473311c12004c; method-8f683b3d725929314613b57f3fa0f2772e083124; method-a6bd68f8fc347575fe014dcf0e3955faa462e986; method-544393a6bb39f9a5e74311d5389e6d0ae84955af; method-e1d2c9e8a3b5ef40a47257761387d3d0fa04053b; method-480c01f9452e53a4e2e9d25004787bcb9d89cc60; method-f98175056efe99949821cdb0573282a16641a5c1; method-89349c7ad83cd2ca05a35e02f0320bb2134177cb; method-af61424dafaf76ef5c39f1a18adf742fc513d858; method-4c72d4ba3e0c5dad6ab62b0c91225bb9e20f06b5; method-fb5959f437e74b3ec7f6cbd603aedb83b86adada; method-4ae868429d7d3ade21b091f0fd42d5798786d20e; method-6b7291292daf2855f07ca961c8e34428d6d8b713; method-8721f8b241e1dd9642223b9fad23a95d0ea9530d; method-32a1fa11446b2952d85addd80c341bc8fb56b3d2; method-6e88cde412de8620cf4085b6b88136af2e3097e7; method-f55a86c61fbc7f58dbaa8761be79187431e6ec65; method-bc058f938218100426ce053893b70e0082f278fd; method-c152fc955a58c5e390095fdc5300c4323f2a73d9; method-0b5a6e79cfb180d6487bdb843fbed38659f867f4
+检查前提：本实验依赖指定检查工具可靠，并能正确直接读取 SQLite 数据库。
+本次检查的限制：
+  • 不排除所有其他原因
+  • 不检查其他执行顺序和工作负载
+  • 不修复这个故意有缺陷的程序
+限制：这里只检查事先登记的条件、实验和解释；其他可能原因不在检查范围内。
+限制：数据来自指定的检查工具。仅凭这次结果，无法判断工具能否发现所有相关问题。
+任务 missing-mechanism  ·  检查轮次 attempt-0001-bcc13bf2
+程序版本 a3f702616059…  ·  要求版本 1
+原验收报告生成时间  2026-12-12T12:06:52.303830Z
+检查请求时间  2026-12-12T12:06:51.429163Z
+原始文件可在本轮目录中查看。验收结果见 acceptance/acceptance-report.json，检查记录见 observations.json，程序见 candidate/。
+详细记录：method\host\missing-mechanism\attempts\attempt-0001-bcc13bf2
+本说明只读记录，没有重新运行实验。

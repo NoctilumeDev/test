@@ -1,8 +1,7 @@
-"""Explicit, single-use operator authorization for exact contract/tool revisions.
+"""Require the operator's one-use approval for specified contract or tool changes.
 
-HMAC keys belong outside candidate, verifier packs, task storage and repositories.
-This is not a boundary against a process that can read the operator's key or
-rewrite the trusted host under the same OS account.
+Keep signing keys outside the code, checking tools, task store, and repositories.
+A process that can read the key or rewrite the host can bypass this protection.
 """
 from __future__ import annotations
 
@@ -76,7 +75,7 @@ def proposal_directory(store, task_id: str, proposal_id: str) -> Path:
 
 
 def authority_view(selection: dict | None) -> dict | None:
-    """Compare tool bytes/specifications without mistaking a new copy path for a new tool."""
+    """Compare tool files and settings; moving the same copy is not a tool change."""
     if selection is None:
         return None
     view = copy.deepcopy(selection["identity"])
@@ -113,7 +112,7 @@ def changes_between(before: dict, after: dict, old_selection: dict | None, selec
                 if field == "checks":
                     action = "change_authority"
                 add(f"/{field}/{item_id}", action, old, new)
-            # Array order is also an exact change, including execution order.
+            # Reordering a list counts as a change, including execution order.
             if list(old_items) != list(new_items):
                 add(f"/{field}/@order", "replace", list(old_items), list(new_items))
         else:
@@ -197,7 +196,7 @@ def authorize(proposal: dict, key_path: Path, decisions: list, ttl_seconds=900) 
 
 
 def validate_application(store, task_id, proposal_id, authorization, key_path) -> tuple[dict, dict]:
-    """Called again at the storage mutation boundary; a claimed approval is insufficient."""
+    """Check approval again before writing the revision to storage."""
     from . import command_adapter
     from .contract import validate_contract
     from .store import read_json

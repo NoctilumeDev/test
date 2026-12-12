@@ -2,20 +2,20 @@
   "schema_version": 1,
   "id": "sqlite-transfer",
   "version": 1,
-  "goal": "A bounded local transfer experiment; not a production payment system",
-  "scope": "One host, SQLite, two Python processes, integer balances, a fixed transfer of 125",
+  "goal": "检查本机 SQLite 转账在重复调用和故障时是否记账正确；这不是生产支付系统。",
+  "scope": "一台主机、SQLite 数据库和两个 Python 进程；余额用整数表示，每次转账 125。",
   "assumptions": [
-    "The host and selected observer are trusted; fact validity is qualified by that observer."
+    "这组检查依赖运行它的主机和指定检查工具可靠；哪些读数可用于判断，由检查工具确定。"
   ],
   "exclusions": [
-    "real payment provider",
-    "production distribution",
-    "all schedules",
-    "arbitrary hostile candidate",
-    "measured reduction of human work"
+    "未接入真实支付机构",
+    "未验证生产环境中的分布式支付",
+    "未覆盖所有执行先后顺序",
+    "不能隔离任意恶意程序",
+    "未测量能减少多少人工工作"
   ],
   "controls": [
-    "Fresh database per scenario; same initial balances, transfer amount, schema and observer. Change only duplicate scheduling, retry or injected database failure."
+    "每个场景使用新数据库，初始余额、转账金额、表结构和检查工具保持相同；只改变重复调用的先后、是否重试或是否触发数据库故障。"
   ],
   "open_questions": [],
   "artifact": {
@@ -34,7 +34,7 @@
     {
       "id": "normal-payment-consistent",
       "kind": "closure",
-      "statement": "Run real candidate, read actual databases, evaluate frozen requirements, retain failure, repair candidate, rerun, recheck exact delivery artifact",
+      "statement": "正常转账后，付款方扣款 125、收款方入账 125，同一业务号只留一条正确流水，数据库检查正常。",
       "left": {
         "check": "domain",
         "path": "/facts/normal_payment_consistent"
@@ -45,7 +45,7 @@
     {
       "id": "concurrent-idempotent",
       "kind": "invariant",
-      "statement": "Require concurrent_idempotent",
+      "statement": "两个调用同时处理同一业务号时，仍然只能扣款和入账各一次，并只留一条正确流水。",
       "left": {
         "check": "domain",
         "path": "/facts/concurrent_idempotent"
@@ -56,7 +56,7 @@
     {
       "id": "lost-ack-retry-idempotent",
       "kind": "invariant",
-      "statement": "Require lost_ack_retry_idempotent",
+      "statement": "第一次转账成功后，即使调用方没有收到确认，再试一次也不能重复扣款或入账。",
       "left": {
         "check": "domain",
         "path": "/facts/lost_ack_retry_idempotent"
@@ -67,7 +67,7 @@
     {
       "id": "rollback-atomic",
       "kind": "invariant",
-      "statement": "Require rollback_atomic",
+      "statement": "收款更新失败时，整笔转账都要撤回：双方余额恢复原样，没有转账流水，数据库检查正常。",
       "left": {
         "check": "domain",
         "path": "/facts/rollback_atomic"
@@ -78,7 +78,7 @@
     {
       "id": "pre-concurrency-overlapped",
       "kind": "precondition",
-      "statement": "Observe concurrency_overlapped",
+      "statement": "检查工具确实等到了两个调用都准备就绪，再让它们一起继续转账。",
       "left": {
         "check": "domain",
         "path": "/facts/concurrency_overlapped"
@@ -89,7 +89,7 @@
     {
       "id": "pre-rollback-fault-observed",
       "kind": "precondition",
-      "statement": "Observe rollback_fault_observed",
+      "statement": "检查工具确实观察到了预先设置的收款更新故障。",
       "left": {
         "check": "domain",
         "path": "/facts/rollback_fault_observed"

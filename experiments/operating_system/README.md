@@ -1,40 +1,21 @@
-# Linux memory API experiment
+# Linux 内存读写检查
 
-This is a real Linux kernel behavior experiment for a small C wrapper, not a
-new kernel, MiniLinux qualification, or a claim that an entire OS is correct.
-The existing MiniLinux repository, QEMU, and images are not modified or run.
+这组实验用真实 Linux 内核检查一小段 C 内存代码：可写页能否正常使用，子进程写入会不会改变父进程的私有内存，只读页是否真的拒绝写入。它不创建新内核，也不证明整个操作系统正确。现有 MiniLinux 仓库、QEMU 和镜像均未修改或运行。
 
-`candidate.c` deliberately uses a shared mapping for a private-page promise and
-retains write permission when read-only protection was requested.
-`src/testlab/operating_system_probe.c` is the sole canonical, packaged observer:
-it owns the actual memory accesses, fork, pipe markers, waitpid,
-parent memory readback, core-dump suppression, and child cleanup. Candidate
-code supplies two C operations and never supplies a verdict. The observer is
-compiled with the exact candidate and its executable digest is retained.
+## 实际检查什么
 
-The writable case is a positive control. In the fork case a private mapping
-must leave the parent's byte at 17 while the child writes 99. In the read-only
-case reading must still work; the child's actual attempted write must terminate
-with SIGSEGV, as observed by the probe's waitpid, after a pre-write pipe marker.
-These meanings follow the Linux man-pages for
-[mmap](https://man7.org/linux/man-pages/man2/mmap.2.html),
-[mprotect](https://man7.org/linux/man-pages/man2/mprotect.2.html), and
-[waitpid](https://man7.org/linux/man-pages/man2/waitpid.2.html).
+初始 `candidate.c` 故意用共享映射冒充私有内存页，并在要求只读时仍保留写权限。
 
-Only Linux with GCC executes this experiment. Native Windows or a missing GCC
-produces incomplete evidence with invalid domain facts, so the host must report
-PENDING. A real WSL Linux invocation is a separate Linux environment and can run
-the experiment. The observer does not automatically switch environments.
+唯一随安装包提供的检查程序是 `src/testlab/operating_system_probe.c`。它负责实际读写内存、fork、管道标记、waitpid、读回父进程内存、禁止 core dump 以及回收子进程。待测代码只提供两个 C 操作，不能提供检查结论。检查程序与确切的待测文件一起编译，生成文件的摘要会保存。
 
-The local environment probe found WSL Ubuntu 24.04, Linux
-6.6.114.1-microsoft-standard-WSL2, GCC 13.3.0, and Python 3.12.3. These are
-discovery facts, not experiment results. Each actual run records its own
-kernel, compiler identity, commands, raw stdout/stderr, exit status, binary
-hash, measurements, and timeout/cleanup information.
+先检查可写页是否能正常使用。再检查私有页：子进程写入 99 后，父进程的字节必须仍是 17。最后检查只读页：读取仍须成功；子进程发出“即将写入”的管道标记后，真正写入必须触发 SIGSEGV，并由检查程序的 waitpid 读到这个信号。
 
-Trusted boundary: host, Python observer, C probe, compiler/runtime, and kernel.
-This is not containment for a hostile C program with the same OS permissions.
-The probe reaps its forked child on normal completion and handled termination;
-the outer observer owns a separate process group and terminates it on timeout
-or cancellation. Forced OS termination or a compromised compiler are not
-claimed to be solved by these records.
+这些要求依据 Linux 文档中的 [mmap](https://man7.org/linux/man-pages/man2/mmap.2.html)、[mprotect](https://man7.org/linux/man-pages/man2/mprotect.2.html) 和 [waitpid](https://man7.org/linux/man-pages/man2/waitpid.2.html)。
+
+## 运行环境和历史记录
+
+实验只在有 GCC 的 Linux 上执行。原生 Windows 或缺少 GCC 时，观察不完整，相关结果不能用于业务判断，宿主须返回 PENDING。真实 WSL Linux 是另一个 Linux 环境，可以单独运行；检查工具不会自动切换过去。
+
+当时的本机环境检查发现 WSL Ubuntu 24.04、Linux 6.6.114.1-microsoft-standard-WSL2、GCC 13.3.0 和 Python 3.12.3。这只是当时发现的环境，不是实验通过记录。每次实际运行都会另存内核、编译器身份、命令、原始 stdout/stderr、退出状态、二进制文件哈希、测量值、超时和清理信息。
+
+结果依赖主机、Python 检查工具、C 检查程序、编译器及运行库和内核可靠。它不能隔离拥有同一系统权限的恶意 C 程序。检查程序会在正常结束和可处理的终止情况下回收自己创建的子进程；外层工具会在超时或取消时终止自己管理的进程组。操作系统强制终止或编译器被篡改的问题，并没有因此得到解决。

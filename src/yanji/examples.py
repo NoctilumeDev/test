@@ -1,4 +1,4 @@
-"""Installed examples: bounded experiments, not prequalified arbitrary domains."""
+"""Packaged examples that check specific cases in each supported domain."""
 from __future__ import annotations
 
 import json
@@ -32,8 +32,8 @@ def demo(output: Path) -> dict:
     failed = product.verify("demo")
     if failed["m_verdict"] != "FAIL" or failed["delivery_eligible"]:
         raise RuntimeError("Broken example did not establish the expected counterexample")
-    # A deterministic worker exercises the provider-neutral protocol. It is not
-    # an AI-model evaluation; real independent SQLite experiments judge output.
+    # A scripted worker tests the agent command interface. Separate SQLite
+    # experiments check its output. This demo does not evaluate an AI model.
     worker = output / "scripted_worker.py"
     worker.write_text(
         "import json, shutil, sys\n"

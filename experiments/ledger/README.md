@@ -1,58 +1,34 @@
-# Local SQLite transfer experiment
+# 本机转账实验
 
-`candidate.py` is the intentionally defective first candidate. It is not a
-production payment implementation. Preserve its bytes and first observations
-before a repair is proposed.
+这组实验检查：正常转账能否记对账；两个调用或一次重试会不会重复扣款；收款失败时会不会只扣钱、不入账。它使用真实 SQLite 数据库和 Python 进程，不接真实支付机构。
 
-After the retained `runs/01-initial-failure` acceptance result reported
-`concurrent-idempotent` and `rollback-atomic` as FAIL, `candidate_fixed.py` was
-added. It acquires `BEGIN IMMEDIATE` before the decisive business-ID check,
-enforces a unique business ID, and commits both balances and the ledger together.
-The barrier remains outside the transaction. A raised credit failure rolls the
-whole transaction back. The original candidate and observer are unchanged; the
-new candidate requires a fresh run through the same contract.
+`candidate.py` 是故意保留缺陷的初始程序，`candidate_fixed.py` 是根据失败结果修复后的程序。初始程序和第一次失败的记录需要保留，不能用修复后的文件覆盖。
 
-The observer is `testlab.ledger.observe(candidate: Path, output: Path) -> dict`.
-`output` must not exist. Its returned `observations` paths, process stdout/stderr
-paths, and manifest paths are relative to that output directory. The process
-commands retain the actual absolute execution coordinates.
+## 历史结果与修复
 
-Candidate protocol:
+`runs/01-initial-failure` 中，检查结果 `concurrent-idempotent` 和 `rollback-atomic` 都是 FAIL：同一业务号并发调用会重复转账，收款更新失败时可能只留下扣款。
+
+随后新增的 `candidate_fixed.py` 先取得 `BEGIN IMMEDIATE` 事务，再检查业务号；业务号必须唯一，双方余额和流水一起提交。让两个调用一起继续的等待点仍放在事务外。收款出错时，整个事务撤回。该次修复没有修改原程序或检查工具，修复程序仍须按同一份合同重新运行检查。
+
+## 如何运行和读取结果
+
+检查入口为 `testlab.ledger.observe(candidate: Path, output: Path) -> dict`。`output` 必须是尚不存在的目录。返回的 `observations`、进程输出和文件清单路径都相对于该目录；进程命令则保留运行当时的实际绝对路径。
+
+待测程序使用以下接口：
 
 ```text
 python -I candidate.py --db DB --business-id ID --amount INTEGER
 python -I candidate.py ... --barrier DIR --worker caller-a
 ```
 
-For the concurrency fixture, write `DIR/WORKER.ready` then wait for `DIR/release`
-before mutation. A repaired implementation must cross the barrier before
-opening a serializing transaction, and perform the decisive idempotency check
-inside that transaction. A successful operation exits zero; an injected SQLite
-failure must reach stderr and exit nonzero. No child processes are required or
-permitted by this fixture protocol.
+并发场景中，每个调用先写 `DIR/WORKER.ready`，等到 `DIR/release` 出现后才修改数据库。修复程序必须先经过这个等待点，再开启会让其他调用等待的事务；决定是否重复处理的业务号检查必须放在事务内。成功时退出码为零；检查工具制造的 SQLite 故障必须写入 stderr，并以非零码退出。这个接口不需要、也不允许待测程序再启动子进程。
 
-The observer initializes a separate database for each scenario, starts actual
-Python child processes, and reads the database independently with SQLite's
-read-only mode. Its booleans compare balances and ledger rows, never a candidate
-`passed` field. Raw process output, exit status, timeout, database files, schema,
-readback snapshots, source identity, and artifact hashes are retained.
+每个场景使用独立的新数据库。检查工具启动真实 Python 子进程，随后用 SQLite 只读方式直接读账目。它比较余额和流水，不接受待测程序自己声称 `passed`。进程输出、退出码、超时、数据库、表结构、读回结果、源码版本和文件哈希都会保存。
 
-Four finite cases are exercised: normal transfer, two concurrent callers with
-one business ID, a retry after the observer discards the first caller-facing
-acknowledgement, and a database trigger aborting the credit statement after the
-debit statement. Acknowledgement loss is a local simulation, not a real network
-fault. The trigger is installed by the observer, not selected by the candidate.
+四个场景分别是正常转账、两个调用同时处理同一业务号、丢弃第一次返回给调用方的确认后重试，以及扣款后由数据库触发器让收款更新失败。丢确认只是本机模拟，不是真实网络故障；触发器由检查工具设置，待测程序不能选择它。
 
-`execution_complete` measures whether the planned experiment ran; it does not
-mean its properties passed. `concurrency_overlapped` and
-`rollback_fault_observed` retain scenario-validity witnesses. Processes have a
-bounded timeout; cleanup terminates only handles launched by this observer.
-`scenario_validity` distinguishes observed properties from scenarios that did
-not actually complete. An evidence adapter must omit the corresponding property
-when its scenario is invalid; a timeout or missing observation is not a business
-counterexample. A completed nonzero business exit can still be a valid observed
-failure. Interrupted runs retain process receipts and an `aborted.json` where
-possible, after all already-owned direct children have been terminated/reaped.
-This runner is not a security sandbox against a malicious program, and the
-finite experiment does not establish production payment, all SQLite schedules,
-real distributed transactions, crash durability, or an independent trust root.
+## 结果能说明什么
+
+`execution_complete` 表示计划中的实验是否运行完整，不表示要求全部通过。`concurrency_overlapped` 记录两个调用是否都到达等待点，`rollback_fault_observed` 记录故障是否确实发生。`scenario_validity` 区分实际观察到的结果和没做完的场景：超时或缺少观察不能填成“业务失败”；执行完整后观察到的非零业务退出，则可能是真实失败。
+
+中断时，工具先终止并回收自己启动的直接子进程，再尽量保存进程记录和 `aborted.json`。每次运行都有超时限制，清理只针对工具自己启动的进程。这些措施不能隔离拥有相同系统权限的恶意程序，也不证明生产支付、所有 SQLite 执行顺序、真实分布式事务或机器崩溃后的数据安全。检查结果仍依赖运行主机和检查工具可靠。

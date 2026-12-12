@@ -1,4 +1,4 @@
-"""Provider-neutral command protocol: an agent proposes; the host decides."""
+"""Read agent replies through a command interface; the host checks the result."""
 from __future__ import annotations
 
 from pathlib import Path

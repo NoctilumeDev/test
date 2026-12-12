@@ -2,23 +2,23 @@
   "schema_version": 1,
   "id": "u8-optimizer",
   "version": 1,
-  "goal": "Check one bounded optimizer through original and optimized native GCC executables and an independent integer oracle",
-  "scope": "The five testlab-u8-ir/v1 expressions add8(x,k)>x; x exhaustively 0..255, k in [1,2,127,128,255]; add8 is addition modulo 256; observable output is Boolean",
+  "goal": "检查一个表达式优化程序：用真实 GCC 编译并运行优化前后的程序，再与独立计算的正确结果比较。",
+  "scope": "只检查 testlab-u8-ir/v1 的五个 add8(x,k)>x 表达式：x 遍历 0..255，k 取 [1,2,127,128,255]；add8 表示相加后对 256 取余，输出为真或假。",
   "assumptions": [
-    "The host and selected observer are trusted; fact validity is qualified by that observer."
+    "这组检查依赖运行它的主机和指定检查工具可靠；哪些读数可用于判断，由检查工具确定。"
   ],
   "exclusions": [
-    "all compiler transformations",
-    "all IR programs",
-    "signed overflow semantics",
-    "LLVM poison or undef",
-    "proof of GCC",
-    "all architectures",
-    "hostile-code sandbox",
-    "measured reduction of human work"
+    "未覆盖所有编译优化",
+    "未覆盖所有表达式程序",
+    "未检查有符号整数溢出规则",
+    "未检查 LLVM 的 poison 或 undef",
+    "不证明 GCC 本身正确",
+    "未覆盖所有硬件架构",
+    "不能隔离恶意代码",
+    "未测量能减少多少人工工作"
   ],
   "controls": [
-    "Identical emitter, GCC identity and flags, input domain and native driver for source and candidate; only candidate IR transformation changes"
+    "优化前后使用相同的 C 生成工具、同一 GCC 和编译参数、相同输入范围及运行程序；只改变待测程序对表达式所做的优化。"
   ],
   "open_questions": [],
   "artifact": {
@@ -37,7 +37,7 @@
     {
       "id": "candidate-compiles",
       "kind": "closure",
-      "statement": "Freeze IR and optimizer; interpret original IR independently; lower original and optimized IR through a trusted emitter; compile and execute both with real GCC; compare all 1280 outputs; retain failures before repair and rerun",
+      "statement": "优化程序必须接受规定的合法输入，输出格式正确的表达式，并让 GCC 成功生成保留下来的可执行文件。",
       "left": {
         "check": "domain",
         "path": "/facts/candidate_compiles"
@@ -48,7 +48,7 @@
     {
       "id": "semantics-preserved",
       "kind": "invariant",
-      "statement": "Require semantics_preserved",
+      "statement": "优化后的程序在全部 1280 个规定输入上，都必须与原表达式的独立计算结果一致。",
       "left": {
         "check": "domain",
         "path": "/facts/semantics_preserved"
@@ -59,7 +59,7 @@
     {
       "id": "boundary-cases-preserved",
       "kind": "invariant",
-      "statement": "Require boundary_cases_preserved",
+      "statement": "优化后的程序在本实验选定的边界输入上，也必须与原表达式的独立计算结果一致。",
       "left": {
         "check": "domain",
         "path": "/facts/boundary_cases_preserved"
@@ -70,7 +70,7 @@
     {
       "id": "pre-baseline-matches-oracle",
       "kind": "precondition",
-      "statement": "Observe baseline_matches_oracle",
+      "statement": "先确认未经优化的原程序在全部规定输入上，与独立计算结果一致。",
       "left": {
         "check": "domain",
         "path": "/facts/baseline_matches_oracle"

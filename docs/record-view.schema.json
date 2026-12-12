@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Yanji record view",
+  "description": "A reading copy of one JSON value. It does not authenticate the source or issue a new verdict.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "record_type", "language", "description", "source",
+    "identifiers", "timestamps", "result", "missing", "field_notes", "original"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "yanji-record-view/1"
+    },
+    "record_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The detected format. Unrecognized records use unknown."
+    },
+    "language": {
+      "type": "string",
+      "enum": ["zh", "en"],
+      "description": "The language of the explanations. Original values keep their own wording."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": ["input"],
+      "properties": {
+        "input": {
+          "type": ["string", "null"],
+          "description": "The input name, or null if none was supplied."
+        },
+        "record_version": {
+          "description": "The input record’s own schema_version, if present."
+        },
+        "declared_source": {
+          "description": "The source named in the input, if present."
+        }
+      }
+    },
+    "identifiers": {
+      "type": "object",
+      "description": "IDs and hashes copied from the record. Related requests can have their own IDs."
+    },
+    "timestamps": {
+      "type": "object",
+      "description": "Times as recorded. Their meaning depends on the field and source."
+    },
+    "result": {
+      "type": "object",
+      "description": "Results reported in the input. This can be empty."
+    },
+    "missing": {
+      "type": "object",
+      "required": ["absent_fields"],
+      "properties": {
+        "absent_fields": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Usual fields missing from this record. An empty list cannot prove completeness."
+        }
+      }
+    },
+    "field_notes": {
+      "type": "object",
+      "additionalProperties": {"type": "string"},
+      "description": "Short explanations keyed by field name."
+    },
+    "original": {
+      "description": "The complete input JSON value, including unfamiliar fields. Use the original file to check its bytes."
+    }
+  }
+}

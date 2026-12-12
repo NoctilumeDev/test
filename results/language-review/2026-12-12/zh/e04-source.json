@@ -1,0 +1,405 @@
+{
+  "schema_version": "yanji-record-view/1",
+  "record_type": "acceptance_report",
+  "language": "zh",
+  "description": "验迹给出的验收结果为未通过（FAIL）。文件列了 9 项，7 项相符，2 项不符，0 项没有明确结果。",
+  "source": {
+    "input": "e04\\host\\demo\\deliveries\\delivery-1c157e84036d400a8179660ad7100ba8\\source\\acceptance-report.json",
+    "record_version": "0.1"
+  },
+  "identifiers": {
+    "acceptance_id": "delivery-1c157e84036d400a8179660ad7100ba8",
+    "subject": {
+      "id": "candidate",
+      "version": "02b3617f782682aa69a55811850b40836902bf9c6a5055a2dad336b3cfd4ed16",
+      "source_ref": "sha256:02b3617f782682aa69a55811850b40836902bf9c6a5055a2dad336b3cfd4ed16"
+    },
+    "plan": {
+      "id": "contract-sqlite-transfer",
+      "version": 1,
+      "sha256": "ce744f0f4c85866a790da8fdf1edd63dbd00951184409d8f2689b58e72da528e"
+    }
+  },
+  "timestamps": {
+    "created_at": "2026-12-12T12:06:24.003120Z"
+  },
+  "result": {
+    "verdict": "FAIL",
+    "execution_status": "COMPLETED",
+    "reasons": [
+      {
+        "code": "ACCEPTANCE_ASSERTION_FAILED",
+        "message": "At least one decisive assertion is false.",
+        "requirement_id": ""
+      }
+    ],
+    "checks": [
+      {
+        "id": "complete-domain",
+        "status": "PASS"
+      },
+      {
+        "id": "obligation-pre-concurrency-overlapped",
+        "status": "PASS"
+      },
+      {
+        "id": "obligation-pre-rollback-fault-observed",
+        "status": "PASS"
+      },
+      {
+        "id": "request-domain",
+        "status": "PASS"
+      },
+      {
+        "id": "attempt-domain",
+        "status": "PASS"
+      },
+      {
+        "id": "obligation-normal-payment-consistent",
+        "status": "PASS"
+      },
+      {
+        "id": "obligation-concurrent-idempotent",
+        "status": "FAIL"
+      },
+      {
+        "id": "obligation-lost-ack-retry-idempotent",
+        "status": "PASS"
+      },
+      {
+        "id": "obligation-rollback-atomic",
+        "status": "FAIL"
+      }
+    ]
+  },
+  "missing": {
+    "absent_fields": [],
+    "missing_evidence": []
+  },
+  "field_notes": {
+    "source": "文件名和记录自报的来源都不能证明记录真实。",
+    "identifiers": "用编号和摘要核对任务、版本和同一次操作。",
+    "timestamps": "各项时间分别对应不同操作。",
+    "result": "这里只摘录文件里的说法，未重新验收。",
+    "missing": "这里只列出这份记录能看出的缺项。空列表不能证明材料齐全。",
+    "absent_fields": "这种格式通常会写明，但此处没写的主要字段。",
+    "original": "保留所有原始字段和值。核对文件内容或签名时，请用原文件。",
+    "created_at": "这份记录的创建时间。",
+    "verdict": "验迹在这一份报告中给出的结论。",
+    "execution_status": "检查运行到哪一步。运行结束不代表通过。",
+    "rule_results": "验迹逐项判断的结果。",
+    "subject": "这次检查的是哪个版本。",
+    "plan": "检查时采用的规则和范围。"
+  },
+  "original": {
+    "acceptance_id": "delivery-1c157e84036d400a8179660ad7100ba8",
+    "change_scope": {
+      "consumers": [
+        "export-gate"
+      ],
+      "level": "TASK",
+      "owner": "yanji"
+    },
+    "cleanup_steps": [
+      "Release owned execution resources; preserve attempts and their first failures."
+    ],
+    "created_at": "2026-12-12T12:06:24.003120Z",
+    "evidence": [
+      {
+        "captured_at": "2026-12-12T12:06:20.620151Z",
+        "evidence_type": "yanji.check.domain",
+        "facts_digest": "401fdfe6396785f1288e368a928d22777fd8260c82a5c8ff25034dacc6b19763",
+        "observation_spec_digest": "0101a01feffa0c4aa35ddcc6671123f8f71888f21e0bf6ccb3e3e5e8d276c880",
+        "parser_version": "evidence-json/0.1",
+        "path": "evidence/001-yanji.check.domain-f08d7d84df64.json",
+        "redacted": false,
+        "redacted_fields": 0,
+        "redaction_rule_version": "privacy/0.1",
+        "retention": "local-default",
+        "sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+        "size": 948,
+        "source": "yanji-observer/1",
+        "source_name": "check-domain.json"
+      }
+    ],
+    "evidence_bindings": [
+      {
+        "candidate_count": 1,
+        "cardinality": "EXACTLY_ONE",
+        "evidence_sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+        "evidence_type": "yanji.check.domain",
+        "exact_match_count": 1,
+        "metadata_error_count": 0,
+        "observation_spec_digest": "0101a01feffa0c4aa35ddcc6671123f8f71888f21e0bf6ccb3e3e5e8d276c880",
+        "observation_spec_id": "spec-domain",
+        "requirement_id": "check-domain",
+        "status": "RESOLVED"
+      }
+    ],
+    "execution_status": "COMPLETED",
+    "governance": {
+      "claim_owner_ref": "yanji-task",
+      "drafter_ref": "operator-or-agent",
+      "seal_authority_ref": "host-frozen-contract",
+      "seal_decision": "CONFIRMED"
+    },
+    "missing_evidence": [],
+    "plan": {
+      "id": "contract-sqlite-transfer",
+      "kind": "ACCEPTANCE",
+      "sha256": "ce744f0f4c85866a790da8fdf1edd63dbd00951184409d8f2689b58e72da528e",
+      "version": 1
+    },
+    "question": "Do all frozen obligations in contract sqlite-transfer version 1 hold?",
+    "reasons": [
+      {
+        "code": "ACCEPTANCE_ASSERTION_FAILED",
+        "message": "At least one decisive assertion is false.",
+        "requirement_id": ""
+      }
+    ],
+    "report_kind": "ACCEPTANCE",
+    "reproduction_steps": [
+      "Run each frozen check against the exact candidate and retain its independent observations."
+    ],
+    "resource_budget": {},
+    "rule_results": [
+      {
+        "category": "SUFFICIENCY",
+        "explanation": "The resolved operands satisfy the declared rule.",
+        "id": "complete-domain",
+        "left": {
+          "evidence_sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+          "kind": "EVIDENCE",
+          "path": "/metadata/veritrail_observation/coverage",
+          "requirement_id": "check-domain",
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": "COMPLETE"
+        },
+        "operator": "eq",
+        "right": {
+          "evidence_sha256": null,
+          "kind": "LITERAL",
+          "path": null,
+          "requirement_id": null,
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": "COMPLETE"
+        },
+        "status": "PASS"
+      },
+      {
+        "category": "SUFFICIENCY",
+        "explanation": "The resolved operands satisfy the declared rule.",
+        "id": "obligation-pre-concurrency-overlapped",
+        "left": {
+          "evidence_sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+          "kind": "EVIDENCE",
+          "path": "/facts/concurrency_overlapped",
+          "requirement_id": "check-domain",
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": true
+        },
+        "operator": "eq",
+        "right": {
+          "evidence_sha256": null,
+          "kind": "LITERAL",
+          "path": null,
+          "requirement_id": null,
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": true
+        },
+        "status": "PASS"
+      },
+      {
+        "category": "SUFFICIENCY",
+        "explanation": "The resolved operands satisfy the declared rule.",
+        "id": "obligation-pre-rollback-fault-observed",
+        "left": {
+          "evidence_sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+          "kind": "EVIDENCE",
+          "path": "/facts/rollback_fault_observed",
+          "requirement_id": "check-domain",
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": true
+        },
+        "operator": "eq",
+        "right": {
+          "evidence_sha256": null,
+          "kind": "LITERAL",
+          "path": null,
+          "requirement_id": null,
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": true
+        },
+        "status": "PASS"
+      },
+      {
+        "category": "INTEGRITY",
+        "explanation": "The resolved operands satisfy the declared rule.",
+        "id": "request-domain",
+        "left": {
+          "evidence_sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+          "kind": "EVIDENCE",
+          "path": "/metadata/veritrail_observation/request_seal_digest",
+          "requirement_id": "check-domain",
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": "602cf4c42a0882af21752b5ba1ad853394a5c606bc3b2e43b729166987614f14"
+        },
+        "operator": "eq",
+        "right": {
+          "evidence_sha256": null,
+          "kind": "LITERAL",
+          "path": null,
+          "requirement_id": null,
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": "602cf4c42a0882af21752b5ba1ad853394a5c606bc3b2e43b729166987614f14"
+        },
+        "status": "PASS"
+      },
+      {
+        "category": "INTEGRITY",
+        "explanation": "The resolved operands satisfy the declared rule.",
+        "id": "attempt-domain",
+        "left": {
+          "evidence_sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+          "kind": "EVIDENCE",
+          "path": "/metadata/veritrail_observation/collection_session_id",
+          "requirement_id": "check-domain",
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": "attempt-0001-ae2e110a"
+        },
+        "operator": "eq",
+        "right": {
+          "evidence_sha256": null,
+          "kind": "LITERAL",
+          "path": null,
+          "requirement_id": null,
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": "attempt-0001-ae2e110a"
+        },
+        "status": "PASS"
+      },
+      {
+        "category": "ASSERTION",
+        "explanation": "The resolved operands satisfy the declared rule.",
+        "id": "obligation-normal-payment-consistent",
+        "left": {
+          "evidence_sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+          "kind": "EVIDENCE",
+          "path": "/facts/normal_payment_consistent",
+          "requirement_id": "check-domain",
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": true
+        },
+        "operator": "eq",
+        "right": {
+          "evidence_sha256": null,
+          "kind": "LITERAL",
+          "path": null,
+          "requirement_id": null,
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": true
+        },
+        "severity": "HARD",
+        "status": "PASS"
+      },
+      {
+        "category": "ASSERTION",
+        "explanation": "The resolved operands do not satisfy the declared rule.",
+        "id": "obligation-concurrent-idempotent",
+        "left": {
+          "evidence_sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+          "kind": "EVIDENCE",
+          "path": "/facts/concurrent_idempotent",
+          "requirement_id": "check-domain",
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": false
+        },
+        "operator": "eq",
+        "right": {
+          "evidence_sha256": null,
+          "kind": "LITERAL",
+          "path": null,
+          "requirement_id": null,
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": true
+        },
+        "severity": "HARD",
+        "status": "FAIL"
+      },
+      {
+        "category": "ASSERTION",
+        "explanation": "The resolved operands satisfy the declared rule.",
+        "id": "obligation-lost-ack-retry-idempotent",
+        "left": {
+          "evidence_sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+          "kind": "EVIDENCE",
+          "path": "/facts/lost_ack_retry_idempotent",
+          "requirement_id": "check-domain",
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": true
+        },
+        "operator": "eq",
+        "right": {
+          "evidence_sha256": null,
+          "kind": "LITERAL",
+          "path": null,
+          "requirement_id": null,
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": true
+        },
+        "severity": "HARD",
+        "status": "PASS"
+      },
+      {
+        "category": "ASSERTION",
+        "explanation": "The resolved operands do not satisfy the declared rule.",
+        "id": "obligation-rollback-atomic",
+        "left": {
+          "evidence_sha256": "f08d7d84df64285a687ff25ec3af96eac94f88e09d29c83e8bad5a9d2f9632c2",
+          "kind": "EVIDENCE",
+          "path": "/facts/rollback_atomic",
+          "requirement_id": "check-domain",
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": false
+        },
+        "operator": "eq",
+        "right": {
+          "evidence_sha256": null,
+          "kind": "LITERAL",
+          "path": null,
+          "requirement_id": null,
+          "resolution": "RESOLVED",
+          "resolved": true,
+          "value": true
+        },
+        "severity": "HARD",
+        "status": "FAIL"
+      }
+    ],
+    "schema_version": "0.1",
+    "subject": {
+      "id": "candidate",
+      "source_ref": "sha256:02b3617f782682aa69a55811850b40836902bf9c6a5055a2dad336b3cfd4ed16",
+      "version": "02b3617f782682aa69a55811850b40836902bf9c6a5055a2dad336b3cfd4ed16"
+    },
+    "verdict": "FAIL"
+  }
+}

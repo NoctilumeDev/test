@@ -1,54 +1,27 @@
-# Two-service HTTP retry and restart experiment
+# 两个转账服务的重试与重启实验
 
-`candidate.py` is intentionally broken. It runs one service per process with
-`--role sender|receiver --db FILE --ready-file FILE`; the sender additionally
-takes `--peer URL`. Every service binds `127.0.0.1` on a dynamically assigned port.
-The ready receipt identifies the actual process and bound port. `/health` is a
-real HTTP readiness probe; `/pay` and `/credit` carry a business ID and amount.
+这组实验检查：钱已入账但回应丢失时，重试会不会重复扣款或收款；付款服务被终止并重启后，能否继续原来那笔转账。两个服务和故障代理都是真实进程，通信走真实 HTTP，但全部运行在同一台主机。
 
-The observer starts a receiver, its own separate fault-proxy process, and a
-sender. Each service owns a separate durable SQLite database. The proxy forwards
-real HTTP traffic and, for fault cases, closes the first caller connection only
-after reading the receiver's response. The observer additionally reads the
-receiver's database before retrying: a response alone is not proof of receipt.
-Before any transfer, independent database readback must confirm sender 1000,
-receiver 0, and two empty transfer ledgers. The final caller response must be
-HTTP 200 as well as the durable effects being correct; a final business error
-is a property failure. The first response may be 503 after injected loss.
+## 服务和检查方式
 
-The three fresh scenarios are normal settlement, lost-response retry, and lost
-response followed by a forced sender-process exit and restart against the same
-database. The last scenario explicitly retries from the caller. It does not
-claim automatic repair with no caller or cross-host/physical-disk durability.
+`candidate.py` 是故意保留缺陷的初始程序。每个服务进程接受 `--role sender|receiver --db FILE --ready-file FILE`；付款服务还接受 `--peer URL`。服务只监听 `127.0.0.1`，端口由系统分配。就绪文件记录实际进程和端口，`/health` 用真实 HTTP 检查服务是否可用，`/pay` 和 `/credit` 传递业务号及金额。
 
-`testlab.distributed.observe(candidate, output)` requires a new output directory.
-The result has `facts`, `fact_validity`, `execution_complete`, and paths relative
-to output. Invalid scenarios omit the corresponding property from `facts`;
-timeouts and missing observations are not fabricated business counterexamples.
-Raw HTTP bodies, request/response metadata, proxy events, process logs/receipts,
-both databases, snapshots and artifact hashes remain available for readback.
-All direct subprocesses are owned and reaped, including on interrupted setup.
+检查工具依次启动收款服务、自己管理的故障代理和付款服务。双方各用一个保存账目的 SQLite 数据库。代理转发真实请求，在故障场景中先收到收款方回应，再断开第一次调用连接。重试前，检查工具还要直接读收款方数据库；仅收到回应不能证明钱已入账。
 
-The first real M run in `runs/cross-initial/distributed-broken` retained
-`COMPLETED / FAIL`: both retry scenarios produced sender 750, receiver 250,
-two credits, and an unresolved original PENDING entry. `candidate_fixed.py` was
-then added. Each service now atomically decides the durable unique business ID;
-sender retry resumes its existing PENDING transfer without a second debit, and
-receiver retry returns the already committed credit without a second credit.
-That candidate repair preserved the original candidate, observer and contract;
-the later observer changes are described below. The contract remains unchanged.
+每个场景从新数据库开始。转账前必须直接读到付款方余额 1000、收款方余额 0，双方流水为空。除了账目正确，正常首次调用或最后一次重试还必须返回 HTTP 200；最终业务报错算不符合要求。制造回应丢失后，第一次返回 503 可以是允许的中间状态。
 
-A subsequent cross-review produced `candidate_compensating.py`: it durably
-credits twice, then erases the extra row and repairs the balance on confirmation.
-The original observer and M both passed this violating candidate because only
-the final database state decided the properties. The original direct observer
-run is retained in `runs/distributed-observer-counterexample`, and the original
-M result in `runs/cross-initial/distributed-compensating-before-review`.
-The observer was then corrected, without weakening or changing the contract, to
-check every retained `after_first`, restart-before-retry, after-request, and
-after-cleanup snapshot for at-most-once effects and matching business ID, amount,
-balance and ledger state. This deliberately does not claim that states between
-these observed checkpoints have been exhaustively inspected.
+三个场景是正常转账、丢回应后重试，以及丢回应后强制终止付款服务、用原数据库重启、再由调用方重试。最后一个场景不证明无需重试就能自动恢复，也不检查跨主机故障或物理磁盘损坏。
 
-The bounded contract is `contracts/distributed-v1.json`; this fixture is not a general proof
-of distributed correctness or a sandbox for hostile candidate programs.
+`testlab.distributed.observe(candidate, output)` 要求使用新的输出目录。结果包含 `facts`、`fact_validity`、`execution_complete` 和相对输出路径。没做完的场景不能提供有效业务结论，超时和缺少观察不能伪装成业务反例。原始 HTTP 内容、请求和回应信息、代理事件、进程日志、双方数据库、读回副本及文件哈希均保留。工具会回收自己启动的全部直接子进程，包括启动中途被打断的情况。
+
+## 历史结果与修复
+
+第一次真实 M 检查保存在 `runs/cross-initial/distributed-broken`，结果为 `COMPLETED / FAIL`：两个重试场景都留下付款方 750、收款方 250、两次收款，以及一条仍为 PENDING 的原转账记录。
+
+随后新增 `candidate_fixed.py`。双方都把业务号唯一性检查和记账放在一次数据库事务中；付款重试继续原有 PENDING 转账，不再扣钱；收款重试返回已保存的收款结果，不再入账。该次修复保留了原程序、检查工具和合同；后续检查工具的变化如下，合同仍未改动。
+
+另一次审查构造了 `candidate_compensating.py`：先真实收款两次，再在确认时删除多余流水、修正余额。旧检查工具只根据最后的账目生成结论，因此它和 M 都把这个有问题的程序判为通过。直接观察记录在 `runs/distributed-observer-counterexample`，原 M 结果在 `runs/cross-initial/distributed-compensating-before-review`。
+
+检查工具后来改为核对所有已保存时点：`after_first`、重启后重试前、请求后和清理后。每个时点都要检查是否重复扣收款，以及业务号、金额、余额与流水是否对应。这没有放宽或修改合同，也不表示已经观察了这些时点之间的每一个瞬间。
+
+合同是 `contracts/distributed-v1.json`。结果只说明这些已安排场景的表现，不证明所有分布式系统正确，也不能隔离恶意待测程序。

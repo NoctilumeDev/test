@@ -26,22 +26,22 @@ def sample(output: Path, mode: str = "normal") -> dict:
                 for trial in ("first", "second") for arm in ("baseline", "intervention")]
     contract = {
         "schema_version": 2, "id": "replay-diagnosis", "version": 1,
-        "goal": "Establish a bounded explanation of repeated credit under duplicate delivery",
-        "scope": "Two repetitions, one SQLite candidate, amount 7; compare the two registered hypotheses only",
-        "assumptions": ["Selected observer and SQLite readback are trusted"],
-        "exclusions": ["All possible causes", "Other schedules and workloads", "Repairing this intentionally broken candidate"],
-        "controls": ["Compare one request with duplicate delivery; explicit executable controls are under experiments"],
+        "goal": "检查同一收款请求被重复送达时，为什么会重复入账；结论只限于本次实验。",
+        "scope": "同一个 SQLite 程序重复做两轮实验，每次金额为 7；只比较事先列出的两种解释。",
+        "assumptions": ["本实验依赖指定检查工具可靠，并能正确直接读取 SQLite 数据库。"],
+        "exclusions": ["不排除所有其他原因", "不检查其他执行顺序和工作负载", "不修复这个故意有缺陷的程序"],
+        "controls": ["比较同一请求送达一次和送达两次的结果；要固定哪些条件，具体列在 experiments 中。"],
         "open_questions": [], "artifact": {"entrypoint": "candidate.py"},
         "checks": [{"id": "sqlite", "adapter": {"kind": "command", "pack": str(output / "observer"),
                     "argv": ["{python}", "-I", "{pack}/probe.py", "{candidate}", "{output}", "{request}", mode],
                     "timeout_seconds": 60}}],
         "obligations": [
-            {"id": "ledger-consistency", "kind": "invariant", "statement": "Observed balance equals actual receipt rows",
+            {"id": "ledger-consistency", "kind": "invariant", "statement": "第二轮重复通知后，读到的余额必须与数据库中的实际入账记录相符。",
              "left": {"check": "sqlite", "path": "/facts/second_intervention/outcome/ledger_matches_rows"},
              "operator": "eq", "right": True},
-            {"id": "all-runs", "kind": "closure", "statement": "All four pre-registered executions were observed",
+            {"id": "all-runs", "kind": "closure", "statement": "事先安排的四次运行都必须有实际观察记录。",
              "left": operand("run_count"), "operator": "eq", "right": 4}],
-        "experiments": [{"id": "replay", "scope": "Duplicate receipt replay with fixed ledger input and environment",
+        "experiments": [{"id": "replay", "scope": "固定账目输入和运行环境，只比较收款请求送达一次与重复送达的结果。",
             "binding": {"candidate": "/candidate_sha256", "attempt": "/attempt_id"},
             "fixed": [{"id": "amount", "path": "/input/amount", "expected": 7},
                       {"id": "currency", "path": "/input/currency", "expected": "CNY"},
@@ -55,11 +55,11 @@ def sample(output: Path, mode: str = "normal") -> dict:
             "intervention": {"id": "repeat-count", "path": "/input/replays", "before": 1, "after": 2},
             "preconditions": [{"id": "executed", "path": "/runtime/exit_code", "expected": 0}],
             "repetitions": 2, "trials": trials, "order": None}],
-        "diagnoses": [{"id": "double-credit", "scope": "Replay reproduces double credit with two correlated receipt rows in this candidate",
+        "diagnoses": [{"id": "double-credit", "scope": "只检查这个程序：同一请求重复送达后，是否重复入账并留下对应的两条入账记录。",
             "experiments": ["replay"], "hypotheses": [
-                {"id": "duplicate", "statement": "This candidate credits each delivery of the same request again",
+                {"id": "duplicate", "statement": "这个程序每收到一次相同请求，就会再入账一次。",
                  "predictions": predicates("dup", 14), "positive_evidence": predicates("dup-mechanism", 14, True)},
-                {"id": "idempotent", "statement": "This candidate credits the same request only once",
+                {"id": "idempotent", "statement": "这个程序对同一请求只入账一次。",
                  "predictions": predicates("once", 7), "positive_evidence": predicates("once-mechanism", 7, True)}]}],
         "claims": [{"id": "replay-explanation", "diagnosis": "double-credit", "hypothesis": "duplicate",
                     "refutations": [{"hypothesis": "idempotent", "prediction": "once-first-intervention"}]}],
@@ -85,6 +85,6 @@ def demo(output: Path) -> dict:
             raise RuntimeError(f"Unexpected experimental qualification for {mode}: {result}")
         results[mode] = result
     result = {"kind": "real-sqlite-controlled-diagnosis-and-counterexamples", "results": results,
-              "note": "Normal PASS qualifies the bounded diagnosis contract, not software correctness or a repair."}
+              "note": "正常案例的 PASS 只表示本次故障解释符合约定；不表示软件整体正确，也不表示已经修复。"}
     write_json(output / "summary.json", result)
     return result

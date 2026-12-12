@@ -1,7 +1,7 @@
-"""One host-owned task line: contract -> attempts -> feedback -> exact export.
+"""Run a task from its agreed checks through repair attempts to code export.
 
-The task directory, selected verification programs and host are trusted. This
-module does not confer a sandbox or authenticate arbitrary caller assertions.
+This workflow trusts the host, task directory, and selected checking tools.
+It does not isolate programs or authenticate arbitrary claims from callers.
 """
 from __future__ import annotations
 
@@ -239,8 +239,8 @@ class Product:
                                         "error": f"{type(exc).__name__}: {exc}"})
                 raise
 
-    def _recheck(self, task_id: str) -> dict:
-        """Caller owns task lock. Recompute proof; never trust a stored PASS."""
+    def _recheck(self, task_id: str, *, trace=None) -> dict:
+        """Rerun the checks while the caller holds the task lock; do not trust saved PASS."""
         checked = {"delivery_eligible": False, "m_verdict": "UNAVAILABLE", "reasons": [], "feedback": []}
         try:
             state, contract, selection = self._selected(task_id)
@@ -276,7 +276,9 @@ class Product:
             checked["aborted"] = any(item.get("error") == "ABORTED" or
                                      (item.get("process") or {}).get("status") == "ABORTED"
                                      for item in observations.values())
-            result = evaluate(contract, request, observations, None)
+            # On delivery M writes its report before the host sees the returned value.
+            output = trace.capture_source() if trace is not None else None
+            result = evaluate(contract, request, observations, output)
             recorded = read_json(attempt / "result.json")
             for key in ("m_verdict", "execution_status", "ledger", "feedback", "method"):
                 if result.get(key) != recorded.get(key):
@@ -369,4 +371,4 @@ class Product:
         return {"stop_reason": "BUDGET_EXHAUSTED", **self.status(task_id)}
 
     def deliver(self, task_id: str, destination: Path) -> dict:
-        return delivery.export(self.store, task_id, Path(destination), self._recheck)
+        return delivery.export(self.store, task_id, Path(destination), self._recheck, capture_source=True)

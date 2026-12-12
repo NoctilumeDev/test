@@ -1,3 +1,3 @@
-"""Headless contract, evidence, repair and delivery workflow around VeriTrail M."""
+"""Run checks, review evidence, retry repairs, and export code using VeriTrail M."""
 
 __version__ = "0.4.0"

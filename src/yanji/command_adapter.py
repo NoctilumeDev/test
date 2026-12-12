@@ -1,7 +1,8 @@
-"""Frozen, operator-selected external observers, independent of the candidate.
+"""Run the external checking tools selected and saved by the operator.
 
-The pack is trusted domain code, not an agent-selected test or a sandbox. Its
-structured facts still need explicit validity; its self-declared verdict is ignored.
+The host trusts these tools and runs them separately from the submitted code.
+This does not sandbox either program. Each reported fact needs a validity flag;
+the tool's own pass/fail claim does not decide acceptance.
 """
 from __future__ import annotations
 
@@ -62,7 +63,7 @@ def freeze(spec: dict, destination: Path) -> dict:
 
 
 def verify(frozen: dict) -> bool:
-    """Recheck both the stored selection and the current executable/pack bytes."""
+    """Check that the saved tool selection and the tool files still match."""
     try:
         if set(frozen) != {"kind", "spec", "pack", "executable", "python", "sha256"}:
             return False
@@ -147,7 +148,7 @@ def observe(frozen: dict, candidate: Path, request: dict, output: Path) -> dict:
                 or type(response.get("execution_complete")) is not bool:
             raise ValueError("observation requires facts, fact_validity and Boolean execution_complete")
         raw = _raw_evidence(response.get("raw_evidence", []), output)
-        # Missing/invalid validity never means true, including numeric/container facts.
+        # Only an explicit True allows a fact to be used, regardless of its type.
         declared_validity = {name: validity.get(name) is True for name in facts}
         result.update(facts=facts, fact_validity=declared_validity, raw_evidence=raw,
                       execution_complete=response["execution_complete"] and all(declared_validity.values()))

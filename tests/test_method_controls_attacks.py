@@ -66,8 +66,8 @@ class RevisionBoundaryAttacks(unittest.TestCase):
         return contract
 
     def test_same_id_json_boolean_to_integer_requires_explicit_obligation_approval(self):
-        # Python equality incorrectly treats these pairs as equal. The review
-        # denominator must use the contract's JSON semantics, recursively.
+        # Python treats these pairs as equal. Contract comparisons must preserve
+        # their JSON types, including values inside lists and objects.
         selection = {"identity": {"authorities": {}}}
         for before_value, after_value in ((True, 1), ([True], [1]),
                                            ({"enabled": True}, {"enabled": 1})):

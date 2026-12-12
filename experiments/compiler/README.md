@@ -1,17 +1,17 @@
-# Finite IR optimizer experiment
+# 表达式优化检查
 
-The candidate reads `--input` IR JSON and writes `--output` IR JSON. The observer
-owns the input domain, independent interpreter, restricted C emitter, GCC calls,
-native execution and comparison. Candidate output is an IR, not an accepted
-verdict.
+这组实验检查：优化程序虽然改变了计算写法，计算结果是否保持不变。它比较真实 GCC 编译运行的结果，不接受优化程序自己说“通过”。
 
-For `x` from 0 to 255 and `k` in `{1,2,127,128,255}`, `add8(x,k)` is addition
-modulo 256. The broken optimizer folds `add8(x,k)>x` to true and changes 513 of
-1280 outputs. The repair transforms it to `x<256-k`, preserving all tested
-outputs while still removing the modular addition. Performance is not measured.
+## 输入和检查范围
 
-The contract is [compiler-v1.json](../../contracts/compiler-v1.json). Missing
-tools, a failed baseline oracle, incomplete output or changed execution artifacts
-cannot establish successful semantics. The installed GCC toolchain is trusted;
-binding the driver does not independently qualify cc1, assembler, linker,
-headers or runtime. This is not a complete compiler or a proof over all IR.
+待测程序从 `--input` 读取 IR JSON（表达式的结构化写法），向 `--output` 写出优化后的 IR JSON。检查工具负责选定输入、独立计算正确结果、生成 C、调用 GCC、运行程序并比较结果。待测程序只能提交表达式，不能提交验收结论。
+
+`x` 遍历 0 到 255，`k` 取 `{1,2,127,128,255}`。`add8(x,k)` 表示相加后对 256 取余，因此超过 255 会从 0 重新计数。
+
+## 历史结果与修复
+
+初始优化程序把 `add8(x,k)>x` 直接改成真，导致 1280 个结果中有 513 个改变。修复后改成 `x<256-k`，在全部测试输入上保持结果一致，同时仍然去掉了取余加法。这项实验没有测量速度提升。
+
+合同见 [compiler-v1.json](../../contracts/compiler-v1.json)。缺少工具、原程序与独立计算结果不一致、输出不完整或运行文件发生变化，都不能据此声称优化正确。
+
+结果依赖已安装的 GCC 工具链可靠。固定 GCC 入口程序的身份，不等于单独验证过它调用的 cc1、汇编器、链接器、头文件和运行库。这不是完整编译器，也没有检查所有可能的表达式。

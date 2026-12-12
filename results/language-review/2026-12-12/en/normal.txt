@@ -1,0 +1,18 @@
+No differences found in the records reviewed.
+Task demo · Local records
+Report generated at 2026-12-12T12:06:33.706182+00:00
+Last read at 2026-12-12T12:06:33.706182+00:00. Last event #14 was recorded at 2026-12-12T12:06:20.220996+00:00.
+Of 1 local agent calls, 1 commands finished.
+
+Check 1 · Yanji reported FAIL. The task runner recorded FAIL.
+Of 6 checks, 4 passed, 2 failed and 0 are unresolved.
+
+Check 2 · Yanji reported PASS. The task runner recorded PASS.
+Of 6 checks, 6 passed, 0 failed and 0 are unresolved.
+
+Delivery 1 · exported. files match the checked version.
+Before export, Yanji reported PASS. Delivery received PASS.
+
+This review covers local records and the export folders you selected. It cannot verify provider activity, who approved an action, or whether one account rewrote all records.
+Yanji 0.4.0 · This report cannot approve or block delivery.
+Use --details to locate the original records.

@@ -1,4 +1,4 @@
-"""Run source provenance, unmodified upstream tests, and new host/domain tests."""
+"""Check that upstream files are unchanged, then run upstream and local tests."""
 import os
 from pathlib import Path
 import subprocess

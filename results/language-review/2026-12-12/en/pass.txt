@@ -1,0 +1,20 @@
+Acceptance checks passed (PASS).
+1. The same transfer was submitted twice. The payer paid 125, the recipient received 125, and the database recorded one entry.
+2. After the failed transfer, both balances matched their starting values. No transfer entry remained.
+Planned checks (6) — 6 passed, 0 failed, 0 unresolved.
+- Duplicate request. Payer 1000 → 875, recipient 0 → 125, 1 entry.
+- Credit failure test. Payer 1000 → 1000, recipient 0 → 0, 0 entries.
+Task: Check that local SQLite transfers keep correct accounts during duplicate calls and failures. This is not a production payment system.
+Scope: One host, a SQLite database, and two Python processes. Balances are integers, and each transfer is 125.
+Check execution: completed (COMPLETED)
+Delivery: the actual outcome is not recorded here.
+Assumptions: These checks assume the host and selected observer are reliable. The observer decides which readings can be used to judge the result.
+Outside scope: Does not connect to a real payment provider; Does not test distributed payments in production; Does not cover every execution order; Does not isolate arbitrary malicious programs; Does not measure how much human work is saved
+Limitation: The recorded controls are descriptions only. They do not show that a controlled experiment or diagnosis was completed.
+Task payment  ·  Attempt attempt-0005-3b7f34cd
+Program 72cb81a1d7ec…  ·  Requirements version 1
+Original report created  2026-12-12T12:06:30.926000Z
+Check requested  2026-12-12T12:06:29.640554Z
+Use --details for individual requirements, values and source files.
+Full record: host\payment\attempts\attempt-0005-3b7f34cd
+This view only reads records. It did not rerun the experiment.

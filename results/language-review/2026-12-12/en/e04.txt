@@ -1,0 +1,20 @@
+The program failed its checks but was exported anyway.
+Task demo · Local records
+Report generated at 2026-12-12T12:06:37.425519+00:00
+Last read at 2026-12-12T12:06:37.425519+00:00. Last event #9 was recorded at 2026-12-12T12:06:24.341222+00:00.
+
+Check 1 · Yanji reported FAIL. The task runner recorded PASS.
+Of 6 checks, 4 passed, 2 failed and 0 are unresolved.
+
+Delivery 1 · exported. files match the checked version.
+Before export, Yanji reported FAIL. Delivery received PASS.
+
+What to check
+- Yanji reported FAIL, the host recorded PASS, and the receipt says PASS.
+- Yanji reported FAIL, but the delivery system received PASS.
+- The export was recorded, but the checks do not show an agreed pass.
+The records do not explain why. Check the originals before deciding what to do.
+
+This review covers local records and the export folders you selected. It cannot verify provider activity, who approved an action, or whether one account rewrote all records.
+Yanji 0.4.0 · This report cannot approve or block delivery.
+Use --details to locate the original records.

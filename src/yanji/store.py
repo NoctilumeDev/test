@@ -1,4 +1,4 @@
-"""Process-locked task state with immutable contracts and chained history."""
+"""Lock task updates, preserve saved contracts, and check the history for changes."""
 from __future__ import annotations
 
 from contextlib import contextmanager
@@ -45,8 +45,8 @@ def write_json(path: Path, value, *, replace: bool = False) -> None:
             checked_path(path, exists=False)
             os.replace(temporary, path)
         else:
-            # An exclusive hard-link publication cannot overwrite an existing
-            # contract/event, unlike POSIX rename. Remove only our temporary name.
+            # Unlike POSIX rename, creating this hard link fails if the target
+            # already exists. Remove only our temporary file name.
             os.link(temporary, path)
             temporary.unlink()
         if os.name != "nt":

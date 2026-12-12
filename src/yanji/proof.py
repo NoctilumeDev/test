@@ -1,12 +1,13 @@
-"""Project independently valid facts into one unmodified M acceptance decision.
+"""Give usable observations to the unchanged M engine for one acceptance check.
 
-Adapters own domain-specific validity: a failed compiler baseline must invalidate
-dependent semantic facts. Declared preconditions add global sufficiency; they do
-not silently erase unrelated valid counterexamples from the same check.
+Each adapter decides which measurements can be used. For example, if the
+baseline program fails to compile, comparisons that depend on it are unusable.
+A failed prerequisite does not erase another independently observed failure.
 """
 from __future__ import annotations
 
 import copy
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 import re
@@ -120,8 +121,8 @@ def build_evidence(plan: dict, request: dict, check_id: str, observation: dict) 
         raise ContractError("observation needs facts, fact_validity and Boolean execution_complete")
     if any(not isinstance(key, str) for key in facts) or any(not isinstance(key, str) for key in validity):
         raise ContractError("observation fact names must be strings")
-    # This is a per-top-level-fact projection, including numeric/container facts.
-    # An invalid sibling cannot erase a valid counterexample.
+    # Keep each top-level fact only when its validity flag is True.
+    # An unusable fact must not erase a usable counterexample beside it.
     projected = {key: copy.deepcopy(value) for key, value in facts.items() if validity.get(key) is True}
     spec = next((item for item in plan["observation_specs"] if item["id"] == _id("spec-", check_id)), None)
     if spec is None:
@@ -136,11 +137,20 @@ def build_evidence(plan: dict, request: dict, check_id: str, observation: dict) 
             "normalization_semantics_version": "yanji-fact-validity/1", "facts_digest": sha256_json(projected)}}}
 
 
-def evaluate(contract: dict, request: dict, observations: dict, output: Path | None = None) -> dict:
-    """Recompute from contract and observations; never consume a stored ledger.
+@dataclass(frozen=True)
+class ReportTarget:
+    """Identify one evaluation, even when several deliveries use the same attempt."""
 
-    A provided output is a fresh M bundle destination. None computes in memory.
-    The obligation ledger is a projection of this one M decision, not an Oracle.
+    directory: Path
+    acceptance_id: str
+
+
+def evaluate(contract: dict, request: dict, observations: dict, output: Path | ReportTarget | None = None) -> dict:
+    """Rerun the checks from the contract and observations, not a saved result.
+
+    If output is set, write a new M report there; otherwise keep it in memory.
+    The per-requirement results describe that same M run. They are not a second
+    independent check.
     """
     contract = validate_contract(contract)
     plan = make_plan(contract, request)
@@ -159,8 +169,10 @@ def evaluate(contract: dict, request: dict, observations: dict, output: Path | N
     if output is None:
         decision = evaluate_acceptance(plan, imported, execution_status)
     else:
+        target = (output if isinstance(output, ReportTarget)
+                  else ReportTarget(Path(output), _id("attempt-", request["attempt_id"])))
         decision = create_acceptance_bundle_from_imported(plan=plan, imported_evidence=imported,
-            output=Path(output), acceptance_id=_id("attempt-", request["attempt_id"]), execution_status=execution_status)
+            output=target.directory, acceptance_id=target.acceptance_id, execution_status=execution_status)
     rule_results = {row["id"]: row for row in decision["rule_results"]}
     ledger = []
     obligations = contract["obligations"] + compiled_obligations(contract, request)

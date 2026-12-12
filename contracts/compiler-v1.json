@@ -2,14 +2,14 @@
   "id": "u8-optimizer",
   "domain": "compiler",
   "version": 1,
-  "purpose": "Check one bounded optimizer through original and optimized native GCC executables and an independent integer oracle",
-  "scope": "The five testlab-u8-ir/v1 expressions add8(x,k)>x; x exhaustively 0..255, k in [1,2,127,128,255]; add8 is addition modulo 256; observable output is Boolean",
+  "purpose": "Check one expression optimizer by compiling and running the original and optimized programs with GCC, then comparing both against an independent calculation.",
+  "scope": "Five testlab-u8-ir/v1 expressions of the form add8(x,k)>x. Test every x from 0 through 255, with k in [1,2,127,128,255]. add8 adds modulo 256; the result is Boolean.",
   "required_facts": ["candidate_compiles", "semantics_preserved", "boundary_cases_preserved"],
   "experiment_preconditions": ["baseline_matches_oracle"],
-  "minimum_closure": "Freeze IR and optimizer; interpret original IR independently; lower original and optimized IR through a trusted emitter; compile and execute both with real GCC; compare all 1280 outputs; retain failures before repair and rerun",
-  "controls": "Identical emitter, GCC identity and flags, input domain and native driver for source and candidate; only candidate IR transformation changes",
-  "semantics_reference": "C11 committee draft N1570 section 6.3.1.3 paragraph 2: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf ; unsigned uint8_t conversion reduces modulo 256. Intermediate unsigned addition is at most 510.",
-  "incomplete_policy": "Missing GCC, launch failure, timeout, missing retained IR/executable/output, incomplete domain or baseline-oracle disagreement leave candidate semantic facts invalid; they do not establish PASS or a candidate semantic counterexample",
-  "rejection_policy": "After the independent baseline succeeds, completed candidate rejection of valid input, malformed output IR, or completed GCC rejection of candidate output is valid candidate_compiles=false. Baseline-oracle disagreement blocks all candidate judgment.",
-  "non_claims": ["all compiler transformations", "all IR programs", "signed overflow semantics", "LLVM poison or undef", "proof of GCC", "all architectures", "hostile-code sandbox", "measured reduction of human work"]
+  "minimum_closure": "Keep the input IR and optimizer fixed. Calculate the original IR results independently. Use the same trusted emitter to convert both IR versions to C, compile and run both with GCC, and compare all 1280 outputs. Keep failed runs before repairing and rerunning.",
+  "controls": "Use the same emitter, GCC binary and flags, input range, and native driver for both versions. Change only the candidate IR transformation.",
+  "semantics_reference": "C11 committee draft N1570, section 6.3.1.3 paragraph 2: https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf ; conversion to unsigned uint8_t reduces the value modulo 256. The intermediate unsigned sum is at most 510.",
+  "incomplete_policy": "Do not judge candidate results if GCC is missing, a process fails to start or times out, retained IR, executables, or output are missing, the input range is incomplete, or the original program disagrees with the independent calculation. These cases establish neither a pass nor an incorrect candidate result.",
+  "rejection_policy": "First require the original program to match the independent calculation. After that, a completed candidate run that rejects valid input or emits malformed IR, or a completed GCC run that rejects candidate output, establishes candidate_compiles=false. If the original program disagrees with the independent calculation, do not judge the candidate.",
+  "non_claims": ["Does not cover every compiler transformation", "Does not cover every IR program", "Does not check signed overflow", "Does not check LLVM poison or undef", "Does not prove GCC correct", "Does not cover every architecture", "Does not isolate hostile code", "Does not measure time saved for people"]
 }

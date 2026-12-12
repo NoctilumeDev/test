@@ -1,4 +1,4 @@
-"""Installed-product method experiment and explicit operator revision readback.
+"""Run the installed diagnosis demo and test operator-approved contract changes.
 
 The generated key and approvals are test fixtures for a scripted operator, not
 approval on behalf of an actual user. No secret is retained in the run output.

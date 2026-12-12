@@ -1,0 +1,36 @@
+Acceptance checks failed (FAIL).
+1. The payer was charged 250 instead of 125 for a single transfer. The database shows 2 entries.
+2. The recipient got nothing, but the payer was still short 125 after the transfer failed.
+Planned checks (6) — 4 passed, 2 failed, 0 unresolved.
+- Duplicate request. Payer 1000 → 750, recipient 0 → 250, 2 entries.
+  payment-concurrent  ·  checks/domain/concurrent/snapshot.json
+- Credit failure test. Payer 1000 → 875, recipient 0 → 0, 0 entries.
+  payment-rollback  ·  checks/domain/rollback/snapshot.json
+- Normal transfer. Payer 1000 → 875, recipient 0 → 125, 1 entry.
+  payment-normal  ·  checks/domain/normal/snapshot.json
+- Retry after a lost response. Payer 1000 → 875, recipient 0 → 125, 1 entry.
+  payment-lost_ack  ·  checks/domain/lost_ack/snapshot.json
+Task: Check that local SQLite transfers keep correct accounts during duplicate calls and failures. This is not a production payment system.
+Scope: One host, a SQLite database, and two Python processes. Balances are integers, and each transfer is 125.
+Record identity: task_id=payment; attempt_id=attempt-0001-46ee4a19; candidate_sha256=02b3617f782682aa69a55811850b40836902bf9c6a5055a2dad336b3cfd4ed16; contract_sha256=7794d020bbae6722f2ace5e4f552bdbed5be2f26379a7fd5a1026bfbe60f189b; tools_sha256=ad9aaa5be6b2458d29cdafa1668ea1998980e46d990ca802e1cf110512acfb86
+Check execution: completed (COMPLETED)
+Delivery: the actual outcome is not recorded here.
+- At least one required check failed. [ACCEPTANCE_ASSERTION_FAILED]
+Requirements and recorded values:
+- After a normal transfer, the sender has been debited 125 and the receiver credited 125. The business ID has exactly one correct ledger entry, and the database integrity check succeeds. [normal-payment-consistent]: passed (PASS) [severity=HARD]; recorded: normal transfer balances match the records [/facts/normal_payment_consistent]: true; required comparison: equals true
+- When two calls process the same business ID concurrently, there must still be only one debit, one credit, and one correct ledger entry. [concurrent-idempotent]: failed (FAIL) [severity=HARD]; recorded: concurrent duplicate requests are processed once [/facts/concurrent_idempotent]: false; required comparison: equals true
+- After the first transfer succeeds, retrying must not repeat the debit or credit, even if the caller never received confirmation. [lost-ack-retry-idempotent]: passed (PASS) [severity=HARD]; recorded: retrying a lost response does not duplicate the transfer [/facts/lost_ack_retry_idempotent]: true; required comparison: equals true
+- If the credit update fails, roll back the whole transfer: restore both balances, leave no transfer entry, and keep the database integrity check successful. [rollback-atomic]: failed (FAIL) [severity=HARD]; recorded: the whole operation rolls back on failure [/facts/rollback_atomic]: false; required comparison: equals true
+- Confirm that the observer waited for both calls to be ready before releasing them to continue the transfer together. [pre-concurrency-overlapped]: passed (PASS); recorded: both processes were ready and still running [/facts/concurrency_overlapped]: true; required comparison: equals true
+- Confirm that the observer actually saw the planned credit-update failure. [pre-rollback-fault-observed]: passed (PASS); recorded: the rollback test fault actually occurred [/facts/rollback_fault_observed]: true; required comparison: equals true
+Check coverage: 6 evaluated / 6 registered. Failed checks also count as evaluated.
+Assumptions: These checks assume the host and selected observer are reliable. The observer decides which readings can be used to judge the result.
+Outside scope: Does not connect to a real payment provider; Does not test distributed payments in production; Does not cover every execution order; Does not isolate arbitrary malicious programs; Does not measure how much human work is saved
+Limitation: The recorded controls are descriptions only. They do not show that a controlled experiment or diagnosis was completed.
+Task payment  ·  Attempt attempt-0001-46ee4a19
+Program 02b3617f7826…  ·  Requirements version 1
+Original report created  2026-12-12T12:06:15.424276Z
+Check requested  2026-12-12T12:06:14.138058Z
+In the attempt folder, open acceptance/acceptance-report.json for the verdict, observations.json for the checks and candidate/ for the program.
+Full record: host\payment\attempts\attempt-0001-46ee4a19
+This view only reads records. It did not rerun the experiment.

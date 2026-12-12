@@ -1,0 +1,34 @@
+Diagnosis pending (PENDING). We don't have enough evidence yet.
+This is a diagnosis result. A completed diagnosis does not mean the program is fixed.
+Planned checks (87) — 65 matched, 2 did not match, 20 unresolved.
+2 predictions did not match the data. They help compare explanations and do not decide acceptance on their own.
+- Round 1 baseline. Request deliveries 1, balance 7, entry count unavailable.
+- Round 1 intervention. Request deliveries 2, balance 14, entry count unavailable.
+- Round 2 baseline. Request deliveries 1, balance 7, entry count unavailable.
+- Round 2 intervention. Request deliveries 2, balance 14, entry count unavailable.
+Task: Investigate why delivering the same credit request repeatedly causes duplicate credits. The conclusion applies only to this experiment.
+Scope: Run two rounds with the same SQLite program and an amount of 7 each time. Compare only the two explanations listed in advance.
+Check execution: completed (COMPLETED)
+Delivery: the actual outcome is not recorded here.
+Repair: no completed repair is recorded.
+- Diagnosis double-credit: unknown: insufficient evidence (UNKNOWN); scope: Check only this program: does repeated delivery of the same request cause duplicate credits and leave two corresponding credit entries?
+  - unknown: insufficient evidence (UNKNOWN) — This program adds another credit each time it receives the same request.
+  - refuted by the recorded evidence (REFUTED) — This program credits the same request only once.
+Requirements and recorded values:
+- Experiment replay, trial first, control: number of credit entries for the same request: this reading is missing (MISSING_PATH); 5 checks cannot yet be evaluated (NOT_EVALUATED).
+- Experiment replay, trial first, changed-condition group: number of credit entries for the same request: this reading is missing (MISSING_PATH); 5 checks cannot yet be evaluated (NOT_EVALUATED).
+- Experiment replay, trial second, control: number of credit entries for the same request: this reading is missing (MISSING_PATH); 5 checks cannot yet be evaluated (NOT_EVALUATED).
+- Experiment replay, trial second, changed-condition group: number of credit entries for the same request: this reading is missing (MISSING_PATH); 5 checks cannot yet be evaluated (NOT_EVALUATED).
+Grouped by the missing reading above: 20 checks cannot yet be evaluated. Use --details to see every recorded check.
+Unresolved checks: 20, described above. Use --details for all IDs.
+Assumptions: This experiment assumes the selected observer is reliable and can read the SQLite database directly and correctly.
+Outside scope: Does not rule out every other cause; Does not test other execution orders or workloads; Does not repair this deliberately flawed program
+Limitation: Only the registered conditions, runs, and explanations were checked. Other causes remain outside this scope.
+Limitation: Measurements come from the selected check tools. This record does not show whether those tools cover all relevant problems.
+Task missing-mechanism  ·  Attempt attempt-0001-bcc13bf2
+Program a3f702616059…  ·  Requirements version 1
+Original report created  2026-12-12T12:06:52.303830Z
+Check requested  2026-12-12T12:06:51.429163Z
+Use --details for individual requirements, values and source files.
+Full record: method\host\missing-mechanism\attempts\attempt-0001-bcc13bf2
+This view only reads records. It did not rerun the experiment.
