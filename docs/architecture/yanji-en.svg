@@ -14,7 +14,7 @@
 <circle cx="65" cy="64" r="17" fill="none" stroke="#75DBC2" stroke-width="2.6"/>
 <circle cx="65" cy="64" r="7" fill="#fff" stroke="none" stroke-width="2"/>
 <text x="108" y="80" text-anchor="start" font-size="46" font-weight="750" fill="#102E3A" letter-spacing="-0.6">How Yanji works</text>
-<text x="2176" y="73" text-anchor="end" font-size="18" font-weight="650" fill="#466474" letter-spacing="1.2">PROPOSED ARCHITECTURE</text>
+<text x="2176" y="73" text-anchor="end" font-size="18" font-weight="650" fill="#466474" letter-spacing="1.2">SYSTEM MAP</text>
 </g>
 <g id="human" data-stage="1" class="layer ">
 <rect x="1845" y="107" width="335" height="1132" rx="31" fill="url(#deep)" stroke="none" stroke-width="1.5" />
@@ -31,7 +31,7 @@
 <g id="draft-for-review" data-stage="8" class="layer ">
 <rect x="38" y="107" width="1452" height="117" rx="20" fill="#F1F3FE" stroke="#7583BC" stroke-width="2" stroke-dasharray="8 6"/>
 <text x="75" y="156" text-anchor="start" font-size="26" font-weight="735" fill="#505C9D" letter-spacing="0">From intent to draft</text>
-<text x="75" y="196" text-anchor="start" font-size="17" font-weight="600" fill="#505C9D" letter-spacing="0">Optional next phase</text>
+<text x="75" y="196" text-anchor="start" font-size="17" font-weight="600" fill="#505C9D" letter-spacing="0">Drafting not yet built</text>
 <text x="411" y="155" text-anchor="start" font-size="22" font-weight="675" fill="#102E3A" letter-spacing="0">Turn the request into draft terms</text>
 <text x="411" y="195" text-anchor="start" font-size="17" font-weight="500" fill="#274752" letter-spacing="0">Check the facts first. Ask only about choices that matter.</text>
 <path d="M872 166 H954" fill="none" stroke="#625291" stroke-width="2.8"  marker-end="url(#arr625291)"/>
@@ -53,7 +53,7 @@
 <g id="sandbox" data-stage="4" class="layer ">
 <circle cx="358" cy="541" r="279" fill="url(#sky)" stroke="#65A5DA" stroke-width="2.5"/>
 <text x="358" y="318" text-anchor="middle" font-size="32" font-weight="730" fill="#1264A1" letter-spacing="0">Cloud sandbox</text>
-<text x="358" y="351" text-anchor="middle" font-size="17.5" font-weight="500" fill="#1264A1" letter-spacing="0">Isolates tools and records changes</text>
+<text x="358" y="351" text-anchor="middle" font-size="17.5" font-weight="500" fill="#1264A1" letter-spacing="0">Provider runs and logs the sandbox</text>
 </g>
 <g id="agent" data-stage="3" class="layer ">
 <circle cx="358" cy="577" r="210" fill="#E2F4EC" stroke="#53A889" stroke-width="2.5"/>
@@ -63,7 +63,7 @@
 <g id="harness" data-stage="2" class="layer ">
 <circle cx="358" cy="607" r="148" fill="#FFF" stroke="#31977D" stroke-width="2"/>
 <text x="358" y="505" text-anchor="middle" font-size="30" font-weight="720" fill="#007865" letter-spacing="0">Harness</text>
-<text x="358" y="534" text-anchor="middle" font-size="16" font-weight="520" fill="#007865" letter-spacing="0">Checks access and runs tools</text>
+<text x="358" y="534" text-anchor="middle" font-size="16" font-weight="520" fill="#007865" letter-spacing="0">Provider logs tool calls</text>
 </g>
 <g id="ai" data-stage="1" class="layer ">
 <circle cx="358" cy="640" r="90" fill="url(#deep)" stroke="none" stroke-width="2"/>
@@ -172,7 +172,7 @@
 <path d="M5 12h20v15H5zM9 12V8a6 6 0 0 1 12 0v4M15 18v3" fill="none" stroke="#625291" stroke-width="2.1"  />
 </g>
 <text x="135" y="1079" text-anchor="start" font-size="24" font-weight="740" fill="#625291" letter-spacing="0">Protected records</text>
-<text x="447" y="1062" text-anchor="start" font-size="17.5" font-weight="550" fill="#102E3A" letter-spacing="0">Keep evidence, verdicts sent and received, and delivery receipts separately. The agent cannot edit them.</text>
+<text x="447" y="1062" text-anchor="start" font-size="17.5" font-weight="550" fill="#102E3A" letter-spacing="0">Keep both verdicts, evidence and receipts. Operators must prevent edits by the agent.</text>
 <text x="447" y="1095" text-anchor="start" font-size="17.5" font-weight="450" fill="#466474" letter-spacing="0">Each delivery gets its own record. Check both verdicts against the files that actually arrived.</text>
 <path d="M1374 1070 H1845" fill="none" stroke="#625291" stroke-width="3.4"  marker-end="url(#arr625291)"/>
 <text x="1605" y="1051" text-anchor="middle" font-size="22" font-weight="675" fill="#625291" letter-spacing="0">Inspect originals directly</text>
@@ -220,7 +220,7 @@
 <path d="M1336 499 H1468" fill="none" stroke="#007865" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arr007865)"/>
 <text x="1405" y="480" text-anchor="middle" font-size="19" font-weight="630" fill="#007865" letter-spacing="0">Verdict</text>
 <text x="1619" y="341" text-anchor="middle" font-size="26" font-weight="735" fill="#505C9D" letter-spacing="0">Explain results</text>
-<text x="1619" y="377" text-anchor="middle" font-size="19" font-weight="620" fill="#505C9D" letter-spacing="0">Optional next phase</text>
+<text x="1619" y="377" text-anchor="middle" font-size="16" font-weight="620" fill="#505C9D" letter-spacing="0">New domains not yet supported</text>
 <path d="M1493 398 H1745" fill="none" stroke="#BCC5E2" stroke-width="1.5"  />
 <text x="1619" y="436" text-anchor="middle" font-size="18" font-weight="610" fill="#102E3A" letter-spacing="0">Read both records directly.</text>
 <text x="1619" y="473" text-anchor="middle" font-size="17.5" font-weight="550" fill="#274752" letter-spacing="0">Explain problems and gaps.</text>
@@ -242,8 +242,8 @@
 <path d="M4 5h22v22H4zM9 11h12M9 16h12M9 21h5" fill="none" stroke="#007865" stroke-width="2.1"  />
 </g>
 <text x="134" y="1315" text-anchor="start" font-size="24" font-weight="720" fill="#007865" letter-spacing="0">One shared JSON format</text>
-<text x="134" y="1348" text-anchor="start" font-size="18" font-weight="560" fill="#274752" letter-spacing="0">One name and meaning for each concept</text>
+<text x="134" y="1348" text-anchor="start" font-size="18" font-weight="560" fill="#274752" letter-spacing="0">One readable view. Originals stay intact.</text>
 <text x="628" y="1314" text-anchor="start" font-size="19.5" font-weight="570" fill="#102E3A" letter-spacing="0">Separate contracts, permissions, claims, observations, verdicts and actions. Match the task, object, version and run across components.</text>
-<text x="628" y="1349" text-anchor="start" font-size="18.5" font-weight="500" fill="#274752" letter-spacing="0">Record the source, time, units and missing information. Both languages use the same facts and preserve the originals.</text>
+<text x="628" y="1349" text-anchor="start" font-size="18.5" font-weight="500" fill="#274752" letter-spacing="0">Local records lack independent approvals and provider logs. Both languages report the same facts.</text>
 </g>
 </svg>
