@@ -11,7 +11,7 @@ from veritrail.canonical import sha256_json
 from yanji.artifacts import tree_identity
 from yanji.attempt_review import review_attempt
 from yanji.delivery import DeliveryError
-from yanji.delivery_review import review_delivery
+from yanji.delivery_review import _explicit, review_delivery
 from yanji.examples import sample
 from yanji.proof import evaluate
 from yanji.store import read_json, write_json
@@ -93,7 +93,8 @@ class DeliveryReviewTests(unittest.TestCase):
         self.assertNotEqual(a["destination"], b["destination"])
         self.assertEqual(a["attempt_id"], b["attempt_id"])
         self.assertEqual(a["candidate_sha256"], b["candidate_sha256"])
-        for report in (a, b):
+        for name, report in (("one", a), ("two", b)):
+            self.assertEqual(report["destination"], str((self.root / name).resolve()))
             self.assertEqual(report["readback"], "MATCH")
             self.assertEqual(report["issues"], [])
 
@@ -133,6 +134,27 @@ class DeliveryReviewTests(unittest.TestCase):
             report = self.review(destinations=[self.root / "two"])
         self.assertEqual(report["readback"], "NOT_REQUESTED")
         self.assertEqual(codes(report), {"DELIVERY_NOT_REQUESTED"})
+
+    def test_only_the_selected_path_can_be_resolved(self):
+        selected = self.root / "EXAMPL~1"
+        recorded = str(self.root / "one")
+        with patch("yanji.delivery_review.checked_path", return_value=Path(recorded)) as resolve:
+            self.assertEqual(_explicit(recorded, [selected]), selected)
+            resolve.assert_called_once_with(selected, exists=False)
+        with patch("yanji.delivery_review.checked_path", side_effect=ValueError("unsafe path")):
+            self.assertIsNone(_explicit(recorded, [selected]))
+
+    def test_link_to_a_valid_export_does_not_select_it(self):
+        link = self.root / "linked"
+        try:
+            link.symlink_to(self.root / "one", target_is_directory=True)
+        except OSError as exc:
+            self.skipTest(f"Cannot create a directory link here: {exc}")
+        self.addCleanup(link.unlink)
+        with patch("yanji.delivery_review._artifact", side_effect=AssertionError("followed link")):
+            report = self.review(destinations=[link])
+        self.assertEqual(report["readback"], "NOT_REQUESTED")
+        self.assertIsNone(report["actual_sha256"])
 
     def test_blocked_without_export_is_not_a_mismatch(self):
         report = self.review("blocked")

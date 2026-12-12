@@ -28,12 +28,23 @@ def _same(a, b):
     return sha256_json(a) == sha256_json(b)
 
 
+def destination_names(selected: Path):
+    """Check aliases only for a path the caller explicitly selected."""
+    yield os.path.normcase(os.path.abspath(selected))
+    try:
+        # Windows can give the same directory both a long name and an 8.3 name.
+        # checked_path rejects links before expanding the caller's spelling.
+        yield os.path.normcase(checked_path(selected, exists=False))
+    except (OSError, ValueError):
+        return
+
+
 def _explicit(recorded, destinations):
-    # Only compare spellings here. Even resolving an archived path could access
-    # a remote share. Return the caller's path, never a string from the trace.
+    # Even resolving an archived path could access a remote share. Always
+    # return the caller's path and check it again when reading the files.
     if isinstance(recorded, str):
         return next((Path(p) for p in destinations
-                     if os.path.normcase(os.path.abspath(p)) == os.path.normcase(recorded)), None)
+                     if os.path.normcase(recorded) in destination_names(p)), None)
 
 
 def _bytes(path):

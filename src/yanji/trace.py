@@ -35,10 +35,16 @@ class DeliveryTrace:
         self.directory = checked_path(
             store.task_dir(self.task_id) / "deliveries" / self.delivery_id, exists=False)
         self.directory.mkdir(parents=True)
+        try:
+            # Use the same path as the export event, including Windows aliases.
+            requested = str(checked_path(destination, exists=False))
+        except (OSError, ValueError):
+            # The exporter still checks the path. Keep the request even if it fails.
+            requested = os.path.abspath(destination)
         self.fields = {
             "schema_version": 1, "delivery_id": self.delivery_id, "task_id": self.task_id,
             "attempt_id": state["latest_attempt"], "contract_revision": state["revision"],
-            "contract_sha256": state["contract_sha256"], "destination": os.path.abspath(destination),
+            "contract_sha256": state["contract_sha256"], "destination": requested,
         }
         self.verification_started = False
         self.published = False

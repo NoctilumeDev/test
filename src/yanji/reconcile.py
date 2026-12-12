@@ -15,7 +15,7 @@ from veritrail.jsonio import read_stable_bytes
 from .agent_review import review_agents
 from .artifacts import checked_path
 from .attempt_review import review_attempt
-from .delivery_review import review_delivery
+from .delivery_review import destination_names, review_delivery
 from .reconciliation_text import render_reconciliation
 from .store import _task_id
 
@@ -336,7 +336,7 @@ def _deliveries(history, attempts, destinations):
                       "One export lacks a matching delivery record. The two verdicts cannot be compared.")
     known = {os.path.normcase(r[key]) for r in rows for key in ("destination", "staging") if r.get(key)}
     for target in destinations:
-        if os.path.normcase(os.path.abspath(target)) not in known:
+        if known.isdisjoint(destination_names(target)):
             history.issue("UNMATCHED_DESTINATION", "deliveries", "指定的目录与已记录的交付位置对不上，未读取该目录。",
                           "A selected directory matches no recorded delivery and was not read.")
     return rows, [{k: item.get(k) for k in _EXPORT} for item in unmatched]

@@ -112,6 +112,26 @@ class ReconcileTests(unittest.TestCase):
         self.assertEqual(report["progress"]["last_event_sequence"], 1)
         self.assertEqual(report["deliveries"][0]["readback"], "MATCH")
 
+    @unittest.skipUnless(os.name == "nt", "Windows native 8.3 aliases")
+    def test_short_name_selects_the_recorded_long_directory(self):
+        import ctypes
+        from ctypes import wintypes
+
+        short_path = ctypes.WinDLL("kernel32", use_last_error=True).GetShortPathNameW
+        short_path.argtypes = [wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD]
+        short_path.restype = wintypes.DWORD
+        buffer = ctypes.create_unicode_buffer(32768)
+        original = self.delivery.resolve()
+        size = short_path(str(original), buffer, len(buffer))
+        self.assertTrue(0 < size < len(buffer))
+        alias = Path(buffer.value)
+        if alias == original:
+            self.skipTest("This volume did not supply a distinct 8.3 alias")
+        self.assertTrue(alias.samefile(original))
+        report = reconcile(self.host, "demo", [alias])
+        self.assertEqual(report["deliveries"][0]["readback"], "MATCH")
+        self.assertEqual(report["findings"], [])
+
     def test_stale_state_and_removed_delivery_folder(self):
         write_json(self.task / "state.json", read_json(self.events[0])["data"]["state"], replace=True)
         trace, = (self.task / "deliveries").iterdir()
