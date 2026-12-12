@@ -1,4 +1,12 @@
-# test
+# 验迹
+
+[**打开交互版**](https://noctilumedev.github.io/test/#zh1) · [直接看总图](https://noctilumedev.github.io/test/#zh9) · [逐页看九张截图](#九张分步图) · [English](https://noctilumedev.github.io/test/#en1)
+
+[![人可以直接听 Agent 汇报、看验收和对账报告，也能绕过它们查原件。](docs/architecture/yanji-zh-CN.png)](https://noctilumedev.github.io/test/#zh9)
+
+[高清原图](docs/architecture/yanji-zh-CN.png) · [可放大的矢量图](docs/architecture/yanji-zh-CN.svg) · [离线网页](docs/architecture/yanji-architecture.html)。图里的 39 项检查和退款规则是例子。
+
+从 AI 开始，逐步看是谁记录了操作、验迹如何核对、结果怎样直接交给人。云端隔离和模型内部记录由厂商提供。自动起草合同和跨业务解释还没实现。
 
 这是验迹的无前端验收产品与实验仓库。主线是：**人和 Agent 明确要求，Agent 实现并组织实验，验收检查约定是否成立，失败后修复、复验，满足条件才交付验过的产物。**
 
@@ -16,16 +24,6 @@ yanji demo --output demo-run
 本轮安装包、实际反例与验证记录见 [0.4 验证记录](results/method-controls/README.md)。
 
 完整使用方式、合同、外部检查包与 Agent 命令协议见 [产品说明](docs/PRODUCT.md)；成品运行结果、安装包和保留反例见 [产品验证记录](results/product/README.md)。实现完成标准见 [PRODUCT_PLAN.md](PRODUCT_PLAN.md)，R1 的复用边界见 [R1_REUSE.md](R1_REUSE.md)。下文保留原始实验说明；`testlab` 仍可独立使用。
-
-## 总体架构（后续设计基线）
-
-![验迹总体架构：独立取证、合同裁决、只读对账与人工复核](docs/assets/yanji-architecture-human-review.png)
-
-[查看架构原图](docs/assets/yanji-architecture-human-review.png)。这张图于 2026-12-10 确认为后续设计基线；图中能力不代表当前 `yanji` 0.4 已全部实现。
-
-验迹按冻结合同审查证据并裁决。对账系统独立读取各方原始记录，核对行动链并呈现差异与缺证；它不放行、不阻断、不决定处置。工具与交付入口执行人的预设授权规则，验迹源端裁决、交付入口接收的裁决、实际交付结果分别留存或独立回读。
-
-人负责目标与授权、成果确认和异常处置，也负责检查对账系统：直接抽查受保护的原始记录，回放已知正常、异常和缺证样例，核对版本、配置与最后处理进度。监督链到人为止，不增加自动监督层。
 
 ## 当前有哪些东西
 
@@ -114,3 +112,43 @@ Linux 使用 `.venv/bin/python`。运行目录必须是新目录，防止成功�
 各领域的结论都受上述范围限制。初始 SQLite 实验的丢确认是模拟；新增 HTTP 实验实际断开了响应连接，但仍不是完整分布式系统或全部并发时序。编译器依赖可信的已安装 GCC 工具链，当前记录驱动程序身份，并未独立证明其所有内部工具。通过也不证明合同没有遗漏，更未证明整体节省了人的认知成本。
 
 下一步以新反例决定改哪里：扩大各领域的故障与输入范围；接入真实 agent harness 的交付入口；做普通 Agent 与该流程的对照，记录漏检、误拒、人工时间和验收能力维护成本。先得到结果，再决定扩展哪些 M 能力。
+
+## 九张分步图
+
+点图片看高清原图，点每页标题进入对应的交互页面。
+
+### [1 · AI](https://noctilumedev.github.io/test/#zh1)  AI 说做完了，怎么核实？
+
+[![AI · AI 说做完了，怎么核实？](docs/architecture/zh-CN/01.png)](docs/architecture/zh-CN/01.png)
+
+### [2 · Harness](https://noctilumedev.github.io/test/#zh2)  谁允许 AI 调工具？
+
+[![Harness · 谁允许 AI 调工具？](docs/architecture/zh-CN/02.png)](docs/architecture/zh-CN/02.png)
+
+### [3 · Agent](https://noctilumedev.github.io/test/#zh3)  AI 和 Harness 怎么配合？
+
+[![Agent · AI 和 Harness 怎么配合？](docs/architecture/zh-CN/03.png)](docs/architecture/zh-CN/03.png)
+
+### [4 · 云端沙箱](https://noctilumedev.github.io/test/#zh4)  实际运行了什么，改了什么？
+
+[![云端沙箱 · 实际运行了什么，改了什么？](docs/architecture/zh-CN/04.png)](docs/architecture/zh-CN/04.png)
+
+### [5 · 证据与验收](https://noctilumedev.github.io/test/#zh5)  哪些检查通过了，哪些还没做？
+
+[![证据与验收 · 哪些检查通过了，哪些还没做？](docs/architecture/zh-CN/05.png)](docs/architecture/zh-CN/05.png)
+
+### [6 · 实际交付](https://noctilumedev.github.io/test/#zh6)  交付的是验过的版本吗？
+
+[![实际交付 · 交付的是验过的版本吗？](docs/architecture/zh-CN/06.png)](docs/architecture/zh-CN/06.png)
+
+### [7 · 全局对账](https://noctilumedev.github.io/test/#zh7)  两边的验收结果对不上怎么办？
+
+[![全局对账 · 两边的验收结果对不上怎么办？](docs/architecture/zh-CN/07.png)](docs/architecture/zh-CN/07.png)
+
+### [8 · 双向语言](https://noctilumedev.github.io/test/#zh8)  怎样说清要求、看懂结果？
+
+[![双向语言 · 怎样说清要求、看懂结果？](docs/architecture/zh-CN/08.png)](docs/architecture/zh-CN/08.png)
+
+### [9 · 总图](https://noctilumedev.github.io/test/#zh9)  看报告、听解释、查原件
+
+[![总图 · 看报告、听解释、查原件](docs/architecture/zh-CN/09.png)](docs/architecture/zh-CN/09.png)
