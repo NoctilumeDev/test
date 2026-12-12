@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1220" viewBox="0 0 1880 1220" lang="en" font-family="'Segoe UI','Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="title desc"><title id="title">How Yanji checks an agent’s work</title><desc id="desc">AI and the harness form the agent. The sandbox and harness send observations directly to Yanji. The person receives verification and reconciliation reports independently, can ask the agent and check source records, and decides what to do.</desc><defs>
+<marker id="arr102E3A" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#102E3A"/></marker>
+<marker id="arr1264A1" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#1264A1"/></marker>
+<marker id="arr007865" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#007865"/></marker>
+<marker id="arr625291" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#625291"/></marker>
+<marker id="arr52647D" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#52647D"/></marker>
+<marker id="arrB74417" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#B74417"/></marker>
+<marker id="arr994909" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#994909"/></marker>
+<marker id="arr274752" markerWidth="16" markerHeight="16" viewBox="0 0 16 16" refX="15.4" refY="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L16 8L0 15L3.5 8Z" fill="#274752"/></marker>
+<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#123E48"/><stop offset="1" stop-color="#0C2736"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0.6" y2="1"><stop stop-color="#E8F4FF"/><stop offset="1" stop-color="#D7EAFB"/></linearGradient></defs>
+<rect x="0" y="0" width="1880" height="1220" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.5" />
+<g id="heading" data-stage="0" class="layer ">
+<circle cx="65" cy="64" r="26" fill="#0C303C" stroke="none" stroke-width="2"/>
+<circle cx="65" cy="64" r="17" fill="none" stroke="#75DBC2" stroke-width="2.6"/>
+<circle cx="65" cy="64" r="7" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="108" y="80" text-anchor="start" font-size="46" font-weight="750" fill="#102E3A" letter-spacing="-0.6">How Yanji checks an agent’s work</text>
+<text x="1834" y="73" text-anchor="end" font-size="18" font-weight="650" fill="#466474" letter-spacing="1.2">ARCHITECTURE    /    DESIGN</text>
+</g>
+<g id="reconciliation-scope" data-stage="7" class="layer ">
+<rect x="38" y="207" width="1336" height="792" rx="34" fill="#F7FAFB" stroke="#A9C0C9" stroke-width="2" />
+<rect x="39" y="849" width="1334" height="149" rx="33" fill="#ECF2F6" stroke="none" stroke-width="1.5" />
+<rect x="39" y="849" width="1334" height="86" rx="0" fill="#ECF2F6" stroke="none" stroke-width="1.5" />
+<path d="M39 849 H1373" fill="none" stroke="#BFD3DE" stroke-width="1.8"  />
+</g>
+<g id="execution-domain" data-stage="0" class="layer nested">
+<g id="sandbox" data-stage="4" class="layer ">
+<circle cx="358" cy="541" r="279" fill="url(#sky)" stroke="#65A5DA" stroke-width="2.5"/>
+<text x="358" y="318" text-anchor="middle" font-size="32" font-weight="730" fill="#1264A1" letter-spacing="0">Cloud sandbox</text>
+<text x="358" y="351" text-anchor="middle" font-size="17.5" font-weight="500" fill="#1264A1" letter-spacing="0">Isolates tools and records changes</text>
+</g>
+<g id="agent" data-stage="3" class="layer ">
+<circle cx="358" cy="577" r="210" fill="#E2F4EC" stroke="#53A889" stroke-width="2.5"/>
+<text x="358" y="414" text-anchor="middle" font-size="33" font-weight="740" fill="#115E50" letter-spacing="0">Agent</text>
+<text x="358" y="443" text-anchor="middle" font-size="17.5" font-weight="520" fill="#115E50" letter-spacing="0">AI and harness work together</text>
+</g>
+<g id="harness" data-stage="2" class="layer ">
+<circle cx="358" cy="607" r="148" fill="#FFF" stroke="#31977D" stroke-width="2"/>
+<text x="358" y="505" text-anchor="middle" font-size="30" font-weight="720" fill="#007865" letter-spacing="0">Harness</text>
+<text x="358" y="534" text-anchor="middle" font-size="16" font-weight="520" fill="#007865" letter-spacing="0">Checks access and runs tools</text>
+</g>
+<g id="ai" data-stage="1" class="layer ">
+<circle cx="358" cy="640" r="90" fill="url(#deep)" stroke="none" stroke-width="2"/>
+<text x="358" y="640" text-anchor="middle" font-size="47" font-weight="700" fill="#fff" letter-spacing="0">AI</text>
+<text x="358" y="673" text-anchor="middle" font-size="18" font-weight="550" fill="#A6E3D7" letter-spacing="0">Plans the work</text>
+</g>
+</g>
+<g id="direct-evidence" data-stage="5" class="layer ">
+<rect x="606" y="229" width="331" height="82" rx="16" fill="#fff" stroke="#B3C7D2" stroke-width="1.5" />
+<g transform="translate(624 255) scale(1)">
+<path d="M4 7C4 1 26 1 26 7S4 13 4 7ZM4 7v16c0 6 22 6 22 0V7M4 15c0 6 22 6 22 0" fill="none" stroke="#52647D" stroke-width="2.1"  />
+</g>
+<text x="670" y="262" text-anchor="start" font-size="22" font-weight="700" fill="#102E3A" letter-spacing="0">Domain evidence</text>
+<text x="670" y="290" text-anchor="start" font-size="16.5" font-weight="500" fill="#466474" letter-spacing="0">Database, receipts and checks</text>
+<path d="M937 270 H1035 V324" fill="none" stroke="#52647D" stroke-width="3"  marker-end="url(#arr52647D)"/>
+<path d="M586 380 H974" fill="none" stroke="#1264A1" stroke-width="3.3"  marker-end="url(#arr1264A1)"/>
+<circle cx="586" cy="380" r="6" fill="#1264A1" stroke="#FFFFFF" stroke-width="2"/>
+<text x="794" y="363" text-anchor="middle" font-size="24" font-weight="700" fill="#1264A1" letter-spacing="0">Sandbox records</text>
+<text x="794" y="412" text-anchor="middle" font-size="17.5" font-weight="500" fill="#274752" letter-spacing="0">What ran and which files changed</text>
+<path d="M465 506 H974" fill="none" stroke="#007865" stroke-width="3.3"  marker-end="url(#arr007865)"/>
+<circle cx="465" cy="506" r="6" fill="#007865" stroke="#FFFFFF" stroke-width="2"/>
+<text x="794" y="489" text-anchor="middle" font-size="24" font-weight="700" fill="#007865" letter-spacing="0">Tool records</text>
+<text x="794" y="538" text-anchor="middle" font-size="17.5" font-weight="500" fill="#274752" letter-spacing="0">Requests, permissions and results</text>
+<path d="M563 624 H974" fill="none" stroke="#994909" stroke-width="3.3" stroke-dasharray="9 8" marker-end="url(#arr994909)"/>
+<circle cx="563" cy="624" r="6" fill="#994909" stroke="#FFFFFF" stroke-width="2"/>
+<text x="794" y="607" text-anchor="middle" font-size="24" font-weight="700" fill="#994909" letter-spacing="0">Agent’s claim</text>
+<text x="794" y="656" text-anchor="middle" font-size="17.5" font-weight="500" fill="#274752" letter-spacing="0">Claims and logs to check</text>
+</g>
+<g id="requirements" data-stage="5" class="layer ">
+<path d="M1688 204 V161 Q1688 145 1672 145 H571 Q555 145 555 161 V232 H80 Q63 232 63 248 V591 Q63 607 79 607 H210" fill="none" stroke="#B74417" stroke-width="3"  marker-end="url(#arrB74417)"/>
+<path d="M1192 145 V324" fill="none" stroke="#B74417" stroke-width="3"  marker-end="url(#arrB74417)"/>
+<circle cx="1192" cy="145" r="5" fill="#B74417" stroke="none" stroke-width="2"/>
+<rect x="569" y="117" width="612" height="56" rx="28" fill="#FFF3E9" stroke="none" stroke-width="1.5" />
+<text x="876" y="154" text-anchor="middle" font-size="19" font-weight="650" fill="#B74417" letter-spacing="0">Agree on checks. Authorize work and delivery separately.</text>
+<rect x="101" y="212" width="252" height="42" rx="12" fill="#fff" stroke="none" stroke-width="1.5" />
+<text x="227" y="240" text-anchor="middle" font-size="21" font-weight="650" fill="#B74417" letter-spacing="0">Permission to run</text>
+<rect x="1205" y="228" width="145" height="43" rx="12" fill="#FFF3E9" stroke="none" stroke-width="1.5" />
+<text x="1277" y="257" text-anchor="middle" font-size="17.5" font-weight="650" fill="#B74417" letter-spacing="0">Check criteria</text>
+<text x="1620" y="127" text-anchor="middle" font-size="19" font-weight="600" fill="#B74417" letter-spacing="0">Ask for changes if needed</text>
+</g>
+<g id="verifier" data-stage="5" class="layer ">
+<rect x="974" y="324" width="362" height="331" rx="23" fill="#fff" stroke="#197A72" stroke-width="2.7" />
+<g transform="translate(1004 354) scale(1.14)">
+<path d="M15 2l12 4v8c0 7-7 12-12 14C9 26 3 21 3 14V6zM9.5 14l4 4 7-8" fill="none" stroke="#007865" stroke-width="2.1"  />
+</g>
+<text x="1051" y="384" text-anchor="start" font-size="35" font-weight="760" fill="#102E3A" letter-spacing="0">Yanji</text>
+<text x="1003" y="430" text-anchor="start" font-size="17.5" font-weight="550" fill="#274752" letter-spacing="0">Check the evidence against each rule.</text>
+<path d="M1004 452 H1306" fill="none" stroke="#D4E1E5" stroke-width="1.5"  />
+<text x="1003" y="492" text-anchor="start" font-size="18" font-weight="650" fill="#466474" letter-spacing="0">Example  /  39 required checks</text>
+<text x="1002" y="554" text-anchor="start" font-size="51" font-weight="750" fill="#007865" letter-spacing="0">31</text>
+<text x="1075" y="549" text-anchor="start" font-size="17.5" font-weight="700" fill="#007865" letter-spacing="0">passed</text>
+<text x="1175" y="554" text-anchor="start" font-size="51" font-weight="750" fill="#B74417" letter-spacing="0">8</text>
+<text x="1215" y="549" text-anchor="start" font-size="17.5" font-weight="700" fill="#B74417" letter-spacing="0">not run</text>
+<rect x="1004" y="577" width="302" height="11" rx="5.5" fill="#E68849" stroke="none" stroke-width="1.5" />
+<rect x="1004" y="577" width="240.05" height="11" rx="5.5" fill="#007865" stroke="none" stroke-width="1.5" />
+<text x="1155" y="627" text-anchor="middle" font-size="22" font-weight="700" fill="#102E3A" letter-spacing="0">Not all checks have run.</text>
+</g>
+<g id="person" data-stage="5" class="layer ">
+<rect x="1512" y="204" width="330" height="915" rx="30" fill="url(#deep)" stroke="none" stroke-width="1.5" />
+<circle cx="1573" cy="273" r="31" fill="#28525C" stroke="none" stroke-width="2"/>
+<g transform="translate(1556 255) scale(1.12)">
+<path d="M15 15a6 6 0 1 0 0-12a6 6 0 1 0 0 12M3 28c0-14 24-14 24 0" fill="none" stroke="#AFEADB" stroke-width="2.1"  />
+</g>
+<text x="1623" y="287" text-anchor="start" font-size="37" font-weight="720" fill="#fff" letter-spacing="0">You</text>
+<text x="1547" y="346" text-anchor="start" font-size="19.5" font-weight="640" fill="#fff" letter-spacing="0">Set goals and permissions.</text>
+<text x="1547" y="381" text-anchor="start" font-size="19.5" font-weight="640" fill="#fff" letter-spacing="0">Accept or request changes.</text>
+<path d="M1547 411 H1807" fill="none" stroke="#446672" stroke-width="1.5"  />
+</g>
+<g id="verification-report" data-stage="5" class="layer ">
+<path d="M1336 485 H1512" fill="none" stroke="#007865" stroke-width="3.4"  marker-end="url(#arr007865)"/>
+<text x="1423" y="464" text-anchor="middle" font-size="18.5" font-weight="670" fill="#007865" letter-spacing="0">Verdict</text>
+<circle cx="1512" cy="485" r="6.2" fill="#FFFFFF" stroke="#007865" stroke-width="3.4"/>
+<g transform="translate(1542 468) scale(1.03)">
+<path d="M4 5h22v22H4zM9 11h12M9 16h12M9 21h5" fill="none" stroke="#A8DED2" stroke-width="2.1"  />
+</g>
+<text x="1587" y="482" text-anchor="start" font-size="21" font-weight="680" fill="#fff" letter-spacing="0">Read the verdict</text>
+<text x="1587" y="517" text-anchor="start" font-size="16" font-weight="450" fill="#C1DADB" letter-spacing="0">See failures and gaps.</text>
+</g>
+<g id="delivery" data-stage="6" class="layer ">
+<path d="M1155 655 V697" fill="none" stroke="#102E3A" stroke-width="3"  marker-end="url(#arr102E3A)"/>
+<text x="1173" y="683" text-anchor="start" font-size="17.5" font-weight="620" fill="#466474" letter-spacing="0">Verdict</text>
+<rect x="974" y="698" width="362" height="83" rx="17" fill="#FFFFFF" stroke="#8BA6B2" stroke-width="1.8" />
+<g transform="translate(1003 721) scale(1.06)">
+<path d="M14 18V2M7 9l7-7 7 7M3 16v10h23V16" fill="none" stroke="#102E3A" stroke-width="2.1"  />
+</g>
+<text x="1052" y="733" text-anchor="start" font-size="23" font-weight="715" fill="#102E3A" letter-spacing="0">Delivery</text>
+<text x="1052" y="763" text-anchor="start" font-size="16.5" font-weight="600" fill="#B74417" letter-spacing="0">Uses your delivery permissions</text>
+<path d="M1336 740 H1512" fill="none" stroke="#102E3A" stroke-width="3.4"  marker-end="url(#arr102E3A)"/>
+<text x="1423" y="717" text-anchor="middle" font-size="20.5" font-weight="670" fill="#102E3A" letter-spacing="0">Output</text>
+<rect x="1536" y="565" width="282" height="101" rx="15" fill="#214854" stroke="none" stroke-width="1.5" />
+<text x="1677" y="607" text-anchor="middle" font-size="18" font-weight="600" fill="#E1F6EE" letter-spacing="0">You can accept delivery.</text>
+<text x="1677" y="639" text-anchor="middle" font-size="17" font-weight="600" fill="#E1F6EE" letter-spacing="0">The verdict stays on record.</text>
+<circle cx="1512" cy="740" r="6.2" fill="#FFFFFF" stroke="#102E3A" stroke-width="3.4"/>
+<g transform="translate(1542 723) scale(1.03)">
+<path d="M2 9l13-6 13 6-13 6zM2 15l13 6 13-6M2 21l13 6 13-6" fill="none" stroke="#A8DED2" stroke-width="2.1"  />
+</g>
+<text x="1587" y="737" text-anchor="start" font-size="21" font-weight="680" fill="#fff" letter-spacing="0">Check delivery</text>
+<text x="1587" y="772" text-anchor="start" font-size="16" font-weight="450" fill="#C1DADB" letter-spacing="0">Is it the version checked?</text>
+</g>
+<g id="agent-direct" data-stage="5" class="layer ">
+<path d="M933 624 V803 Q933 818 948 818 H1512" fill="none" stroke="#994909" stroke-width="3.2" stroke-dasharray="10 7" marker-end="url(#arr994909)"/>
+<circle cx="933" cy="624" r="5.2" fill="#994909" stroke="none" stroke-width="2"/>
+<rect x="1036" y="797" width="268" height="40" rx="18" fill="#FFF4E5" stroke="none" stroke-width="1.5" />
+<text x="1170" y="825" text-anchor="middle" font-size="19" font-weight="670" fill="#994909" letter-spacing="0">Direct agent report</text>
+<circle cx="1512" cy="818" r="6.2" fill="#FFFFFF" stroke="#994909" stroke-width="3.4"/>
+<g transform="translate(1542 801) scale(1.03)">
+<path d="M3 4H27v18H12l-6 5v-5H3zM9 11h12M9 16h7" fill="none" stroke="#A8DED2" stroke-width="2.1"  />
+</g>
+<text x="1587" y="815" text-anchor="start" font-size="21" font-weight="680" fill="#fff" letter-spacing="0">Ask the agent</text>
+<text x="1587" y="850" text-anchor="start" font-size="16" font-weight="450" fill="#C1DADB" letter-spacing="0">Ask for its account.</text>
+</g>
+<g id="reconciliation" data-stage="7" class="layer ">
+<g transform="translate(77 874) scale(1.12)">
+<path d="M2 9h24l-6-6M28 21H4l6 6" fill="none" stroke="#52647D" stroke-width="2.1"  />
+</g>
+<text x="125" y="904" text-anchor="start" font-size="23" font-weight="730" fill="#102E3A" letter-spacing="0">Reconciliation</text>
+<text x="77" y="944" text-anchor="start" font-size="17" font-weight="540" fill="#466474" letter-spacing="0">Reads originals.</text>
+<text x="77" y="973" text-anchor="start" font-size="17" font-weight="540" fill="#466474" letter-spacing="0">No release or veto.</text>
+<path d="M323 877 V971" fill="none" stroke="#B7C9D2" stroke-width="1.5"  />
+<text x="456" y="902" text-anchor="middle" font-size="18.5" font-weight="670" fill="#102E3A" letter-spacing="0">Tool requests</text>
+<path d="M434 922 h44 l-7 -6 M478 931 h-44 l7 6" fill="none" stroke="#52647D" stroke-width="2"  />
+<text x="456" y="968" text-anchor="middle" font-size="18.5" font-weight="600" fill="#102E3A" letter-spacing="0">Actual actions</text>
+<text x="702" y="902" text-anchor="middle" font-size="18.5" font-weight="670" fill="#102E3A" letter-spacing="0">Evidence</text>
+<path d="M680 922 h44 l-7 -6 M724 931 h-44 l7 6" fill="none" stroke="#52647D" stroke-width="2"  />
+<text x="702" y="968" text-anchor="middle" font-size="18.5" font-weight="600" fill="#102E3A" letter-spacing="0">Verdict</text>
+<text x="960" y="902" text-anchor="middle" font-size="18.5" font-weight="670" fill="#102E3A" letter-spacing="0">Verdict sent</text>
+<path d="M938 922 h44 l-7 -6 M982 931 h-44 l7 6" fill="none" stroke="#52647D" stroke-width="2"  />
+<text x="960" y="968" text-anchor="middle" font-size="18.5" font-weight="600" fill="#102E3A" letter-spacing="0">Verdict received</text>
+<text x="1212" y="902" text-anchor="middle" font-size="18.5" font-weight="670" fill="#102E3A" letter-spacing="0">Version checked</text>
+<path d="M1190 922 h44 l-7 -6 M1234 931 h-44 l7 6" fill="none" stroke="#52647D" stroke-width="2"  />
+<text x="1212" y="968" text-anchor="middle" font-size="18.5" font-weight="600" fill="#102E3A" letter-spacing="0">Version delivered</text>
+<path d="M1374 927 H1512" fill="none" stroke="#52647D" stroke-width="3.4"  marker-end="url(#arr52647D)"/>
+<text x="1443" y="906" text-anchor="middle" font-size="18.5" font-weight="670" fill="#52647D" letter-spacing="0">Findings</text>
+<circle cx="1512" cy="927" r="6.2" fill="#FFFFFF" stroke="#52647D" stroke-width="3.4"/>
+<g transform="translate(1542 910) scale(1.03)">
+<path d="M2 9h24l-6-6M28 21H4l6 6" fill="none" stroke="#A8DED2" stroke-width="2.1"  />
+</g>
+<text x="1587" y="924" text-anchor="start" font-size="21" font-weight="680" fill="#fff" letter-spacing="0">Review differences</text>
+<text x="1587" y="959" text-anchor="start" font-size="16" font-weight="450" fill="#C1DADB" letter-spacing="0">Conflicts, gaps, delays.</text>
+</g>
+<g id="source-records" data-stage="7" class="layer ">
+<rect x="38" y="1020" width="1336" height="99" rx="20" fill="#F4F2FA" stroke="#D7D2EB" stroke-width="1.5" />
+<g transform="translate(79 1050) scale(1.23)">
+<path d="M5 12h20v15H5zM9 12V8a6 6 0 0 1 12 0v4M15 18v3" fill="none" stroke="#625291" stroke-width="2.1"  />
+</g>
+<text x="135" y="1079" text-anchor="start" font-size="24" font-weight="740" fill="#625291" letter-spacing="0">Protected records</text>
+<text x="447" y="1062" text-anchor="start" font-size="17.5" font-weight="550" fill="#102E3A" letter-spacing="0">Keep evidence, verdicts sent and received, and delivery receipts separately. The agent cannot edit them.</text>
+<text x="447" y="1095" text-anchor="start" font-size="17.5" font-weight="450" fill="#466474" letter-spacing="0">Each delivery gets its own record. Check both verdicts against the files that actually arrived.</text>
+<path d="M1374 1070 H1512" fill="none" stroke="#625291" stroke-width="3.4"  marker-end="url(#arr625291)"/>
+<text x="1443" y="1049" text-anchor="middle" font-size="18" font-weight="650" fill="#625291" letter-spacing="0">Inspect</text>
+<circle cx="1512" cy="1070" r="6.2" fill="#FFFFFF" stroke="#625291" stroke-width="3.4"/>
+<g transform="translate(1542 1053) scale(1.03)">
+<path d="M1 15Q14-6 29 15Q14 36 1 15ZM19 15a4 4 0 1 1 -8 0a4 4 0 1 1 8 0" fill="none" stroke="#A8DED2" stroke-width="2.1"  />
+</g>
+<text x="1587" y="1067" text-anchor="start" font-size="21" font-weight="680" fill="#fff" letter-spacing="0">Inspect originals</text>
+<text x="1587" y="1102" text-anchor="start" font-size="16" font-weight="450" fill="#C1DADB" letter-spacing="0">Check the monitor directly.</text>
+</g>
+<g id="optional-compiler" data-stage="8" class="layer ">
+<rect x="38" y="1143" width="1804" height="61" rx="16" fill="#fff" stroke="#A6B4C6" stroke-width="1.5" stroke-dasharray="7 7"/>
+<text x="68" y="1182" text-anchor="start" font-size="18" font-weight="700" fill="#52647D" letter-spacing="0">Language compiler   /   Future option</text>
+<text x="517" y="1182" text-anchor="start" font-size="17.5" font-weight="500" fill="#466474" letter-spacing="0">Helps draft requirements and explain records. Both reports and the originals remain available without it.</text>
+<text x="1812" y="1182" text-anchor="end" font-size="17" font-weight="650" fill="#52647D" letter-spacing="0">No verdicts or permissions</text>
+</g>
+</svg>
